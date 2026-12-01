@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; img-src 'self' data: https://ibasemaps-api.arcgis.com; connect-src 'self' https://ibasemaps-api.arcgis.com; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LD Telemetry Workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="분석 화면">
+        <button id="showPlots" class="active" aria-pressed="true">
+          그래프
+        </button>
+        <button id="showSectionTimes" aria-pressed="false">섹션 타임표</button>
+        <button id="showVideo" aria-pressed="false">영상</button>
+        <button id="showTyres" aria-pressed="false">타이어 온도</button>
+      </nav>
+      <div class="actions">
+        <button id="saveWorkspace">작업 저장</button
+        ><button id="restoreWorkspace">작업 불러오기</button>
+      </div>
+    </header>
+    <div id="status" role="status" aria-live="polite">
+      파일을 선택하세요. 원본 파일은 수정하거나 외부로 전송하지 않습니다.
+    </div>
+    <div class="layout">
+      <aside>
+        <section class="panel side">
+          <h2>01 · 데이터 파일</h2>
+          <div class="actions">
+            <button id="demo">데모</button
+            ><label class="primary pick"
+              >LD 파일 추가<input
+                id="file"
+                type="file"
+                multiple
+                accept=".ld"
+                aria-label="LD 파일 추가"
+            /></label>
+          </div>
+          <select id="sessionSelect" aria-label="데이터 파일"></select>
+          <p id="sessionMeta"></p>
+          <button id="removeSession" title="날짜별 목록에서 이 파일을 제거합니다. 원본 LD와 저장된 셋업은 삭제하지 않습니다.">선택 파일 목록에서 제거</button>
+        </section>
+        <section class="panel side">
+          <h2>02 · 비교할 랩 체크</h2>
+          <p id="comparisonCount"></p>
+          <div class="lap-actions">
+            <button id="selectAllLaps">완료 랩 전체 선택</button
+            ><button id="clearLaps">선택 해제</button>
+          </div>
+          <label class="alignment-control"
+            >시작 기준
+            <select id="startAlignmentMode" aria-label="랩 출발선 정렬">
+              <option value="auto">JSON 자동 · Ground Speed</option>
+              <option value="long">JSON 롱 · Ground Speed</option>
+              <option value="short">JSON 숏 · Ground Speed</option>
+              <option value="off">LD 원본 경계</option>
+            </select>
+          </label>
+          <p class="hint">
+            체크한 랩이 모든 그래프에 함께 표시됩니다. 랩 이름을 누르면 지도와
+            표의 기준이 바뀝니다.
+          </p>
+          <p id="lapSource"></p>
+          <div id="laps"></div>
+          <details>
+            <summary>시작 기준 / 랩 경계 설정</summary>
+            <p id="lapNote"></p>
+            <p id="startAlignmentInfo"></p>
+            <button id="autoLaps">기록 채널에서 다시 감지</button
+            ><label class="pick secondary"
+              >LDX 확인<input
+                id="ldx"
+                type="file"
+                accept=".ldx"
+                aria-label="LDX 확인"
+            /></label>
+            <div id="ldxOptions" hidden>
+              <select id="markerGroup"></select
+              ><button id="applyMarkers">마커 그룹 적용</button>
+            </div>
+            <label
+              >수동 경계 (세션 기준 초)<textarea
+                id="boundaries"
+                rows="2"
+                placeholder="0, 92.4, 184.8"
+              ></textarea></label
+            ><button id="applyManual">수동 경계 적용</button>
+            <p id="lapMessage" role="status"></p>
+          </details>
+        </section>
+        <section class="panel side">
+          <h2>03 · 그래프 데이터 추가</h2>
+          <input
+            id="search"
+            placeholder="변수명 / 단위 검색"
+            aria-label="채널 검색"
+          /><select
+            id="channelSelect"
+            size="8"
+            aria-label="데이터 채널"
+          ></select>
+          <p id="channelInfo"></p>
+          <div class="stack">
+            <button id="newGraph" class="primary">새 그래프 창으로 추가</button
+            ><label
+              >겹쳐 볼 그래프<select
+                id="targetWindow"
+                aria-label="겹쳐 볼 그래프"
+              ></select></label
+            ><button id="overlay">선택 창에 변수 추가</button>
+          </div>
+          <p class="hint">
+            변수를 한 번 추가하면 체크한 모든 랩을 자동으로 비교합니다. 같은
+            랩은 모든 창에서 같은 색입니다.
+          </p>
+        </section>
+      </aside>
+      <main>
+        <section class="panel section-panel">
+          <div class="section-head">
+            <div>
+              <h2>GPS 섹션</h2>
+              <p id="sectionContext">롱·숏 섹션 · 경계선 통과 시각 보간</p>
+            </div>
+            <button id="closeOverview" hidden aria-label="확대 지도 닫기">
+              닫기 (Esc)
+            </button>
+            <button id="wholeLap" class="active">전체 랩 보기</button>
+          </div>
+          <div class="section-grid">
+            <canvas id="trackMap" aria-label="GPS 경로와 섹션 경계"></canvas>
+            <div>
+              <div id="sectionPicker">
+                <div class="section-range-controls">
+                  <label
+                    >코스
+                    <select id="gpsCourse">
+                      <option value="long">롱</option>
+                      <option value="short">숏</option>
+                    </select></label
+                  >
+                  <label
+                    >시작
+                    <select id="sectionFrom" aria-label="시작 섹션"></select
+                  ></label>
+                  <label
+                    >끝
+                    <select id="sectionTo" aria-label="끝 섹션"></select
+                  ></label>
+                  <strong id="sectionSummary">선택: 전체 랩</strong>
+                </div>
+                <div
+                  id="sections"
+                  class="section-buttons"
+                  aria-label="섹션 범위 선택"
+                ></div>
+                <small class="section-range-help"
+                  >클릭: 한 섹션 · Shift+클릭: 사이 구간 모두 선택</small
+                >
+              </div>
+              <div class="actions">
+                <button id="sectionStats">섹션 비교표</button
+                ><button id="mapSettings">위성지도</button
+                ><button id="mapExpand">지도 크게</button
+                ><select id="mapColor" aria-label="GPS 경로 색">
+                  <option value="lap">랩 색상</option>
+                  <option value="speed">속도 색상</option>
+                  <option value="brake">브레이크 원본 값</option>
+                </select>
+              </div>
+              <p id="sectionNote"></p>
+            </div>
+          </div>
+          <p id="scopeInfo">
+            섹션 선택 시 모든 그래프에서 각 랩의 해당 섹션을 0초에 맞춥니다.
+          </p>
+        </section>
+        <div class="workspace-toolbar">
+          <div id="graphTabs" role="tablist" aria-label="그래프 작업 탭"></div>
+          <span class="dock-help"
+            >⠿을 끌어 그래프 사이에 놓으세요 · 두 행 자동 정렬</span
+          >
+          <div>
+            <h2>그래프 · 2행 자동 배치</h2>
+            <p>
+              제목 바를 드래그해 이동 · 오른쪽 아래 모서리로 크기 조절 · 범례에
+              파일/랩/채널 표시
+            </p>
+          </div>
+          <div class="actions">
+            <button id="arrange">간격 맞춤</button
+            ><button id="graphPrev">◀</button><span id="graphPage">1/1</span
+            ><button id="graphNext">▶</button
+            ><button id="deltaGraph">Δt 추가</button
+            ><select id="referenceLap" aria-label="Δt 기준 랩"></select
+            ><button id="saveLayout">배치 저장</button
+            ><button id="resetLayout">저장 배치 초기화</button>
+          </div>
+        </div>
+        <div class="playback-bar panel">
+          <button id="playToggle" disabled>▶ 재생</button
+          ><button id="playStop">처음으로</button>
+          <select id="playSpeed" aria-label="재생 속도">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <input
+            id="playSeek"
+            type="range"
+            min="0"
+            max="0"
+            step="0.01"
+            value="0"
+            aria-label="공통 재생 시간"
+            disabled
+          /><span id="playTime">0.000 / 0.000 s</span>
+          <small
+            >각 랩/섹션의 시작 0초 기준 · 시간 커서와 XY 현재 위치를 함께
+            재생</small
+          >
+        </div>
+        <div class="board-scroll">
+          <section id="tyreView" hidden aria-label="타이어 온도"></section>
+          <section id="videoView" hidden>
+            <div class="video-settings">
+              <label>보기 <select id="videoCompareMode"><option value="single">단일 보기</option><option value="compare">두 랩 비교</option></select></label>
+              <label>동기화 <select id="videoCompareSync"><option value="distance">같은 코스 위치</option><option value="time">같은 경과 시간</option></select></label>
+
+              <label class="pick"
+                >영상 불러오기<input
+                  id="videoFile"
+                  type="file"
+                  accept="video/*"
+              /></label>
+
+              <label
+                >영상 0초 = LD
+                <input id="videoOffset" type="number" step="0.01" value="0" />
+                초</label
+              >
+              <button id="videoAlignNow">현재 프레임 ↔ 데이터 커서 맞춤</button>
+              <button id="dockVideo">그래프에 영상 추가</button>
+              <button id="replaceThrottleVideo">스로틀 창 대신 영상</button>
+              <details>
+                <summary>표시 데이터 선택</summary>
+                <div id="videoChannels"></div>
+              </details>
+              <p id="videoMessage">
+                영상을 불러오고 왼쪽에서 해당 랩을 선택하세요.
+              </p>
+            </div>
+            <div id="videoPageHost"></div>
+          </section>
+          <section
+            id="videoWindow"
+            class="graph-window video-window"
+            data-id="video"
+            hidden
+          >
+            <div class="drag-handle">
+              <span class="grip">⠿</span><strong id="videoName">영상</strong
+              ><button id="videoSettings">설정</button
+              ><button id="detachVideoComparison">별도 창</button><button id="videoAudioOpen">소리 조절</button><button id="videoMaximize">크게 / 복원</button
+              ><button id="closeVideoWindow" aria-label="영상 창 닫기">
+                ×
+              </button>
+            </div>
+            <div class="video-pair"><div class="video-primary"><div class="video-pane-title">현재 랩 <select id="videoLap" aria-label="영상의 LD 파일과 랩"></select></div><div class="video-stage">
+              <video
+                id="telemetryVideo"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+              <div id="videoHud"></div>
+              <span id="videoOutOfRange" hidden
+                >선택 랩/영상 범위 밖 · 동기화 시간을 확인하세요</span
+              >
+            </div>
+            <div id="videoClock" class="graph-footer">
+              영상 0.000 s · LD 0.000 s
+            </div>
+            </div><div id="videoComparePane" class="video-secondary" hidden>
+              <div class="video-pane-title">비교 랩 <select id="videoCompareLap" aria-label="비교 영상 랩"></select><button id="compareVideoParameters">표시 항목</button></div>
+              <div class="video-stage"><video id="compareTelemetryVideo" muted playsinline preload="metadata"></video><div id="compareVideoHud"></div><span id="compareVideoMessage" class="compare-video-message"></span></div>
+              <div id="compareVideoClock" class="graph-footer">비교할 랩을 선택하세요.</div>
+            </div></div>
+          </section>
+          <section id="sectionTimesView" hidden aria-label="섹션 타임표">
+            <div class="section-reference-controls">
+              <label for="sectionReferenceLap">기준 랩</label>
+              <select
+                id="sectionReferenceLap"
+                aria-label="섹션 타임 기준 랩"
+              ></select>
+              <button id="sectionDeltaGraph">이 기준으로 Δt 보기</button>
+              <span>− 빠름 / + 느림 · Δt 그래프와 기준 공유</span>
+            </div>
+            <p>
+              1번: 랩 시작 → 1번 끝 · 16번: 16번 시작 → 랩 끝 (마지막 미완료
+              랩은 로그 끝). 초록색은 선택 랩 중 최단 시간입니다.
+            </p>
+            <div class="section-times-scroll">
+              <table id="sectionTimesTable"></table>
+            </div>
+            <p>
+              GPS 선 교차 + Ground Speed 보간 기준 · 합계는 랩 경계 시간
+              기준이며 기록된 랩타임과 미세하게 다를 수 있습니다. 미일치 구간은
+              합계에서 제외하지 않고 합계 자체를 —로 표시합니다.
+            </p>
+          </section>
+          <div id="workspace">
+            <section
+              id="mapWindow"
+              class="graph-window pinned-map"
+              data-id="map"
+            >
+              <div class="drag-handle">
+                <span class="grip">⠿</span
+                ><strong class="map-window-title">yongin</strong
+                ><span class="map-pinned-label">기본 지도</span
+                ><select id="mapSource" aria-label="지도 좌표">
+                  <option value="gps">GPS</option>
+                  <option value="rtk">RTK</option>
+                  <option value="both">GPS + RTK</option></select
+                ><select id="satelliteColor" aria-label="위성지도 색상">
+                  <option value="lap">단색 · 랩 색상</option>
+                  <option value="speed">속도 색상</option>
+                  <option value="brake">브레이크 색상</option></select
+                ><button id="mapWindowMaximize">크게</button>
+              </div>
+              <div class="overlay-plot">
+                <canvas
+                  id="workspaceMap"
+                  aria-label="yongin 위성지도와 GPS 경로"
+                ></canvas>
+              </div>
+              <div class="graph-footer">
+                <span class="map-hint"
+                  >드래그 이동 · 휠 확대 · 더블클릭 전체</span
+                >
+              </div>
+            </section>
+            <div id="workspaceEmpty">
+              LD 파일을 열거나 데모를 선택해 시작하세요.
+            </div>
+          </div>
+        </div>
+        <details class="panel table-panel">
+          <summary>현재 선택 데이터 · 원본 값 / CSV</summary>
+          <div class="tablebar">
+            <span id="tableInfo">—</span>
+            <div class="actions">
+              <button id="csv">선택 구간 CSV</button
+              ><button id="prev">이전</button><span id="page">0 / 0</span
+              ><button id="next">다음</button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>원본 샘플</th>
+                  <th>세션 초</th>
+                  <th>구간 내 초</th>
+                  <th>변환된 값</th>
+                  <th>원시 값</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </main>
+    </div>
+    <dialog id="statsDialog">
+      <form method="dialog"><button class="dialog-close">닫기 ×</button></form>
+      <h2>선택 랩 · 섹션 비교</h2>
+      <p>
+        최저·출구 속도는 원본 샘플 기준입니다. 제동 시작은 아래 임계값을 처음
+        넘은 시점이며 센서 보정에 따라 달라집니다.
+      </p>
+      <label
+        >브레이크 임계값 (원본 단위)
+        <input
+          id="brakeThreshold"
+          type="number"
+          step="any"
+          placeholder="미설정"
+      /></label>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>파일 / 랩</th>
+              <th>섹션</th>
+              <th>시간</th>
+              <th>최고 기록 대비</th>
+              <th>최저 속도</th>
+              <th>출구 속도</th>
+              <th>제동 시작</th>
+            </tr>
+          </thead>
+          <tbody id="statsRows"></tbody>
+        </table>
+      </div>
+    </dialog>
+    <dialog id="mapDialog">
+      <form method="dialog"><button class="dialog-close">닫기 ×</button></form>
+      <h2>위성지도 · Esri</h2>
+      <p>
+        ArcGIS API 키의 지도 권한과 사용 요금을 확인한 뒤 연결하세요. 키는 이번
+        실행 중에만 사용하며 작업 파일에 저장하지 않습니다. GPS 좌표의 정밀도는
+        영상 해상도와 별개입니다.
+      </p>
+      <label
+        >API 키 <input id="mapKey" type="password" autocomplete="off" /></label
+      ><button id="connectMap">위성지도 연결</button
+      ><button id="disconnectMap">yongin 기본 지도</button>
+      <p id="mapMessage">
+        yongin 지도는 앱에 포함되어 있습니다. API 키 없이 지도·GPS
+        경로·섹션·재생을 볼 수 있습니다.
+      </p>
+    </dialog>
+    <dialog id="videoAudioDialog" class="video-audio-dialog">
+  <div class="video-audio-heading"><strong>영상 소리 조절</strong><button id="videoAudioClose" aria-label="소리 조절 닫기">×</button></div>
+  <div><strong>A · 현재 영상</strong><label><input id="videoMute0" type="checkbox"> 음소거</label><label>볼륨 <input id="videoVolume0" type="range" min="0" max="100" value="100" aria-label="현재 영상 볼륨"><output id="videoVolumeValue0">100%</output></label></div>
+  <div><strong>B · 비교 영상</strong><label><input id="videoMute1" type="checkbox" checked> 음소거</label><label>볼륨 <input id="videoVolume1" type="range" min="0" max="100" value="100" aria-label="비교 영상 볼륨"><output id="videoVolumeValue1">100%</output></label></div>
+  <small>각 영상의 음소거를 해제하면 함께 들을 수 있습니다. Esc로 닫기.</small>
+</dialog>
+<script type="module" src="./app.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,4433 @@
+{
+  "c728df55c235657c8fc9720405bf143182a4f0421d0966060d37d4697dd00e84": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월1일_연습주행\\20241101_10am.ld",
+    "ldHash": "c728df55c235657c8fc9720405bf143182a4f0421d0966060d37d4697dd00e84",
+    "clips": [
+      {
+        "path": "E:/GOPR2588.MP4",
+        "duration": 624.64,
+        "ldOffset": 2164.91799993515,
+        "ldStart": 2612,
+        "ldEnd": 2789.55799993515,
+        "gpsUTCStart": "2024-11-01T00:53:00.668Z",
+        "gpsRefinement": -0.049999999999998795,
+        "validation": {
+          "medianMeters": 5.086797403106732,
+          "p90Meters": 9.87841850462415,
+          "samples": 169
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GOPR2588.MP4",
+        "duration": 624.64,
+        "ldOffset": 2214.5179999351503,
+        "ldStart": 2214.5179999351503,
+        "ldEnd": 2612,
+        "gpsUTCStart": "2024-11-01T00:53:00.668Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 4.9564068657642455,
+          "p90Meters": 7.650790253925435,
+          "samples": 107
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP012588.MP4",
+        "duration": 624.624,
+        "ldOffset": 2789.569999933243,
+        "ldStart": 2789.569999933243,
+        "ldEnd": 3414.1939999332426,
+        "gpsUTCStart": "2024-11-01T01:03:25.270Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 5.858663120340977,
+          "p90Meters": 10.733495609517526,
+          "samples": 102
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP022588.MP4",
+        "duration": 624.624,
+        "ldOffset": 3414.1230000972746,
+        "ldStart": 3414.1230000972746,
+        "ldEnd": 4038.7470000972744,
+        "gpsUTCStart": "2024-11-01T01:13:49.873Z",
+        "gpsRefinement": -0.049999999999998795,
+        "validation": {
+          "medianMeters": 4.761448081832475,
+          "p90Meters": 11.101178882318672,
+          "samples": 118
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 4153,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 30,
+        "base": 1730187916.5
+      },
+      {
+        "start": 30,
+        "end": 280,
+        "base": 1730187927.5
+      },
+      {
+        "start": 280,
+        "end": 334,
+        "base": 1730187938.4
+      },
+      {
+        "start": 334,
+        "end": 406,
+        "base": 1730187949.3
+      },
+      {
+        "start": 406,
+        "end": 501,
+        "base": 1730187960.2
+      },
+      {
+        "start": 501,
+        "end": 553,
+        "base": 1730187971
+      },
+      {
+        "start": 553,
+        "end": 666,
+        "base": 1730187981.8
+      },
+      {
+        "start": 666,
+        "end": 752,
+        "base": 1730187992.5
+      },
+      {
+        "start": 752,
+        "end": 846,
+        "base": 1730188003.4
+      },
+      {
+        "start": 846,
+        "end": 882,
+        "base": 1730188204.1
+      },
+      {
+        "start": 882,
+        "end": 944,
+        "base": 1730188214.9
+      },
+      {
+        "start": 944,
+        "end": 968,
+        "base": 1730188225.9
+      },
+      {
+        "start": 968,
+        "end": 1092,
+        "base": 1730188528.8
+      },
+      {
+        "start": 1451,
+        "end": 1477,
+        "base": 1730410918
+      },
+      {
+        "start": 1477,
+        "end": 1540,
+        "base": 1730411450.8
+      },
+      {
+        "start": 1540,
+        "end": 1615,
+        "base": 1730412917.1
+      },
+      {
+        "start": 1615,
+        "end": 1906,
+        "base": 1730415946.8
+      },
+      {
+        "start": 1906,
+        "end": 2022,
+        "base": 1730416223.2
+      },
+      {
+        "start": 2022,
+        "end": 2612,
+        "base": 1730420166.2
+      },
+      {
+        "start": 2612,
+        "end": 4152,
+        "base": 1730420215.7
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "d1591d7fc81777d42413a9a3fbbd4c17e21b682df18d15a59f110ca565482cdc": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월1일_연습주행\\20241101_1pm.ld",
+    "ldHash": "d1591d7fc81777d42413a9a3fbbd4c17e21b682df18d15a59f110ca565482cdc",
+    "clips": [
+      {
+        "path": "E:/GOPR2589.MP4",
+        "duration": 624.64,
+        "ldOffset": 17.356999826431277,
+        "ldStart": 17.356999826431277,
+        "ldEnd": 641.9969998264313,
+        "gpsUTCStart": "2024-11-01T04:26:07.606Z",
+        "gpsRefinement": -0.049999999999998795,
+        "validation": {
+          "medianMeters": 3.4682432576875866,
+          "p90Meters": 8.451849218170816,
+          "samples": 124
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP012589.MP4",
+        "duration": 624.624,
+        "ldOffset": 642.0090000629425,
+        "ldStart": 642.0090000629425,
+        "ldEnd": 1266.6330000629425,
+        "gpsUTCStart": "2024-11-01T04:36:32.209Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 3.053574673422793,
+          "p90Meters": 7.37606620652281,
+          "samples": 104
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP022589.MP4",
+        "duration": 624.624,
+        "ldOffset": 1183.5620000839233,
+        "ldStart": 1397,
+        "ldEnd": 1808.1860000839233,
+        "gpsUTCStart": "2024-11-01T04:46:56.812Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 5.328713449582248,
+          "p90Meters": 9.984686155494387,
+          "samples": 102
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP022589.MP4",
+        "duration": 624.624,
+        "ldOffset": 1266.6619999885559,
+        "ldStart": 1266.6619999885559,
+        "ldEnd": 1397,
+        "gpsUTCStart": "2024-11-01T04:46:56.812Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 2.73392622607598,
+          "p90Meters": 5.775122318279212,
+          "samples": 123
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP032589.MP4",
+        "duration": 331.776,
+        "ldOffset": 1808.175,
+        "ldStart": 1808.175,
+        "ldEnd": 2086,
+        "gpsUTCStart": "2024-11-01T04:57:21.425Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 5.777139276596562,
+          "p90Meters": 11.769996525068521,
+          "samples": 143
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 2087,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 1397,
+        "base": 1730435150.2
+      },
+      {
+        "start": 1397,
+        "end": 2086,
+        "base": 1730435233.3
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "f9b9ba57f75b82e27ea266e44550a3b721768b5bd2f564502df14a8a9dbbde95": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월1일_연습주행\\20241101_4pm.ld",
+    "ldHash": "f9b9ba57f75b82e27ea266e44550a3b721768b5bd2f564502df14a8a9dbbde95",
+    "clips": [
+      {
+        "path": "E:/GOPR2590.MP4",
+        "duration": 624.64,
+        "ldOffset": 63.79800009727478,
+        "ldStart": 63.79800009727478,
+        "ldEnd": 688.4380000972748,
+        "gpsUTCStart": "2024-11-01T07:03:08.898Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 4.208629938697439,
+          "p90Meters": 7.115917763185208,
+          "samples": 101
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP012590.MP4",
+        "duration": 624.624,
+        "ldOffset": 629.6009998321533,
+        "ldStart": 932,
+        "ldEnd": 1254.2249998321533,
+        "gpsUTCStart": "2024-11-01T07:13:33.501Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 5.211225238499306,
+          "p90Meters": 8.984253636569463,
+          "samples": 145
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP012590.MP4",
+        "duration": 624.624,
+        "ldOffset": 688.3510000228882,
+        "ldStart": 688.3510000228882,
+        "ldEnd": 932,
+        "gpsUTCStart": "2024-11-01T07:13:33.501Z",
+        "gpsRefinement": -0.049999999999998795,
+        "validation": {
+          "medianMeters": 4.897719085616095,
+          "p90Meters": 11.751668007861674,
+          "samples": 120
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP022590.MP4",
+        "duration": 624.624,
+        "ldOffset": 1254.21399974823,
+        "ldStart": 1254.21399974823,
+        "ldEnd": 1541,
+        "gpsUTCStart": "2024-11-01T07:23:58.113Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 5.248511567795994,
+          "p90Meters": 8.513716726608578,
+          "samples": 158
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 1542,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 41,
+        "base": 1730442898.9
+      },
+      {
+        "start": 41,
+        "end": 59,
+        "base": 1730443193.8
+      },
+      {
+        "start": 59,
+        "end": 932,
+        "base": 1730444525.1
+      },
+      {
+        "start": 932,
+        "end": 1541,
+        "base": 1730444583.9
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "528f7b66c9d5a8400af63b899cc80bfd0a1a7a5c01ecdf73d7969387d0c820af": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월2일_연습주행_예선_본선\\20241102_9am.ld",
+    "ldHash": "528f7b66c9d5a8400af63b899cc80bfd0a1a7a5c01ecdf73d7969387d0c820af",
+    "clips": [
+      {
+        "path": "E:/GP012591.MP4",
+        "duration": 528.77825,
+        "ldOffset": 693.0659999847412,
+        "ldStart": 693.0659999847412,
+        "ldEnd": 1209,
+        "gpsUTCStart": "2024-11-02T00:05:22.566Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 6.082274163897675,
+          "p90Meters": 7.963629386251538,
+          "samples": 130
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 1210,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 26,
+        "base": 1730447479.3
+      },
+      {
+        "start": 26,
+        "end": 51,
+        "base": 1730447815.3
+      },
+      {
+        "start": 64,
+        "end": 1209,
+        "base": 1730505229.5
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "a9df68beaba555d7f939a705ac04ef6fb7d177e80ccf84fd72631e9180639cdb": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월2일_연습주행_예선_본선\\20241102-본선.ld",
+    "ldHash": "a9df68beaba555d7f939a705ac04ef6fb7d177e80ccf84fd72631e9180639cdb",
+    "clips": [
+      {
+        "path": "E:/GOPR2593.MP4",
+        "duration": 624.64,
+        "ldOffset": 595.6800000667572,
+        "ldStart": 690,
+        "ldEnd": 1220.320000066757,
+        "gpsUTCStart": "2024-11-02T04:37:38.480Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 3.968197864032161,
+          "p90Meters": 8.563238390777215,
+          "samples": 118
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP012593.MP4",
+        "duration": 624.624,
+        "ldOffset": 1220.3320000648498,
+        "ldStart": 1220.3320000648498,
+        "ldEnd": 1844.9560000648498,
+        "gpsUTCStart": "2024-11-02T04:48:03.082Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 4.90654156499402,
+          "p90Meters": 9.281443598417292,
+          "samples": 104
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP022593.MP4",
+        "duration": 624.624,
+        "ldOffset": 1844.8840000629425,
+        "ldStart": 1844.8840000629425,
+        "ldEnd": 2469.5080000629423,
+        "gpsUTCStart": "2024-11-02T04:58:27.684Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 7.055266509527421,
+          "p90Meters": 9.503197561292263,
+          "samples": 104
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP032593.MP4",
+        "duration": 624.624,
+        "ldOffset": 2469.496999979019,
+        "ldStart": 2469.496999979019,
+        "ldEnd": 3094.120999979019,
+        "gpsUTCStart": "2024-11-02T05:08:52.297Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 7.072127371422443,
+          "p90Meters": 10.704203278820762,
+          "samples": 104
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP042593.MP4",
+        "duration": 624.64,
+        "ldOffset": 3094.098999977112,
+        "ldStart": 3094.098999977112,
+        "ldEnd": 3378,
+        "gpsUTCStart": "2024-11-02T05:19:16.899Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 5.887717223141374,
+          "p90Meters": 7.965838013667248,
+          "samples": 112
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 3379,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 346,
+        "base": 1730516266.3
+      },
+      {
+        "start": 346,
+        "end": 690,
+        "base": 1730520115.6
+      },
+      {
+        "start": 690,
+        "end": 3378,
+        "base": 1730521662.8
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "16c134141c6da83227ed1aded1c7d87a9a5d7c13db393bc9f3885b8743ee5081": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월3일_예선_본선\\20241103-예선.ld",
+    "ldHash": "16c134141c6da83227ed1aded1c7d87a9a5d7c13db393bc9f3885b8743ee5081",
+    "clips": [
+      {
+        "path": "E:/GOPR2594.MP4",
+        "duration": 624.64,
+        "ldOffset": 227.12999992370607,
+        "ldStart": 227.12999992370607,
+        "ldEnd": 851.7699999237061,
+        "gpsUTCStart": "2024-11-03T00:28:42.379Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 2.0397175941238506,
+          "p90Meters": 4.62237879970485,
+          "samples": 119
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP012594.MP4",
+        "duration": 624.624,
+        "ldOffset": 851.7320001602172,
+        "ldStart": 851.7320001602172,
+        "ldEnd": 1476.3560001602173,
+        "gpsUTCStart": "2024-11-03T00:39:06.982Z",
+        "gpsRefinement": 0.05000000000000121,
+        "validation": {
+          "medianMeters": 3.2511859033937447,
+          "p90Meters": 6.0055174187888385,
+          "samples": 104
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:/GP022594.MP4",
+        "duration": 76.20266666666667,
+        "ldOffset": 1476.295000076294,
+        "ldStart": 1476.295000076294,
+        "ldEnd": 1552.4976667429605,
+        "gpsUTCStart": "2024-11-03T00:49:31.595Z",
+        "gpsRefinement": 0,
+        "validation": {
+          "medianMeters": 2.816751805131746,
+          "p90Meters": 4.715128027333316,
+          "samples": 76
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 2461,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 68,
+        "base": 1730531279.7
+      },
+      {
+        "start": 68,
+        "end": 89,
+        "base": 1730535743.1
+      },
+      {
+        "start": 89,
+        "end": 211,
+        "base": 1730536085.3
+      },
+      {
+        "start": 224,
+        "end": 2320,
+        "base": 1730593495.3
+      },
+      {
+        "start": 2365,
+        "end": 2386,
+        "base": 1730593585.9
+      },
+      {
+        "start": 2389,
+        "end": 2415,
+        "base": 1730593585.9
+      },
+      {
+        "start": 2415,
+        "end": 2460,
+        "base": 1730595698.6
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "667c636c349e3aac0777521d04672469e426e2e76d21dae33183884fd2cd1c70": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260418\\20260418-006370000.ld",
+    "ldHash": "667c636c349e3aac0777521d04672469e426e2e76d21dae33183884fd2cd1c70",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "duration": 319.319,
+        "ldOffset": 3009.6519998550416,
+        "ldStart": 3291,
+        "ldEnd": 3328.9709998550416,
+        "gpsUTCStart": "2026-04-18T02:54:58.001Z",
+        "gpsRefinement": -1.3499999999999994,
+        "validation": {
+          "medianMeters": 7.834046067421389,
+          "p90Meters": 21.07660761304269,
+          "samples": 37
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH052399.MP4",
+        "duration": 319.319,
+        "ldOffset": 3309.889000034332,
+        "ldStart": 3531,
+        "ldEnd": 3619,
+        "gpsUTCStart": "2026-04-18T03:00:17.289Z",
+        "gpsRefinement": -1.3999999999999995,
+        "validation": {
+          "medianMeters": 5.555383598513288,
+          "p90Meters": 15.850451966136319,
+          "samples": 87
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH052399.MP4",
+        "duration": 319.319,
+        "ldOffset": 3312.0390001296996,
+        "ldStart": 3511,
+        "ldEnd": 3531,
+        "gpsUTCStart": "2026-04-18T03:00:17.289Z",
+        "gpsRefinement": -1.6499999999999997,
+        "validation": {
+          "medianMeters": 6.984129433463702,
+          "p90Meters": 12.512323195154536,
+          "samples": 19
+        },
+        "method": "GPS UTC + trajectory refinement; packet timing, not frame-certified"
+      }
+    ],
+    "status": "matched",
+    "duration": 3982,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 36,
+        "base": 1776389152.2
+      },
+      {
+        "start": 36,
+        "end": 76,
+        "base": 1776401614.7
+      },
+      {
+        "start": 76,
+        "end": 2084,
+        "base": 1776402157.7
+      },
+      {
+        "start": 2109,
+        "end": 2162,
+        "base": 1776471773.4
+      },
+      {
+        "start": 2162,
+        "end": 2533,
+        "base": 1776477828.1
+      },
+      {
+        "start": 2533,
+        "end": 2633,
+        "base": 1776477830.2
+      },
+      {
+        "start": 2633,
+        "end": 2670,
+        "base": 1776477832.5
+      },
+      {
+        "start": 2684,
+        "end": 2724,
+        "base": 1776477836.7
+      },
+      {
+        "start": 2736,
+        "end": 2779,
+        "base": 1776477841.1
+      },
+      {
+        "start": 2779,
+        "end": 2799,
+        "base": 1776477843.6
+      },
+      {
+        "start": 2799,
+        "end": 2861,
+        "base": 1776477845.8
+      },
+      {
+        "start": 2861,
+        "end": 2882,
+        "base": 1776477850.3
+      },
+      {
+        "start": 2894,
+        "end": 2913,
+        "base": 1776477854.2
+      },
+      {
+        "start": 2925,
+        "end": 2980,
+        "base": 1776477858.7
+      },
+      {
+        "start": 2980,
+        "end": 3002,
+        "base": 1776477861.2
+      },
+      {
+        "start": 3002,
+        "end": 3050,
+        "base": 1776477864
+      },
+      {
+        "start": 3050,
+        "end": 3087,
+        "base": 1776477866.4
+      },
+      {
+        "start": 3096,
+        "end": 3118,
+        "base": 1776477871.2
+      },
+      {
+        "start": 3118,
+        "end": 3151,
+        "base": 1776477873.8
+      },
+      {
+        "start": 3162,
+        "end": 3204,
+        "base": 1776477878.5
+      },
+      {
+        "start": 3204,
+        "end": 3242,
+        "base": 1776477880.6
+      },
+      {
+        "start": 3242,
+        "end": 3278,
+        "base": 1776477883.2
+      },
+      {
+        "start": 3291,
+        "end": 3408,
+        "base": 1776477887
+      },
+      {
+        "start": 3419,
+        "end": 3469,
+        "base": 1776477891.8
+      },
+      {
+        "start": 3486,
+        "end": 3511,
+        "base": 1776477901.2
+      },
+      {
+        "start": 3511,
+        "end": 3531,
+        "base": 1776477903.6
+      },
+      {
+        "start": 3531,
+        "end": 3619,
+        "base": 1776477906
+      },
+      {
+        "start": 3619,
+        "end": 3657,
+        "base": 1776477907.7
+      },
+      {
+        "start": 3657,
+        "end": 3981,
+        "base": 1776477909.7
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+        "shift": -1.6499999999999997,
+        "median": 58.52717801722082,
+        "p90": 216.97419914343166,
+        "n": 106
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH022388.MP4",
+        "shift": -0.5999999999999988,
+        "median": 10.731142516458647,
+        "p90": 20.83739805588595,
+        "n": 126
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH042388.MP4",
+        "shift": -1.5499999999999996,
+        "median": 79.70354026016807,
+        "p90": 227.096834006347,
+        "n": 104
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH062388.MP4",
+        "shift": -0.899999999999999,
+        "median": 23.472981253107513,
+        "p90": 153.81707730430958,
+        "n": 195
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH032388.MP4",
+        "shift": -1.5499999999999996,
+        "median": 49.84465160090118,
+        "p90": 164.9731449028457,
+        "n": 106
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH022399.MP4",
+        "shift": -1.95,
+        "median": 14.473224906310096,
+        "p90": 16.575927299721236,
+        "n": 48
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH022399.MP4",
+        "shift": -1.4499999999999995,
+        "median": 10.982187088042927,
+        "p90": 19.363842499064422,
+        "n": 98
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH022399.MP4",
+        "shift": -1.8499999999999999,
+        "median": 23.02248033732362,
+        "p90": 33.568035420215054,
+        "n": 35
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH022399.MP4",
+        "shift": -1.6999999999999997,
+        "median": 9.297463079132148,
+        "p90": 17.423390540568192,
+        "n": 38
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.4499999999999995,
+        "median": 9.012047415065034,
+        "p90": 22.024589369649306,
+        "n": 42
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.6499999999999997,
+        "median": 25.993832159579892,
+        "p90": 32.57528146617605,
+        "n": 18
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.8499999999999999,
+        "median": 16.596351905562432,
+        "p90": 27.551046510180846,
+        "n": 60
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -2,
+        "median": 18.04220132032765,
+        "p90": 38.57642019397364,
+        "n": 19
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.9,
+        "median": 25.272574348988524,
+        "p90": 33.53493095330058,
+        "n": 17
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.7499999999999998,
+        "median": 8.949662787124973,
+        "p90": 21.006194878932188,
+        "n": 53
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.3499999999999994,
+        "median": 24.755755061164653,
+        "p90": 38.25196228863879,
+        "n": 21
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.4999999999999996,
+        "median": 12.107851339472903,
+        "p90": 20.840326156323535,
+        "n": 16
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH032399.MP4",
+        "shift": -1.9,
+        "median": 28.196745112856473,
+        "p90": 42.91533737624038,
+        "n": 30
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.6999999999999997,
+        "median": 8.12574217181248,
+        "p90": 13.085595317673222,
+        "n": 35
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.6999999999999997,
+        "median": 19.43693076749923,
+        "p90": 28.3951628149413,
+        "n": 21
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.7999999999999998,
+        "median": 24.78327041480798,
+        "p90": 35.473895450390614,
+        "n": 31
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.5999999999999996,
+        "median": 14.846409754078644,
+        "p90": 17.229785524174282,
+        "n": 41
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.2499999999999993,
+        "median": 20.94682539007665,
+        "p90": 42.44447356937192,
+        "n": 37
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH042399.MP4",
+        "shift": -1.4999999999999996,
+        "median": 24.11471927584781,
+        "p90": 39.95025506954674,
+        "n": 34
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH052399.MP4",
+        "shift": -1.4499999999999995,
+        "median": 11.189438014122059,
+        "p90": 24.390060487660676,
+        "n": 78
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH052399.MP4",
+        "shift": -1.4499999999999995,
+        "median": 8.830868032838957,
+        "p90": 15.988957048225394,
+        "n": 49
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH052399.MP4",
+        "shift": -1.6999999999999997,
+        "median": 13.719823752077206,
+        "p90": 17.03606164345907,
+        "n": 23
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH062399.MP4",
+        "shift": -1.2999999999999994,
+        "median": 12.475859316100294,
+        "p90": 22.03917034624292,
+        "n": 29
+      },
+      {
+        "path": "E:\\2026\\20260418\\GH062399.MP4",
+        "shift": -1.3499999999999994,
+        "median": 12.22000433960086,
+        "p90": 16.695831042808532,
+        "n": 137
+      }
+    ]
+  },
+  "834961ae733210e57927134bf70eb59d32343e58014158fdf171fffa8a72a07f": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260821\\연습주행1(wet condition, used slick tyre)\\주행 데이터\\20260821-006370000_1.ld",
+    "ldHash": "834961ae733210e57927134bf70eb59d32343e58014158fdf171fffa8a72a07f",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260821\\연습주행1(wet condition, used slick tyre)\\주행영상\\DJI_20260821091729_0006_D.MP4",
+        "duration": 1639.6880666666666,
+        "ldOffset": -736,
+        "ldStart": 0,
+        "ldEnd": 903.6880666666666,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-08-21T00:17:31.100Z",
+        "cameraCorrectionSeconds": 2.1000000000000005,
+        "validation": {
+          "correlation": 0.9714184880405904,
+          "runnerCorrelation": 0.4919151852730974,
+          "samples": 3180,
+          "medianMeters": 3.8605532475159605,
+          "p90Meters": 5.959646163925557
+        },
+        "rtkPath": "E:\\2026\\20260821\\gps\\drive_2026-08-21.csv"
+      },
+      {
+        "path": "E:\\2026\\20260821\\연습주행1(wet condition, used slick tyre)\\주행영상\\DJI_20260821094449_0007_D.MP4",
+        "duration": 465.91546666666665,
+        "ldOffset": 903.5500001907349,
+        "ldStart": 903.5500001907349,
+        "ldEnd": 1338,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-08-21T00:44:50.650Z",
+        "cameraCorrectionSeconds": 0.65,
+        "validation": {
+          "correlation": 0.9691223156513092,
+          "runnerCorrelation": 0.46554206977550194,
+          "samples": 850,
+          "medianMeters": 3.8605532475159605,
+          "p90Meters": 5.959646163925557
+        },
+        "rtkPath": "E:\\2026\\20260821\\gps\\drive_2026-08-21.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 1339,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 1338,
+        "base": 1787272187.1
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20260821\\gps\\drive_2026-08-21.csv",
+      "base": 1787265971.6,
+      "segments": [
+        {
+          "start": 0,
+          "end": 1338,
+          "base": 1787272187.1,
+          "medianMeters": 3.8605532475159605,
+          "p90Meters": 5.959646163925557,
+          "samples": 522
+        }
+      ]
+    }
+  },
+  "7f0badcaf2b5cd2c6e91ccad79d39bf64ff4a7e57e41ec315762393fe4aab1b6": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260821\\연습주행3(semi wet condition, used slick tyre)\\주행데이터\\20260821-006370002.ld",
+    "ldHash": "7f0badcaf2b5cd2c6e91ccad79d39bf64ff4a7e57e41ec315762393fe4aab1b6",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260821\\연습주행3(semi wet condition, used slick tyre)\\주행영상\\DJI_20260821193610_0011_D.MP4",
+        "duration": 1639.6880666666666,
+        "ldOffset": 151.56193327903748,
+        "ldStart": 151.56193327903748,
+        "ldEnd": 1791.2000000476837,
+        "source": "dji-ld-imu",
+        "method": "DJI accelerometer matched directly to LD lateral and longitudinal acceleration; no RTK-clock claim",
+        "validation": {
+          "lateralCorrelation": -0.9892967444823852,
+          "longitudinalCorrelation": 0.9558070047632152,
+          "samples": 1638
+        },
+        "patternAnchor": {
+          "correlation": -0.9889578483094745,
+          "runnerCorrelation": -0.8355397159275454
+        }
+      },
+      {
+        "path": "E:\\2026\\20260821\\연습주행3(semi wet condition, used slick tyre)\\주행영상\\DJI_20260821200331_0012_D.MP4",
+        "duration": 378.82846666666666,
+        "ldOffset": 1791.2000000476837,
+        "ldStart": 1791.2000000476837,
+        "ldEnd": 2170.0284667143505,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-08-21T11:03:31.200Z",
+        "cameraCorrectionSeconds": -0.7999999999999989,
+        "validation": {
+          "correlation": 0.995332023451641,
+          "runnerCorrelation": 0.4583869030527216,
+          "samples": 756,
+          "medianMeters": 2.853285291894015,
+          "p90Meters": 4.405950614716262
+        },
+        "rtkPath": "E:\\2026\\20260821\\gps\\drive_2026-08-21.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 2267,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 89,
+        "base": 1787292707.4
+      },
+      {
+        "start": 118,
+        "end": 2266,
+        "base": 1787308420
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20260821\\gps\\drive_2026-08-21.csv",
+      "base": 1787265971.6,
+      "segments": [
+        {
+          "start": 118,
+          "end": 2266,
+          "base": 1787308420,
+          "medianMeters": 2.853285291894015,
+          "p90Meters": 4.405950614716262,
+          "samples": 459
+        }
+      ]
+    }
+  },
+  "3e7dba0d069c8c4b935a4b424b5bb76162a30f8c052cdbca840b60340ddb5af5": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260822\\결승(wet condition, used wet tyre)\\주행데이터\\20260822-006370001.ld",
+    "ldHash": "3e7dba0d069c8c4b935a4b424b5bb76162a30f8c052cdbca840b60340ddb5af5",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260822\\결승(wet condition, used wet tyre)\\주행영상\\DJI_20260822190525_0017_D.MP4",
+        "duration": 1639.7047333333333,
+        "ldOffset": 1299.1500000953674,
+        "ldStart": 1524,
+        "ldEnd": 2938.8547334287005,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-08-22T10:05:25.250Z",
+        "cameraCorrectionSeconds": -1.7500000000000033,
+        "validation": {
+          "correlation": 0.9858845711343436,
+          "runnerCorrelation": 0.58992284130779,
+          "samples": 3276,
+          "medianMeters": 4.6698270092816285,
+          "p90Meters": 6.645531362250218
+        },
+        "rtkPath": "E:\\2026\\20260822\\gps\\drive_2026-08-22.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 4750,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 19,
+        "base": 1787375368.8
+      },
+      {
+        "start": 27,
+        "end": 720,
+        "base": 1787375380.5
+      },
+      {
+        "start": 720,
+        "end": 737,
+        "base": 1787391494.5
+      },
+      {
+        "start": 737,
+        "end": 1524,
+        "base": 1787391500
+      },
+      {
+        "start": 1524,
+        "end": 4156,
+        "base": 1787391826.1
+      },
+      {
+        "start": 4245,
+        "end": 4294,
+        "base": 1787392322.8
+      },
+      {
+        "start": 4344,
+        "end": 4372,
+        "base": 1787392322.7
+      },
+      {
+        "start": 4388,
+        "end": 4439,
+        "base": 1787392322.7
+      },
+      {
+        "start": 4441,
+        "end": 4467,
+        "base": 1787392322.8
+      },
+      {
+        "start": 4473,
+        "end": 4534,
+        "base": 1787392322.7
+      },
+      {
+        "start": 4538,
+        "end": 4584,
+        "base": 1787392322.7
+      },
+      {
+        "start": 4587,
+        "end": 4620,
+        "base": 1787392322.7
+      },
+      {
+        "start": 4620,
+        "end": 4703,
+        "base": 1787392614.2
+      },
+      {
+        "start": 4703,
+        "end": 4749,
+        "base": 1787393348.2
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20260822\\gps\\drive_2026-08-22.csv",
+      "base": 1787324402.3,
+      "segments": [
+        {
+          "start": 737,
+          "end": 1524,
+          "base": 1787391500,
+          "medianMeters": 4.432814946216442,
+          "p90Meters": 10.926666585685501,
+          "samples": 394
+        },
+        {
+          "start": 1524,
+          "end": 4156,
+          "base": 1787391826.1,
+          "medianMeters": 4.6698270092816285,
+          "p90Meters": 6.645531362250218,
+          "samples": 1297
+        },
+        {
+          "start": 4473,
+          "end": 4534,
+          "base": 1787392322.7,
+          "medianMeters": 4.167190653642102,
+          "p90Meters": 5.082685472890567,
+          "samples": 31
+        },
+        {
+          "start": 4538,
+          "end": 4584,
+          "base": 1787392322.7,
+          "medianMeters": 2.749927292830511,
+          "p90Meters": 3.1519726723731756,
+          "samples": 23
+        }
+      ]
+    }
+  },
+  "5876107f963ca5b59bc591f5d27ad319871a0eb51037e73721b84e0aeaa11140": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20261024\\20261024-006370000.ld",
+    "ldHash": "5876107f963ca5b59bc591f5d27ad319871a0eb51037e73721b84e0aeaa11140",
+    "clips": [
+      {
+        "path": "E:\\2026\\20261024\\videos\\1\\DJI_20261024114014_0096_D_joined.MP4",
+        "duration": 1875.5904,
+        "ldOffset": 161.54999995231628,
+        "ldStart": 238,
+        "ldEnd": 1994,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-24T02:39:36.950Z",
+        "cameraCorrectionSeconds": -38.050000000000054,
+        "validation": {
+          "correlation": 0.992038732249075,
+          "runnerCorrelation": 0.4669735320375241,
+          "samples": 3747,
+          "medianMeters": 2.693528696710687,
+          "p90Meters": 5.323930695136983
+        },
+        "rtkPath": "E:\\2026\\20261024\\2026-10-24\\drive_2026-10-24.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 1995,
+    "clockSegments": [
+      {
+        "start": 19,
+        "end": 195,
+        "base": 1792797101.5
+      },
+      {
+        "start": 219,
+        "end": 238,
+        "base": 1792808453.1
+      },
+      {
+        "start": 238,
+        "end": 1994,
+        "base": 1792809415.4
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20261024\\2026-10-24\\drive_2026-10-24.csv",
+      "base": 1792802968.2,
+      "segments": [
+        {
+          "start": 238,
+          "end": 1994,
+          "base": 1792809415.4,
+          "medianMeters": 2.693528696710687,
+          "p90Meters": 5.323930695136983,
+          "samples": 862
+        }
+      ]
+    }
+  },
+  "db5ec1c15fd132e773d248f55c1670bfcb81efe4c15d10ec3662d7e1a2946197": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20261024\\20261024-006370001.ld",
+    "ldHash": "db5ec1c15fd132e773d248f55c1670bfcb81efe4c15d10ec3662d7e1a2946197",
+    "clips": [
+      {
+        "path": "E:\\2026\\20261024\\videos\\2\\DJI_20261024155018_0098_D.MP4",
+        "duration": 1639.6713666666667,
+        "ldOffset": 1438.8499999046326,
+        "ldStart": 1457,
+        "ldEnd": 3078.521366571299,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-24T06:49:40.750Z",
+        "cameraCorrectionSeconds": -38.25000000000004,
+        "validation": {
+          "correlation": 0.9886401972267441,
+          "runnerCorrelation": 0.4543983825424385,
+          "samples": 3276,
+          "medianMeters": 2.9468270072287432,
+          "p90Meters": 5.706106894510233
+        },
+        "rtkPath": "E:\\2026\\20261024\\2026-10-24\\drive_2026-10-24.csv"
+      },
+      {
+        "path": "E:\\2026\\20261024\\videos\\2\\DJI_20261024161738_0099_D.MP4",
+        "duration": 1639.7548,
+        "ldOffset": 3078.399999856949,
+        "ldStart": 3078.399999856949,
+        "ldEnd": 4131,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-24T07:17:00.300Z",
+        "cameraCorrectionSeconds": -39.700000000000074,
+        "validation": {
+          "correlation": 0.9839797191096621,
+          "runnerCorrelation": 0.40855253397615576,
+          "samples": 3276,
+          "medianMeters": 2.9468270072287432,
+          "p90Meters": 5.706106894510233
+        },
+        "rtkPath": "E:\\2026\\20261024\\2026-10-24\\drive_2026-10-24.csv"
+      },
+      {
+        "path": "E:\\2026\\20261024\\videos\\2\\DJI_20261024164458_0100_D.MP4",
+        "duration": 1368.5004666666666,
+        "ldOffset": 3796.350000143051,
+        "ldStart": 4131,
+        "ldEnd": 4492,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-24T07:44:19.950Z",
+        "cameraCorrectionSeconds": -39.050000000000054,
+        "validation": {
+          "correlation": 0.9753728256193799,
+          "runnerCorrelation": 0.5080504066026649,
+          "samples": 2734,
+          "medianMeters": 2.305332392372334,
+          "p90Meters": 5.721740431883868
+        },
+        "rtkPath": "E:\\2026\\20261024\\2026-10-24\\drive_2026-10-24.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 4493,
+    "clockSegments": [
+      {
+        "start": 10,
+        "end": 34,
+        "base": 1792813521.8
+      },
+      {
+        "start": 34,
+        "end": 543,
+        "base": 1792813750.3
+      },
+      {
+        "start": 543,
+        "end": 1063,
+        "base": 1792817575.6
+      },
+      {
+        "start": 1063,
+        "end": 1086,
+        "base": 1792821680.8
+      },
+      {
+        "start": 1086,
+        "end": 1108,
+        "base": 1792822081.2
+      },
+      {
+        "start": 1108,
+        "end": 1457,
+        "base": 1792823013.7
+      },
+      {
+        "start": 1457,
+        "end": 4131,
+        "base": 1792823141.9
+      },
+      {
+        "start": 4131,
+        "end": 4492,
+        "base": 1792824063.6
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20261024\\2026-10-24\\drive_2026-10-24.csv",
+      "base": 1792802968.2,
+      "segments": [
+        {
+          "start": 34,
+          "end": 543,
+          "base": 1792813750.3,
+          "medianMeters": 5.062404898408462,
+          "p90Meters": 7.040247295557876,
+          "samples": 253
+        },
+        {
+          "start": 543,
+          "end": 1063,
+          "base": 1792817575.6,
+          "medianMeters": 4.84289933871371,
+          "p90Meters": 6.761539915776791,
+          "samples": 256
+        },
+        {
+          "start": 1108,
+          "end": 1457,
+          "base": 1792823013.7,
+          "medianMeters": 3.205467202381958,
+          "p90Meters": 6.147098417653901,
+          "samples": 153
+        },
+        {
+          "start": 1457,
+          "end": 4131,
+          "base": 1792823141.9,
+          "medianMeters": 2.9468270072287432,
+          "p90Meters": 5.706106894510233,
+          "samples": 1284
+        },
+        {
+          "start": 4131,
+          "end": 4492,
+          "base": 1792824063.6,
+          "medianMeters": 2.305332392372334,
+          "p90Meters": 5.721740431883868,
+          "samples": 107
+        }
+      ]
+    }
+  },
+  "b8cc1c55a09b2922d473b97df2bd7359a63e282f44db62ae13ba7c762b268cdb": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20261025\\20261025-006370001.ld",
+    "ldHash": "b8cc1c55a09b2922d473b97df2bd7359a63e282f44db62ae13ba7c762b268cdb",
+    "clips": [
+      {
+        "path": "E:\\2026\\20261025\\videos\\2\\DJI_20261025162613_0104_D.MP4",
+        "duration": 1639.6213333333333,
+        "ldOffset": 1935,
+        "ldStart": 2156,
+        "ldEnd": 3574.6213333333335,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-25T07:25:34.100Z",
+        "cameraCorrectionSeconds": -39.90000000000006,
+        "validation": {
+          "correlation": 0.9889924159559612,
+          "runnerCorrelation": 0.6907134129217081,
+          "samples": 3275,
+          "medianMeters": 3.114561774492115,
+          "p90Meters": 6.204234623650066
+        },
+        "rtkPath": "E:\\2026\\20261025\\drive_2026-10-25.csv"
+      },
+      {
+        "path": "E:\\2026\\20261025\\videos\\2\\DJI_20261025165333_0105_D.MP4",
+        "duration": 1330.0454,
+        "ldOffset": 3574.4500000476837,
+        "ldStart": 3574.4500000476837,
+        "ldEnd": 4794,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-25T07:52:53.550Z",
+        "cameraCorrectionSeconds": -41.45000000000003,
+        "validation": {
+          "correlation": 0.9482688604343598,
+          "runnerCorrelation": 0.6372860905779536,
+          "samples": 2657,
+          "medianMeters": 3.114561774492115,
+          "p90Meters": 6.204234623650066
+        },
+        "rtkPath": "E:\\2026\\20261025\\drive_2026-10-25.csv"
+      },
+      {
+        "path": "E:\\2026\\20261025\\videos\\2\\DJI_20261025165333_0105_D.MP4",
+        "duration": 1330.0454,
+        "ldOffset": 3567.4500000476837,
+        "ldStart": 4794,
+        "ldEnd": 4897.495400047684,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-25T07:52:53.550Z",
+        "cameraCorrectionSeconds": -41.45000000000003,
+        "validation": {
+          "correlation": 0.9482688604343598,
+          "runnerCorrelation": 0.6372860905779536,
+          "samples": 2657,
+          "medianMeters": 3.855749701639521,
+          "p90Meters": 8.896875673964539
+        },
+        "rtkPath": "E:\\2026\\20261025\\drive_2026-10-25.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 5304,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 1058,
+        "base": 1792901776.9
+      },
+      {
+        "start": 1058,
+        "end": 1506,
+        "base": 1792905575.7
+      },
+      {
+        "start": 1506,
+        "end": 1532,
+        "base": 1792906185
+      },
+      {
+        "start": 1532,
+        "end": 1549,
+        "base": 1792906646
+      },
+      {
+        "start": 1549,
+        "end": 2156,
+        "base": 1792910937.5
+      },
+      {
+        "start": 2156,
+        "end": 4794,
+        "base": 1792911199.1
+      },
+      {
+        "start": 4794,
+        "end": 5164,
+        "base": 1792911206.1
+      },
+      {
+        "start": 5164,
+        "end": 5303,
+        "base": 1792912345
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20261025\\drive_2026-10-25.csv",
+      "base": 1792889265.599,
+      "segments": [
+        {
+          "start": 1549,
+          "end": 2156,
+          "base": 1792910937.5,
+          "medianMeters": 3.0541220343032816,
+          "p90Meters": 6.177921864104422,
+          "samples": 270
+        },
+        {
+          "start": 2156,
+          "end": 4794,
+          "base": 1792911199.1,
+          "medianMeters": 3.114561774492115,
+          "p90Meters": 6.204234623650066,
+          "samples": 1095
+        },
+        {
+          "start": 4794,
+          "end": 5164,
+          "base": 1792911206.1,
+          "medianMeters": 3.855749701639521,
+          "p90Meters": 8.896875673964539,
+          "samples": 179
+        }
+      ]
+    }
+  },
+  "c852187a76a2e273c1db1c825ea85def09794b2e0e53b24b968490f127f1009f": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20261023\\20261022-006370000.ld",
+    "ldHash": "c852187a76a2e273c1db1c825ea85def09794b2e0e53b24b968490f127f1009f",
+    "clips": [
+      {
+        "path": "E:\\2026\\20261023\\videos\\오전\\DJI_20261023092302_0091_D.MP4",
+        "duration": 1639.6046333333334,
+        "ldOffset": 8103.950000047684,
+        "ldStart": 8142,
+        "ldEnd": 8181,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-23T00:22:28.450Z",
+        "cameraCorrectionSeconds": -34.55000000000008,
+        "validation": {
+          "correlation": 0.9935470654355947,
+          "runnerCorrelation": 0.30695017187526347,
+          "samples": 3274,
+          "medianMeters": 5.342866033046521,
+          "p90Meters": 6.775162654935321
+        },
+        "rtkPath": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv"
+      },
+      {
+        "path": "E:\\2026\\20261023\\videos\\오전\\DJI_20261023092302_0091_D.MP4",
+        "duration": 1639.6046333333334,
+        "ldOffset": 8028.950000047684,
+        "ldStart": 8183,
+        "ldEnd": 9668.554633381016,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-23T00:22:28.450Z",
+        "cameraCorrectionSeconds": -34.55000000000008,
+        "validation": {
+          "correlation": 0.9935470654355947,
+          "runnerCorrelation": 0.30695017187526347,
+          "samples": 3274,
+          "medianMeters": 3.3561313377267488,
+          "p90Meters": 5.884363140373698
+        },
+        "rtkPath": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv"
+      },
+      {
+        "path": "E:\\2026\\20261023\\videos\\오전\\DJI_20261023095022_0092_D.MP4",
+        "duration": 280.74713333333335,
+        "ldOffset": 9668.5,
+        "ldStart": 9668.5,
+        "ldEnd": 9840,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-23T00:49:48.000Z",
+        "cameraCorrectionSeconds": -36,
+        "validation": {
+          "correlation": 0.9927616633958828,
+          "runnerCorrelation": 0.4769013074096364,
+          "samples": 560,
+          "medianMeters": 3.3561313377267488,
+          "p90Meters": 5.884363140373698
+        },
+        "rtkPath": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv"
+      },
+      {
+        "path": "E:\\2026\\20261023\\videos\\오전\\DJI_20261023095022_0092_D.MP4",
+        "duration": 280.74713333333335,
+        "ldOffset": 9650.5,
+        "ldStart": 9840,
+        "ldEnd": 9889,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-23T00:49:48.000Z",
+        "cameraCorrectionSeconds": -36,
+        "validation": {
+          "correlation": 0.9927616633958828,
+          "runnerCorrelation": 0.4769013074096364,
+          "samples": 560,
+          "medianMeters": 4.198707055485407,
+          "p90Meters": 6.473464785246513
+        },
+        "rtkPath": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 9890,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 199,
+        "base": 1787398111.2
+      },
+      {
+        "start": 199,
+        "end": 284,
+        "base": 1787402050
+      },
+      {
+        "start": 284,
+        "end": 468,
+        "base": 1787403204.9
+      },
+      {
+        "start": 468,
+        "end": 596,
+        "base": 1787404125.7
+      },
+      {
+        "start": 767,
+        "end": 950,
+        "base": 1787786862.1
+      },
+      {
+        "start": 1083,
+        "end": 2307,
+        "base": 1788072356.5
+      },
+      {
+        "start": 2459,
+        "end": 2597,
+        "base": 1788665155.3
+      },
+      {
+        "start": 2608,
+        "end": 2728,
+        "base": 1788668367.6
+      },
+      {
+        "start": 2928,
+        "end": 2978,
+        "base": 1788687515.3
+      },
+      {
+        "start": 3022,
+        "end": 3428,
+        "base": 1789282147.6
+      },
+      {
+        "start": 3583,
+        "end": 4290,
+        "base": 1791169471.3
+      },
+      {
+        "start": 4405,
+        "end": 4647,
+        "base": 1792044458
+      },
+      {
+        "start": 4651,
+        "end": 4667,
+        "base": 1792044643.3
+      },
+      {
+        "start": 4901,
+        "end": 6098,
+        "base": 1792299859.2
+      },
+      {
+        "start": 6201,
+        "end": 6236,
+        "base": 1792646378.5
+      },
+      {
+        "start": 6236,
+        "end": 6306,
+        "base": 1792647030.2
+      },
+      {
+        "start": 6359,
+        "end": 6825,
+        "base": 1792701840.2
+      },
+      {
+        "start": 6825,
+        "end": 7448,
+        "base": 1792701852.2
+      },
+      {
+        "start": 7448,
+        "end": 7696,
+        "base": 1792704977.5
+      },
+      {
+        "start": 7696,
+        "end": 7945,
+        "base": 1792705112.6
+      },
+      {
+        "start": 7945,
+        "end": 7977,
+        "base": 1792706844.5
+      },
+      {
+        "start": 7980,
+        "end": 8004,
+        "base": 1792706844.4
+      },
+      {
+        "start": 8062,
+        "end": 8091,
+        "base": 1792706844.5
+      },
+      {
+        "start": 8142,
+        "end": 8181,
+        "base": 1792706844.5
+      },
+      {
+        "start": 8183,
+        "end": 9840,
+        "base": 1792706919.5
+      },
+      {
+        "start": 9840,
+        "end": 9889,
+        "base": 1792706937.5
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv",
+      "base": 1792714462.599,
+      "segments": [
+        {
+          "start": 8142,
+          "end": 8181,
+          "base": 1792706844.5,
+          "medianMeters": 5.342866033046521,
+          "p90Meters": 6.775162654935321,
+          "samples": 20
+        },
+        {
+          "start": 8183,
+          "end": 9840,
+          "base": 1792706919.5,
+          "medianMeters": 3.3561313377267488,
+          "p90Meters": 5.884363140373698,
+          "samples": 435
+        },
+        {
+          "start": 9840,
+          "end": 9889,
+          "base": 1792706937.5,
+          "medianMeters": 4.198707055485407,
+          "p90Meters": 6.473464785246513,
+          "samples": 25
+        }
+      ]
+    }
+  },
+  "43d8cdb74dd5bd020fe221e0e90df39c461e8927683b92ad1a8ae8b653c817bd": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20261023\\20261022-006370001.ld",
+    "ldHash": "43d8cdb74dd5bd020fe221e0e90df39c461e8927683b92ad1a8ae8b653c817bd",
+    "clips": [
+      {
+        "path": "E:\\2026\\20261023\\videos\\오후\\DJI_20261023135025_0093_D.MP4",
+        "duration": 1639.5879666666667,
+        "ldOffset": -131.59999990463257,
+        "ldStart": 37,
+        "ldEnd": 1507.9879667620341,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-23T04:49:50.000Z",
+        "cameraCorrectionSeconds": -36,
+        "validation": {
+          "correlation": 0.9947659983976963,
+          "runnerCorrelation": 0.6146100774382951,
+          "samples": 3275,
+          "medianMeters": 3.9012174467813496,
+          "p90Meters": 5.673650711507135
+        },
+        "rtkPath": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv"
+      },
+      {
+        "path": "E:\\2026\\20261023\\videos\\오후\\DJI_20261023141745_0094_D.MP4",
+        "duration": 538.2710666666667,
+        "ldOffset": 1507.9500000476837,
+        "ldStart": 1507.9500000476837,
+        "ldEnd": 1982,
+        "source": "dji-rtk",
+        "method": "DJI quaternion rotation correlated with RTK gyro; LD GPS UTC validated against RTK trajectory; not frame-certified",
+        "utcStart": "2026-10-23T05:17:09.550Z",
+        "cameraCorrectionSeconds": -36.45000000000003,
+        "validation": {
+          "correlation": 0.993763380072127,
+          "runnerCorrelation": 0.43284598394591534,
+          "samples": 1075,
+          "medianMeters": 3.9012174467813496,
+          "p90Meters": 5.673650711507135
+        },
+        "rtkPath": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv"
+      }
+    ],
+    "status": "matched",
+    "duration": 1983,
+    "clockSegments": [
+      {
+        "start": 14,
+        "end": 37,
+        "base": 1792730617.7
+      },
+      {
+        "start": 37,
+        "end": 1982,
+        "base": 1792731121.6
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "rtkSync": {
+      "path": "E:\\2026\\20261023\\2026-10-23\\drive_2026-10-23.csv",
+      "base": 1792714462.599,
+      "segments": [
+        {
+          "start": 37,
+          "end": 1982,
+          "base": 1792731121.6,
+          "medianMeters": 3.9012174467813496,
+          "p90Meters": 5.673650711507135,
+          "samples": 925
+        }
+      ]
+    }
+  },
+  "9c84bcf4774be428bfdd6da7791993980d65c498c17d144b7672e8c2fad4f4a4": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2025\\2025_11월\\10.31\\20251031-006370000.ld",
+    "ldHash": "9c84bcf4774be428bfdd6da7791993980d65c498c17d144b7672e8c2fad4f4a4",
+    "clips": [
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GOPR2616.MP4",
+        "duration": 624.64,
+        "ldOffset": 34783.359999895096,
+        "ldStart": 34793,
+        "ldEnd": 35407.999999895095,
+        "source": "gopro-imu",
+        "recordingGroup": "2616",
+        "chapter": 1,
+        "chapterCount": 2,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.9916165937067428,
+          "longitudinalCorrelation": 0.9806049184050306,
+          "samples": 6144,
+          "independentChapterOffsetDifference": 0
+        },
+        "patternAnchor": {
+          "offset": 34783.36000000006,
+          "correlation": 0.9872625790984677,
+          "runnerCorrelation": 0.4395872949731275
+        }
+      },
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GP012616.MP4",
+        "duration": 573.4061666666666,
+        "ldOffset": 35408,
+        "ldStart": 35408,
+        "ldEnd": 35858,
+        "source": "gopro-imu",
+        "recordingGroup": "2616",
+        "chapter": 2,
+        "chapterCount": 2,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.9927598266476388,
+          "longitudinalCorrelation": 0.9903287490677204,
+          "samples": 4496,
+          "independentChapterOffsetDifference": -0.0561666666471865
+        },
+        "patternAnchor": {
+          "offset": 34783.36000000006,
+          "correlation": 0.9872625790984677,
+          "runnerCorrelation": 0.4395872949731275
+        }
+      },
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GP012616.MP4",
+        "duration": 573.4061666666666,
+        "ldOffset": 35376,
+        "ldStart": 35858,
+        "ldEnd": 35943,
+        "source": "gopro-imu",
+        "recordingGroup": "2616",
+        "chapter": 2,
+        "chapterCount": 2,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.9619402542710523,
+          "longitudinalCorrelation": 0.979934743992319,
+          "samples": 849,
+          "independentChapterOffsetDifference": -0.0561666666471865
+        },
+        "patternAnchor": {
+          "offset": 34783.36000000006,
+          "correlation": 0.9872625790984677,
+          "runnerCorrelation": 0.4395872949731275
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 36105,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 93,
+        "base": 1752320945.8
+      },
+      {
+        "start": 93,
+        "end": 147,
+        "base": 1752326127.6
+      },
+      {
+        "start": 147,
+        "end": 163,
+        "base": 1752327624.4
+      },
+      {
+        "start": 163,
+        "end": 239,
+        "base": 1752327920.7
+      },
+      {
+        "start": 239,
+        "end": 258,
+        "base": 1752327988.4
+      },
+      {
+        "start": 258,
+        "end": 295,
+        "base": 1752328372.3
+      },
+      {
+        "start": 313,
+        "end": 590,
+        "base": 1752370586.7
+      },
+      {
+        "start": 678,
+        "end": 1206,
+        "base": 1752460259.6
+      },
+      {
+        "start": 1234,
+        "end": 1308,
+        "base": 1752460967.8
+      },
+      {
+        "start": 1371,
+        "end": 1402,
+        "base": 1752460967.9
+      },
+      {
+        "start": 1467,
+        "end": 1549,
+        "base": 1752460967.8
+      },
+      {
+        "start": 1571,
+        "end": 1629,
+        "base": 1752460967.8
+      },
+      {
+        "start": 1632,
+        "end": 1658,
+        "base": 1752460967.8
+      },
+      {
+        "start": 1662,
+        "end": 1791,
+        "base": 1752460967.8
+      },
+      {
+        "start": 1791,
+        "end": 2040,
+        "base": 1752461181.7
+      },
+      {
+        "start": 8481,
+        "end": 9314,
+        "base": 1760913248.9
+      },
+      {
+        "start": 9314,
+        "end": 9587,
+        "base": 1760914492.7
+      },
+      {
+        "start": 9587,
+        "end": 9635,
+        "base": 1760914873.5
+      },
+      {
+        "start": 9635,
+        "end": 9669,
+        "base": 1760920703.5
+      },
+      {
+        "start": 9669,
+        "end": 9845,
+        "base": 1760924841.9
+      },
+      {
+        "start": 9845,
+        "end": 9880,
+        "base": 1760924862.9
+      },
+      {
+        "start": 9880,
+        "end": 9914,
+        "base": 1760924877.9
+      },
+      {
+        "start": 9914,
+        "end": 10549,
+        "base": 1760926956.9
+      },
+      {
+        "start": 10549,
+        "end": 10907,
+        "base": 1760932728.6
+      },
+      {
+        "start": 10925,
+        "end": 10951,
+        "base": 1761001496.6
+      },
+      {
+        "start": 10951,
+        "end": 11093,
+        "base": 1761001635.6
+      },
+      {
+        "start": 11093,
+        "end": 11124,
+        "base": 1761001649.6
+      },
+      {
+        "start": 11124,
+        "end": 11646,
+        "base": 1761009251.8
+      },
+      {
+        "start": 11646,
+        "end": 12345,
+        "base": 1761009264.8
+      },
+      {
+        "start": 12348,
+        "end": 13446,
+        "base": 1761009679.5
+      },
+      {
+        "start": 13446,
+        "end": 13925,
+        "base": 1761010529.5
+      },
+      {
+        "start": 13925,
+        "end": 14113,
+        "base": 1761010544.5
+      },
+      {
+        "start": 14113,
+        "end": 14739,
+        "base": 1761011602.7
+      },
+      {
+        "start": 14739,
+        "end": 14949,
+        "base": 1761011647.7
+      },
+      {
+        "start": 15076,
+        "end": 15255,
+        "base": 1761083113.6
+      },
+      {
+        "start": 15255,
+        "end": 15305,
+        "base": 1761083982.9
+      },
+      {
+        "start": 15305,
+        "end": 15347,
+        "base": 1761084011.9
+      },
+      {
+        "start": 15347,
+        "end": 15389,
+        "base": 1761084016.9
+      },
+      {
+        "start": 15389,
+        "end": 15773,
+        "base": 1761086609.1
+      },
+      {
+        "start": 15773,
+        "end": 15794,
+        "base": 1761086766.1
+      },
+      {
+        "start": 15794,
+        "end": 16103,
+        "base": 1761088522
+      },
+      {
+        "start": 16103,
+        "end": 16177,
+        "base": 1761089532.4
+      },
+      {
+        "start": 16177,
+        "end": 16890,
+        "base": 1761092907
+      },
+      {
+        "start": 16890,
+        "end": 17155,
+        "base": 1761093186
+      },
+      {
+        "start": 17155,
+        "end": 17215,
+        "base": 1761095410.5
+      },
+      {
+        "start": 17215,
+        "end": 17232,
+        "base": 1761095432.5
+      },
+      {
+        "start": 17232,
+        "end": 17566,
+        "base": 1761095468.4
+      },
+      {
+        "start": 17566,
+        "end": 18931,
+        "base": 1761100796.5
+      },
+      {
+        "start": 18931,
+        "end": 19548,
+        "base": 1761100985.5
+      },
+      {
+        "start": 19548,
+        "end": 19759,
+        "base": 1761166028.5
+      },
+      {
+        "start": 19759,
+        "end": 19856,
+        "base": 1761166209.5
+      },
+      {
+        "start": 19856,
+        "end": 19898,
+        "base": 1761166795.7
+      },
+      {
+        "start": 19898,
+        "end": 19925,
+        "base": 1761166816.7
+      },
+      {
+        "start": 19925,
+        "end": 19948,
+        "base": 1761166892.7
+      },
+      {
+        "start": 19948,
+        "end": 19966,
+        "base": 1761166912.7
+      },
+      {
+        "start": 19966,
+        "end": 19992,
+        "base": 1761166962.7
+      },
+      {
+        "start": 19992,
+        "end": 20014,
+        "base": 1761166991.7
+      },
+      {
+        "start": 20014,
+        "end": 20030,
+        "base": 1761167011.7
+      },
+      {
+        "start": 20030,
+        "end": 20117,
+        "base": 1761167035.7
+      },
+      {
+        "start": 20130,
+        "end": 20171,
+        "base": 1761167163.7
+      },
+      {
+        "start": 20195,
+        "end": 20243,
+        "base": 1761167999.8
+      },
+      {
+        "start": 20243,
+        "end": 20313,
+        "base": 1761168505.3
+      },
+      {
+        "start": 20313,
+        "end": 20329,
+        "base": 1761168540.4
+      },
+      {
+        "start": 20329,
+        "end": 20357,
+        "base": 1761170576.2
+      },
+      {
+        "start": 20357,
+        "end": 21213,
+        "base": 1761175530.7
+      },
+      {
+        "start": 21213,
+        "end": 23253,
+        "base": 1761176296.9
+      },
+      {
+        "start": 23253,
+        "end": 24326,
+        "base": 1761177129.1
+      },
+      {
+        "start": 24326,
+        "end": 24710,
+        "base": 1761180167.4
+      },
+      {
+        "start": 24710,
+        "end": 25525,
+        "base": 1761248413
+      },
+      {
+        "start": 25525,
+        "end": 25911,
+        "base": 1761250198.4
+      },
+      {
+        "start": 25911,
+        "end": 26350,
+        "base": 1761250307.4
+      },
+      {
+        "start": 26350,
+        "end": 26367,
+        "base": 1761329046.7
+      },
+      {
+        "start": 26367,
+        "end": 26473,
+        "base": 1761337103.3
+      },
+      {
+        "start": 26491,
+        "end": 26519,
+        "base": 1761337116
+      },
+      {
+        "start": 26519,
+        "end": 26684,
+        "base": 1761341197.1
+      },
+      {
+        "start": 26694,
+        "end": 27275,
+        "base": 1761349434.9
+      },
+      {
+        "start": 27359,
+        "end": 27850,
+        "base": 1761424773.8
+      },
+      {
+        "start": 27956,
+        "end": 28052,
+        "base": 1761519777.3
+      },
+      {
+        "start": 28058,
+        "end": 28550,
+        "base": 1761520299.3
+      },
+      {
+        "start": 28550,
+        "end": 29329,
+        "base": 1761521537.8
+      },
+      {
+        "start": 29329,
+        "end": 29956,
+        "base": 1761521684.8
+      },
+      {
+        "start": 29956,
+        "end": 30066,
+        "base": 1761521717.8
+      },
+      {
+        "start": 30066,
+        "end": 30118,
+        "base": 1761521838.8
+      },
+      {
+        "start": 30118,
+        "end": 30165,
+        "base": 1761521891.8
+      },
+      {
+        "start": 30166,
+        "end": 30211,
+        "base": 1761521908.5
+      },
+      {
+        "start": 30211,
+        "end": 30316,
+        "base": 1761522015.2
+      },
+      {
+        "start": 30316,
+        "end": 30349,
+        "base": 1761522062.3
+      },
+      {
+        "start": 30349,
+        "end": 30607,
+        "base": 1761522466.3
+      },
+      {
+        "start": 30607,
+        "end": 30637,
+        "base": 1761522837
+      },
+      {
+        "start": 30637,
+        "end": 30730,
+        "base": 1761522899
+      },
+      {
+        "start": 30730,
+        "end": 30896,
+        "base": 1761523031
+      },
+      {
+        "start": 30898,
+        "end": 30930,
+        "base": 1761523808.5
+      },
+      {
+        "start": 30944,
+        "end": 30995,
+        "base": 1761523808.4
+      },
+      {
+        "start": 30997,
+        "end": 31025,
+        "base": 1761523808.4
+      },
+      {
+        "start": 31047,
+        "end": 31069,
+        "base": 1761523808.5
+      },
+      {
+        "start": 31075,
+        "end": 31106,
+        "base": 1761523808.4
+      },
+      {
+        "start": 31108,
+        "end": 31135,
+        "base": 1761523815.4
+      },
+      {
+        "start": 31137,
+        "end": 31160,
+        "base": 1761523815.4
+      },
+      {
+        "start": 31166,
+        "end": 31204,
+        "base": 1761523815.5
+      },
+      {
+        "start": 31468,
+        "end": 31779,
+        "base": 1761663709.8
+      },
+      {
+        "start": 31779,
+        "end": 32947,
+        "base": 1761664347.6
+      },
+      {
+        "start": 32965,
+        "end": 33203,
+        "base": 1761668206.5
+      },
+      {
+        "start": 33331,
+        "end": 33392,
+        "base": 1761760936.5
+      },
+      {
+        "start": 33432,
+        "end": 33513,
+        "base": 1761771545.3
+      },
+      {
+        "start": 33513,
+        "end": 33552,
+        "base": 1761771558.7
+      },
+      {
+        "start": 33553,
+        "end": 33641,
+        "base": 1761774594.5
+      },
+      {
+        "start": 33641,
+        "end": 33696,
+        "base": 1761776148.5
+      },
+      {
+        "start": 33696,
+        "end": 33774,
+        "base": 1761776777.9
+      },
+      {
+        "start": 33817,
+        "end": 33834,
+        "base": 1761831046.9
+      },
+      {
+        "start": 33834,
+        "end": 34207,
+        "base": 1761831296.6
+      },
+      {
+        "start": 34207,
+        "end": 34674,
+        "base": 1761831304.6
+      },
+      {
+        "start": 34674,
+        "end": 34711,
+        "base": 1761831315.8
+      },
+      {
+        "start": 34711,
+        "end": 34793,
+        "base": 1761832702.1
+      },
+      {
+        "start": 34793,
+        "end": 35212,
+        "base": 1761835205
+      },
+      {
+        "start": 35215,
+        "end": 35405,
+        "base": 1761835205
+      },
+      {
+        "start": 35408,
+        "end": 35556,
+        "base": 1761835205
+      },
+      {
+        "start": 35560,
+        "end": 35690,
+        "base": 1761835205
+      },
+      {
+        "start": 35697,
+        "end": 35787,
+        "base": 1761835205
+      },
+      {
+        "start": 35791,
+        "end": 35822,
+        "base": 1761835205
+      },
+      {
+        "start": 35829,
+        "end": 35858,
+        "base": 1761835205
+      },
+      {
+        "start": 35858,
+        "end": 35884,
+        "base": 1761835237
+      },
+      {
+        "start": 35890,
+        "end": 35943,
+        "base": 1761835237
+      },
+      {
+        "start": 35959,
+        "end": 36104,
+        "base": 1761835517.7
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "837081809acba28c0e224d286807bb5eb27ed23bebb07c8aed6f34f89202c7d6": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2025\\2025_11월\\10.31\\20251031-006370001.ld",
+    "ldHash": "837081809acba28c0e224d286807bb5eb27ed23bebb07c8aed6f34f89202c7d6",
+    "clips": [
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GOPR2617.MP4",
+        "duration": 624.64,
+        "ldOffset": 4.6600000858306885,
+        "ldStart": 275,
+        "ldEnd": 629.3000000858307,
+        "source": "gopro-imu",
+        "recordingGroup": "2617",
+        "chapter": 1,
+        "chapterCount": 3,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.9907313166570586,
+          "longitudinalCorrelation": 0.9672503293789942,
+          "samples": 3539,
+          "independentChapterOffsetDifference": 0
+        },
+        "patternAnchor": {
+          "offset": 4.660000000000009,
+          "correlation": 0.9804799453554427,
+          "runnerCorrelation": 0.31138745283468683
+        }
+      },
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GP012617.MP4",
+        "duration": 624.624,
+        "ldOffset": 629.2999999523163,
+        "ldStart": 629.2999999523163,
+        "ldEnd": 1253.9239999523163,
+        "source": "gopro-imu",
+        "recordingGroup": "2617",
+        "chapter": 2,
+        "chapterCount": 3,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.9914175390652602,
+          "longitudinalCorrelation": 0.9867772371449055,
+          "samples": 6240,
+          "independentChapterOffsetDifference": 0.025999999999157808
+        },
+        "patternAnchor": {
+          "offset": 4.660000000000009,
+          "correlation": 0.9804799453554427,
+          "runnerCorrelation": 0.31138745283468683
+        }
+      },
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GP022617.MP4",
+        "duration": 168.34133333333332,
+        "ldOffset": 1253.9240000247955,
+        "ldStart": 1253.9240000247955,
+        "ldEnd": 1287,
+        "source": "gopro-imu",
+        "recordingGroup": "2617",
+        "chapter": 3,
+        "chapterCount": 3,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.9531571742005027,
+          "longitudinalCorrelation": 0.9742245176310853,
+          "samples": 330,
+          "independentChapterOffsetDifference": null
+        },
+        "patternAnchor": {
+          "offset": 4.660000000000009,
+          "correlation": 0.9804799453554427,
+          "runnerCorrelation": 0.31138745283468683
+        }
+      },
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GP022617.MP4",
+        "duration": 168.34133333333332,
+        "ldOffset": 1243.9240000247955,
+        "ldStart": 1287,
+        "ldEnd": 1412.2653333581288,
+        "source": "gopro-imu",
+        "recordingGroup": "2617",
+        "chapter": 3,
+        "chapterCount": 3,
+        "method": "GoPro accelerometer pattern aligned with LD lateral and longitudinal G; recording chapter durations cross-checked; LD clock jumps handled separately",
+        "validation": {
+          "lateralCorrelation": 0.846207988643721,
+          "longitudinalCorrelation": 0.9663625075352728,
+          "samples": 1250,
+          "independentChapterOffsetDifference": null
+        },
+        "patternAnchor": {
+          "offset": 4.660000000000009,
+          "correlation": 0.9804799453554427,
+          "runnerCorrelation": 0.31138745283468683
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1631,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 35,
+        "base": 1761872934.2
+      },
+      {
+        "start": 35,
+        "end": 70,
+        "base": 1761873920.6
+      },
+      {
+        "start": 70,
+        "end": 87,
+        "base": 1761874269.6
+      },
+      {
+        "start": 87,
+        "end": 275,
+        "base": 1761885540.6
+      },
+      {
+        "start": 275,
+        "end": 1287,
+        "base": 1761885633.6
+      },
+      {
+        "start": 1287,
+        "end": 1435,
+        "base": 1761885643.6
+      },
+      {
+        "start": 1435,
+        "end": 1499,
+        "base": 1761885676.6
+      },
+      {
+        "start": 1499,
+        "end": 1630,
+        "base": 1761885682.6
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2025\\2025_11월\\10.31\\영상\\GP012617.MP4",
+        "shift": -0.0999999999999988,
+        "median": 12.586477486693008,
+        "p90": 27.296609455292906,
+        "n": 93
+      }
+    ]
+  },
+  "92bb5a5531b2cb5e1271d233259ef561a7e3293de9e3653133c6dad3e545dbd0": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\11월\\11월3일_예선_본선\\20241103-결승.ld",
+    "ldHash": "92bb5a5531b2cb5e1271d233259ef561a7e3293de9e3653133c6dad3e545dbd0",
+    "clips": [
+      {
+        "path": "E:/GOPR2595.MP4",
+        "duration": 624.64,
+        "ldOffset": 1293.6099999427795,
+        "ldStart": 1293.6099999427795,
+        "ldEnd": 1918.2499999427796,
+        "source": "gopro-pattern",
+        "recordingGroup": "2595",
+        "chapter": 1,
+        "chapterCount": 2,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9894616204144846,
+          "longitudinalCorrelation": 0.9202778042044577,
+          "samples": 6240
+        },
+        "patternAnchor": {
+          "video": "E:/GOPR2595.MP4",
+          "offset": 1293.559999999999,
+          "correlation": 0.9848454096906742,
+          "runnerCorrelation": 0.7120046417806584
+        }
+      },
+      {
+        "path": "E:/GP012595.MP4",
+        "duration": 399.23216666666667,
+        "ldOffset": 1918.2500000476837,
+        "ldStart": 1918.2500000476837,
+        "ldEnd": 2276,
+        "source": "gopro-pattern",
+        "recordingGroup": "2595",
+        "chapter": 2,
+        "chapterCount": 2,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9859856605978792,
+          "longitudinalCorrelation": 0.929659542403918,
+          "samples": 3574
+        },
+        "patternAnchor": {
+          "video": "E:/GOPR2595.MP4",
+          "offset": 1293.559999999999,
+          "correlation": 0.9848454096906742,
+          "runnerCorrelation": 0.7120046417806584
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 2358,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 864,
+        "base": 1730603118.4
+      },
+      {
+        "start": 864,
+        "end": 1241,
+        "base": 1730606950.7
+      },
+      {
+        "start": 1241,
+        "end": 1274,
+        "base": 1730606962.9
+      },
+      {
+        "start": 1274,
+        "end": 1290,
+        "base": 1730607015.1
+      },
+      {
+        "start": 1290,
+        "end": 2276,
+        "base": 1730607767.2
+      },
+      {
+        "start": 2276,
+        "end": 2357,
+        "base": 1730608878.5
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:/GP012595.MP4",
+        "shift": -1.1499999999999992,
+        "median": 67.05793134205531,
+        "p90": 154.54292220650927,
+        "n": 114
+      },
+      {
+        "path": "E:/GOPR2595.MP4",
+        "shift": 0.15000000000000122,
+        "median": 43.08692987072683,
+        "p90": 137.3080411785164,
+        "n": 110
+      }
+    ]
+  },
+  "1b0edefb575caefeaf915892eb0bd3896247e67ca7948dc00c84223e29f60003": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260301\\20260301-006370003.ld",
+    "ldHash": "1b0edefb575caefeaf915892eb0bd3896247e67ca7948dc00c84223e29f60003",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260301\\3pm\\GH012367.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 282.71733341217043,
+        "ldStart": 282.71733341217043,
+        "ldEnd": 814.2586667455038,
+        "source": "gopro-pattern",
+        "recordingGroup": "2367",
+        "chapter": 1,
+        "chapterCount": 3,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9873565134242092,
+          "longitudinalCorrelation": 0.9244121883598994,
+          "samples": 5309
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\3pm\\GH022367.MP4",
+          "offset": 814.158666666666,
+          "correlation": 0.9908666799501817,
+          "runnerCorrelation": 0.7322779035165041
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\3pm\\GH022367.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 814.2086666107177,
+        "ldStart": 814.2586667455038,
+        "ldEnd": 1345.749999944051,
+        "source": "gopro-pattern",
+        "recordingGroup": "2367",
+        "chapter": 2,
+        "chapterCount": 3,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9887863269445337,
+          "longitudinalCorrelation": 0.9317250026746643,
+          "samples": 5310
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\3pm\\GH022367.MP4",
+          "offset": 814.158666666666,
+          "correlation": 0.9908666799501817,
+          "runnerCorrelation": 0.7322779035165041
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\3pm\\GH032367.MP4",
+        "duration": 357.72403333333335,
+        "ldOffset": 1345.7500000476837,
+        "ldStart": 1345.7500000476837,
+        "ldEnd": 1703.474033381017,
+        "source": "gopro-pattern",
+        "recordingGroup": "2367",
+        "chapter": 3,
+        "chapterCount": 3,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9825973004418787,
+          "longitudinalCorrelation": 0.9225332464577197,
+          "samples": 3578
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\3pm\\GH022367.MP4",
+          "offset": 814.158666666666,
+          "correlation": 0.9908666799501817,
+          "runnerCorrelation": 0.7322779035165041
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1738,
+    "clockSegments": [
+      {
+        "start": 4,
+        "end": 1737,
+        "base": 1772344173.9
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260301\\3pm\\GH022367.MP4",
+        "shift": -2,
+        "median": 119.18916676520729,
+        "p90": 439.61862489225723,
+        "n": 118
+      },
+      {
+        "path": "E:\\2026\\20260301\\3pm\\GH012367.MP4",
+        "shift": -1.0499999999999992,
+        "median": 72.48450952699595,
+        "p90": 133.89300072578405,
+        "n": 133
+      },
+      {
+        "path": "E:\\2026\\20260301\\3pm\\GH032367.MP4",
+        "shift": -1.1499999999999992,
+        "median": 194.4731428165732,
+        "p90": 578.1545423625951,
+        "n": 168
+      }
+    ]
+  },
+  "7d195b068106d730618940efea10682386afa5ea5308258c446ba059de97aa21": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260301\\20260301-006370004.ld",
+    "ldHash": "7d195b068106d730618940efea10682386afa5ea5308258c446ba059de97aa21",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260301\\4pm\\GH012370.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 326.45866656303406,
+        "ldStart": 326.45866656303406,
+        "ldEnd": 857.9999998963674,
+        "source": "gopro-pattern",
+        "recordingGroup": "2370",
+        "chapter": 1,
+        "chapterCount": 3,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9859668394423079,
+          "longitudinalCorrelation": 0.9362854417836926,
+          "samples": 5310
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\4pm\\GH012370.MP4",
+          "offset": 326.45866666666666,
+          "correlation": 0.9896698437799063,
+          "runnerCorrelation": 0.7509896706413958
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\4pm\\GH022370.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 858,
+        "ldStart": 858,
+        "ldEnd": 1389.5413333333333,
+        "source": "gopro-pattern",
+        "recordingGroup": "2370",
+        "chapter": 2,
+        "chapterCount": 3,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9803772932704031,
+          "longitudinalCorrelation": 0.9320573379731564,
+          "samples": 5310
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\4pm\\GH012370.MP4",
+          "offset": 326.45866666666666,
+          "correlation": 0.9896698437799063,
+          "runnerCorrelation": 0.7509896706413958
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\4pm\\GH032370.MP4",
+        "duration": 364.51415,
+        "ldOffset": 1389.441333436966,
+        "ldStart": 1389.5413333333333,
+        "ldEnd": 1753.955483436966,
+        "source": "gopro-pattern",
+        "recordingGroup": "2370",
+        "chapter": 3,
+        "chapterCount": 3,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9853404626115869,
+          "longitudinalCorrelation": 0.9160680364320711,
+          "samples": 3649
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\4pm\\GH012370.MP4",
+          "offset": 326.45866666666666,
+          "correlation": 0.9896698437799063,
+          "runnerCorrelation": 0.7509896706413958
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1760,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 60,
+        "base": 1772346009.3
+      },
+      {
+        "start": 60,
+        "end": 1759,
+        "base": 1772349641.1
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260301\\4pm\\GH032370.MP4",
+        "shift": -1.4999999999999996,
+        "median": 22.16189751863573,
+        "p90": 36.250750927175474,
+        "n": 128
+      },
+      {
+        "path": "E:\\2026\\20260301\\4pm\\GH012370.MP4",
+        "shift": -1.3999999999999995,
+        "median": 16.10273394328,
+        "p90": 62.790041486289724,
+        "n": 106
+      },
+      {
+        "path": "E:\\2026\\20260301\\4pm\\GH022370.MP4",
+        "shift": -1.1999999999999993,
+        "median": 14.879221558165321,
+        "p90": 33.37617508829565,
+        "n": 109
+      }
+    ]
+  },
+  "d95d43f4b8748a9d814a43e2608460c1202ca7a181433bb4fc9969fadc0edfb1": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260417\\20260417-006370001.ld",
+    "ldHash": "d95d43f4b8748a9d814a43e2608460c1202ca7a181433bb4fc9969fadc0edfb1",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH022388.MP4",
+        "duration": 319.319,
+        "ldOffset": 383.7739999771118,
+        "ldStart": 383.7739999771118,
+        "ldEnd": 703.0929999771118,
+        "source": "gopro-pattern",
+        "recordingGroup": "2388",
+        "chapter": 1,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9959088114519804,
+          "longitudinalCorrelation": 0.972099305308736,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+          "offset": 1341.6809999999991,
+          "correlation": 0.9897037650089884,
+          "runnerCorrelation": 0.9787057061520227
+        }
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH032388.MP4",
+        "duration": 319.319,
+        "ldOffset": 703.0929999828338,
+        "ldStart": 703.0929999828338,
+        "ldEnd": 1022.4119999828338,
+        "source": "gopro-pattern",
+        "recordingGroup": "2388",
+        "chapter": 2,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9945371178774866,
+          "longitudinalCorrelation": 0.9729928595433522,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+          "offset": 1341.6809999999991,
+          "correlation": 0.9897037650089884,
+          "runnerCorrelation": 0.9787057061520227
+        }
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH042388.MP4",
+        "duration": 319.319,
+        "ldOffset": 1022.4119999885559,
+        "ldStart": 1022.4119999885559,
+        "ldEnd": 1341.7309999885558,
+        "source": "gopro-pattern",
+        "recordingGroup": "2388",
+        "chapter": 3,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9931046663401596,
+          "longitudinalCorrelation": 0.9699755752111933,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+          "offset": 1341.6809999999991,
+          "correlation": 0.9897037650089884,
+          "runnerCorrelation": 0.9787057061520227
+        }
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+        "duration": 319.319,
+        "ldOffset": 1341.680999994278,
+        "ldStart": 1341.7309999885558,
+        "ldEnd": 1660.999999994278,
+        "source": "gopro-pattern",
+        "recordingGroup": "2388",
+        "chapter": 4,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9940352532387295,
+          "longitudinalCorrelation": 0.9696434070687101,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+          "offset": 1341.6809999999991,
+          "correlation": 0.9897037650089884,
+          "runnerCorrelation": 0.9787057061520227
+        }
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH062388.MP4",
+        "duration": 319.319,
+        "ldOffset": 1661,
+        "ldStart": 1661,
+        "ldEnd": 1980.319,
+        "source": "gopro-pattern",
+        "recordingGroup": "2388",
+        "chapter": 5,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9946368467587823,
+          "longitudinalCorrelation": 0.94399391775284,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+          "offset": 1341.6809999999991,
+          "correlation": 0.9897037650089884,
+          "runnerCorrelation": 0.9787057061520227
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 2084,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 36,
+        "base": 1776389152.2
+      },
+      {
+        "start": 36,
+        "end": 76,
+        "base": 1776401614.7
+      },
+      {
+        "start": 76,
+        "end": 2083,
+        "base": 1776402157.7
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH052388.MP4",
+        "shift": -1.6499999999999997,
+        "median": 58.52717801722082,
+        "p90": 216.97419914343166,
+        "n": 106
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH022388.MP4",
+        "shift": -0.5999999999999988,
+        "median": 10.731142516458647,
+        "p90": 20.83739805588595,
+        "n": 126
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH042388.MP4",
+        "shift": -1.5499999999999996,
+        "median": 79.70354026016807,
+        "p90": 227.096834006347,
+        "n": 104
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH062388.MP4",
+        "shift": -0.899999999999999,
+        "median": 23.472981253107513,
+        "p90": 153.81707730430958,
+        "n": 195
+      },
+      {
+        "path": "E:\\2026\\20260417\\오후\\GH032388.MP4",
+        "shift": -1.5499999999999996,
+        "median": 49.84465160090118,
+        "p90": 164.9731449028457,
+        "n": 106
+      }
+    ]
+  },
+  "e8c1a97df1ce8c9f9a96d0e7b1d6d2c90222266f1b067dab51e60842fedafd39": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260502\\20260502-006370000.ld",
+    "ldHash": "e8c1a97df1ce8c9f9a96d0e7b1d6d2c90222266f1b067dab51e60842fedafd39",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260502\\GH012409.MP4",
+        "duration": 319.33866666666665,
+        "ldOffset": 1865.3423333644866,
+        "ldStart": 1997,
+        "ldEnd": 2184.6810000311534,
+        "source": "gopro-pattern",
+        "recordingGroup": "2409",
+        "chapter": 1,
+        "chapterCount": 5,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9933278465528159,
+          "longitudinalCorrelation": 0.9654054711204951,
+          "samples": 1875
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH022409.MP4",
+          "offset": 2184.6310000000035,
+          "correlation": 0.9930894882429266,
+          "runnerCorrelation": 0.6796710363224009
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022409.MP4",
+        "duration": 319.319,
+        "ldOffset": 2184.6310000419617,
+        "ldStart": 2184.6810000311534,
+        "ldEnd": 2503.9500000419616,
+        "source": "gopro-pattern",
+        "recordingGroup": "2409",
+        "chapter": 2,
+        "chapterCount": 5,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9957612671457359,
+          "longitudinalCorrelation": 0.9673608367974535,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH022409.MP4",
+          "offset": 2184.6310000000035,
+          "correlation": 0.9930894882429266,
+          "runnerCorrelation": 0.6796710363224009
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH032409.MP4",
+        "duration": 319.319,
+        "ldOffset": 2503.9500000476837,
+        "ldStart": 2503.9500000476837,
+        "ldEnd": 2823.2690000476837,
+        "source": "gopro-pattern",
+        "recordingGroup": "2409",
+        "chapter": 3,
+        "chapterCount": 5,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9953414647036083,
+          "longitudinalCorrelation": 0.9696732511078974,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH022409.MP4",
+          "offset": 2184.6310000000035,
+          "correlation": 0.9930894882429266,
+          "runnerCorrelation": 0.6796710363224009
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH042409.MP4",
+        "duration": 319.319,
+        "ldOffset": 2823.2690000534058,
+        "ldStart": 2823.2690000534058,
+        "ldEnd": 3142.5880000534057,
+        "source": "gopro-pattern",
+        "recordingGroup": "2409",
+        "chapter": 4,
+        "chapterCount": 5,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9938296259066169,
+          "longitudinalCorrelation": 0.9650064385511885,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH022409.MP4",
+          "offset": 2184.6310000000035,
+          "correlation": 0.9930894882429266,
+          "runnerCorrelation": 0.6796710363224009
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH052409.MP4",
+        "duration": 224.36266666666666,
+        "ldOffset": 3142.5380000591276,
+        "ldStart": 3142.5880000534057,
+        "ldEnd": 3259,
+        "source": "gopro-pattern",
+        "recordingGroup": "2409",
+        "chapter": 5,
+        "chapterCount": 5,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9956305656097336,
+          "longitudinalCorrelation": 0.9282751197560423,
+          "samples": 1163
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH022409.MP4",
+          "offset": 2184.6310000000035,
+          "correlation": 0.9930894882429266,
+          "runnerCorrelation": 0.6796710363224009
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 3260,
+    "clockSegments": [
+      {
+        "start": 29,
+        "end": 719,
+        "base": 1777597822.7
+      },
+      {
+        "start": 786,
+        "end": 870,
+        "base": 1777617774
+      },
+      {
+        "start": 870,
+        "end": 1138,
+        "base": 1777618851
+      },
+      {
+        "start": 1140,
+        "end": 1200,
+        "base": 1777622954.3
+      },
+      {
+        "start": 1207,
+        "end": 1289,
+        "base": 1777625108.4
+      },
+      {
+        "start": 1343,
+        "end": 1870,
+        "base": 1777674846.4
+      },
+      {
+        "start": 1870,
+        "end": 1892,
+        "base": 1777676099.4
+      },
+      {
+        "start": 1892,
+        "end": 1955,
+        "base": 1777676681.5
+      },
+      {
+        "start": 1955,
+        "end": 1992,
+        "base": 1777677079.9
+      },
+      {
+        "start": 1997,
+        "end": 3259,
+        "base": 1777679691.2
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260502\\GH022409.MP4",
+        "shift": -0.44999999999999873,
+        "median": 167.53865170023016,
+        "p90": 313.62938369181927,
+        "n": 134
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH032409.MP4",
+        "shift": -0.049999999999998795,
+        "median": 275.63576792318986,
+        "p90": 838.5257822126277,
+        "n": 82
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH012409.MP4",
+        "shift": -1.4499999999999995,
+        "median": 15.612614151917601,
+        "p90": 88.7785144199154,
+        "n": 43
+      }
+    ]
+  },
+  "b491e8a6345ece76b6e45b3f90400241ee9d79ae3aa6983da7c0f599438bb081": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260502\\20260502-006370003.ld",
+    "ldHash": "b491e8a6345ece76b6e45b3f90400241ee9d79ae3aa6983da7c0f599438bb081",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260502\\GH012423.MP4",
+        "duration": 319.33866666666665,
+        "ldOffset": 75.30433330535888,
+        "ldStart": 105,
+        "ldEnd": 394.5929999828339,
+        "source": "gopro-pattern",
+        "recordingGroup": "2423",
+        "chapter": 1,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9799150308795201,
+          "longitudinalCorrelation": 0.8878690768674362,
+          "samples": 2892
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH042423.MP4",
+          "offset": 1033.1809999999996,
+          "correlation": -0.9877741061790598,
+          "runnerCorrelation": -0.8933075490118758
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022423.MP4",
+        "duration": 319.319,
+        "ldOffset": 394.5929999828339,
+        "ldStart": 394.5929999828339,
+        "ldEnd": 713.9119999828339,
+        "source": "gopro-pattern",
+        "recordingGroup": "2423",
+        "chapter": 2,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9840022384872661,
+          "longitudinalCorrelation": 0.926348584224942,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH042423.MP4",
+          "offset": 1033.1809999999996,
+          "correlation": -0.9877741061790598,
+          "runnerCorrelation": -0.8933075490118758
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH032423.MP4",
+        "duration": 319.319,
+        "ldOffset": 713.9119999885559,
+        "ldStart": 713.9119999885559,
+        "ldEnd": 1033.2309999885558,
+        "source": "gopro-pattern",
+        "recordingGroup": "2423",
+        "chapter": 3,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9828326306270838,
+          "longitudinalCorrelation": 0.9364997677540406,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH042423.MP4",
+          "offset": 1033.1809999999996,
+          "correlation": -0.9877741061790598,
+          "runnerCorrelation": -0.8933075490118758
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH042423.MP4",
+        "duration": 319.319,
+        "ldOffset": 1033.180999994278,
+        "ldStart": 1033.2309999885558,
+        "ldEnd": 1352.499999994278,
+        "source": "gopro-pattern",
+        "recordingGroup": "2423",
+        "chapter": 4,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9853849487978866,
+          "longitudinalCorrelation": 0.9174878462651112,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH042423.MP4",
+          "offset": 1033.1809999999996,
+          "correlation": -0.9877741061790598,
+          "runnerCorrelation": -0.8933075490118758
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH052423.MP4",
+        "duration": 319.319,
+        "ldOffset": 1352.6,
+        "ldStart": 1352.6,
+        "ldEnd": 1671.9189999999999,
+        "source": "gopro-pattern",
+        "recordingGroup": "2423",
+        "chapter": 5,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9745405982957326,
+          "longitudinalCorrelation": 0.9463992523521376,
+          "samples": 3189
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH042423.MP4",
+          "offset": 1033.1809999999996,
+          "correlation": -0.9877741061790598,
+          "runnerCorrelation": -0.8933075490118758
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1814,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 105,
+        "base": 1777697566.9
+      },
+      {
+        "start": 105,
+        "end": 1813,
+        "base": 1777701037.2
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260502\\GH012423.MP4",
+        "shift": -1.2999999999999994,
+        "median": 57.91670239870576,
+        "p90": 210.42864913688072,
+        "n": 159
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH042423.MP4",
+        "shift": -1.7499999999999998,
+        "median": 284.9213387123563,
+        "p90": 2181.006941075845,
+        "n": 145
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH052423.MP4",
+        "shift": -1.4499999999999995,
+        "median": 79.72066922627165,
+        "p90": 845.4488665637201,
+        "n": 137
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH032423.MP4",
+        "shift": -0.9999999999999991,
+        "median": 78.44715133227457,
+        "p90": 201.6751848993641,
+        "n": 103
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022423.MP4",
+        "shift": -2,
+        "median": 203.09739081094713,
+        "p90": 1237.328174530049,
+        "n": 147
+      }
+    ]
+  },
+  "809fe19c9703eeeaaffd7f7841cd69dbbf2fb00d9218dd325c177d20eda7440a": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260502\\20260502-006370004.ld",
+    "ldHash": "809fe19c9703eeeaaffd7f7841cd69dbbf2fb00d9218dd325c177d20eda7440a",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260502\\GH012424.MP4",
+        "duration": 319.33866666666665,
+        "ldOffset": 161.4233332633972,
+        "ldStart": 279,
+        "ldEnd": 480.7619999300639,
+        "source": "gopro-pattern",
+        "recordingGroup": "2424",
+        "chapter": 1,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9954211880603849,
+          "longitudinalCorrelation": 0.9579398341449237,
+          "samples": 2014
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH032424.MP4",
+          "offset": 799.9809999999989,
+          "correlation": 0.9923375013858223,
+          "runnerCorrelation": 0.9671387804687236
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022424.MP4",
+        "duration": 319.319,
+        "ldOffset": 480.7119999408722,
+        "ldStart": 480.7619999300639,
+        "ldEnd": 800.0309999408722,
+        "source": "gopro-pattern",
+        "recordingGroup": "2424",
+        "chapter": 2,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9952521753042862,
+          "longitudinalCorrelation": 0.9658871143208512,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH032424.MP4",
+          "offset": 799.9809999999989,
+          "correlation": 0.9923375013858223,
+          "runnerCorrelation": 0.9671387804687236
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH032424.MP4",
+        "duration": 319.319,
+        "ldOffset": 800.0309999465942,
+        "ldStart": 800.0309999465942,
+        "ldEnd": 1119.3499999465942,
+        "source": "gopro-pattern",
+        "recordingGroup": "2424",
+        "chapter": 3,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9947332989225361,
+          "longitudinalCorrelation": 0.9671409238103414,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH032424.MP4",
+          "offset": 799.9809999999989,
+          "correlation": 0.9923375013858223,
+          "runnerCorrelation": 0.9671387804687236
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH042424.MP4",
+        "duration": 319.319,
+        "ldOffset": 1119.2999999523163,
+        "ldStart": 1119.3499999465942,
+        "ldEnd": 1438.6189999523162,
+        "source": "gopro-pattern",
+        "recordingGroup": "2424",
+        "chapter": 4,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9941214635237955,
+          "longitudinalCorrelation": 0.9662253290438146,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH032424.MP4",
+          "offset": 799.9809999999989,
+          "correlation": 0.9923375013858223,
+          "runnerCorrelation": 0.9671387804687236
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH052424.MP4",
+        "duration": 319.319,
+        "ldOffset": 1438.6189999580383,
+        "ldStart": 1438.6189999580383,
+        "ldEnd": 1757.9379999580383,
+        "source": "gopro-pattern",
+        "recordingGroup": "2424",
+        "chapter": 5,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9932013876980872,
+          "longitudinalCorrelation": 0.9703696689950276,
+          "samples": 3190
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH032424.MP4",
+          "offset": 799.9809999999989,
+          "correlation": 0.9923375013858223,
+          "runnerCorrelation": 0.9671387804687236
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH062424.MP4",
+        "duration": 169.408,
+        "ldOffset": 1757.8879999637604,
+        "ldStart": 1757.9379999580383,
+        "ldEnd": 1927.2959999637603,
+        "source": "gopro-pattern",
+        "recordingGroup": "2424",
+        "chapter": 6,
+        "chapterCount": 6,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9701607992456981,
+          "longitudinalCorrelation": 0.9359373425245696,
+          "samples": 1700
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH032424.MP4",
+          "offset": 799.9809999999989,
+          "correlation": 0.9923375013858223,
+          "runnerCorrelation": 0.9671387804687236
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 2012,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 279,
+        "base": 1777702858.2
+      },
+      {
+        "start": 279,
+        "end": 2011,
+        "base": 1777706339.6
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260502\\GH012424.MP4",
+        "shift": -2,
+        "median": 29.025694758671886,
+        "p90": 151.54703668719924,
+        "n": 64
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH032424.MP4",
+        "shift": -1.8499999999999999,
+        "median": 18.178026279103317,
+        "p90": 55.591870346819334,
+        "n": 22
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022424.MP4",
+        "shift": -1.2999999999999994,
+        "median": 37.09578014476609,
+        "p90": 150.5554840625671,
+        "n": 33
+      }
+    ]
+  },
+  "1973c9e161c13ad3886fbc9eb29265454727856712c09c700ff123506eb18943": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260502\\20260502-006370001.ld",
+    "ldHash": "1973c9e161c13ad3886fbc9eb29265454727856712c09c700ff123506eb18943",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260502\\GH012419.MP4",
+        "duration": 319.33866666666665,
+        "ldOffset": 106.0613332748413,
+        "ldStart": 106.0613332748413,
+        "ldEnd": 425.399999941508,
+        "source": "gopro-pattern",
+        "recordingGroup": "2419",
+        "chapter": 1,
+        "chapterCount": 2,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9802238354949246,
+          "longitudinalCorrelation": 0.9083296488148389,
+          "samples": 3189
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH012419.MP4",
+          "offset": 105.96133333333327,
+          "correlation": -0.9909853078497143,
+          "runnerCorrelation": 0.5188046300145852
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022419.MP4",
+        "duration": 236.95338333333333,
+        "ldOffset": 425.2999999523163,
+        "ldStart": 425.399999941508,
+        "ldEnd": 563,
+        "source": "gopro-pattern",
+        "recordingGroup": "2419",
+        "chapter": 2,
+        "chapterCount": 2,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9836723619595115,
+          "longitudinalCorrelation": 0.9032537514804286,
+          "samples": 1376
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH012419.MP4",
+          "offset": 105.96133333333327,
+          "correlation": -0.9909853078497143,
+          "runnerCorrelation": 0.5188046300145852
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH012420.MP4",
+        "duration": 319.33866666666665,
+        "ldOffset": 671.3113332748413,
+        "ldStart": 708,
+        "ldEnd": 990.649999941508,
+        "source": "gopro-pattern",
+        "recordingGroup": "2420",
+        "chapter": 1,
+        "chapterCount": 2,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9758861058323787,
+          "longitudinalCorrelation": 0.9211802009158082,
+          "samples": 2822
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH012420.MP4",
+          "offset": 671.2113333333328,
+          "correlation": -0.9914988338489985,
+          "runnerCorrelation": -0.6959892675435553
+        }
+      },
+      {
+        "path": "E:\\2026\\20260502\\GH022420.MP4",
+        "duration": 62.51245,
+        "ldOffset": 990.4499999523163,
+        "ldStart": 990.649999941508,
+        "ldEnd": 1008,
+        "source": "gopro-pattern",
+        "recordingGroup": "2420",
+        "chapter": 2,
+        "chapterCount": 2,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": -0.9621116240503562,
+          "longitudinalCorrelation": 0.9578195227000721,
+          "samples": 174
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260502\\GH012420.MP4",
+          "offset": 671.2113333333328,
+          "correlation": -0.9914988338489985,
+          "runnerCorrelation": -0.6959892675435553
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1051,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 563,
+        "base": 1777686976.1
+      },
+      {
+        "start": 563,
+        "end": 588,
+        "base": 1777687022.1
+      },
+      {
+        "start": 588,
+        "end": 708,
+        "base": 1777687351.7
+      },
+      {
+        "start": 708,
+        "end": 1050,
+        "base": 1777687630
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  },
+  "cc6b3d3847dd733633700d69de021dfcd0941ebaed7972b8b6809679d35bce88": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260301\\20260301-006370001.ld",
+    "ldHash": "cc6b3d3847dd733633700d69de021dfcd0941ebaed7972b8b6809679d35bce88",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH012363.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 120.63633322715759,
+        "ldStart": 399,
+        "ldEnd": 459,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 1,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9728698636740339,
+          "longitudinalCorrelation": 0.9015656550029528,
+          "samples": 599
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH012363.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 120.63633322715759,
+        "ldStart": 459,
+        "ldEnd": 519,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 1,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.974988419936431,
+          "longitudinalCorrelation": 0.866706447754617,
+          "samples": 600
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH012363.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 120.5863332271576,
+        "ldStart": 579,
+        "ldEnd": 639,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 1,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9788050253653373,
+          "longitudinalCorrelation": 0.8674162077658213,
+          "samples": 599
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH012363.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 120.48633322715759,
+        "ldStart": 639,
+        "ldEnd": 652.027666560491,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 1,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.951491016116846,
+          "longitudinalCorrelation": 0.9875492797325384,
+          "samples": 130
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH022363.MP4",
+        "duration": 531.5413333333333,
+        "ldOffset": 652.0776666641235,
+        "ldStart": 652.0776666641235,
+        "ldEnd": 1183.6189999974567,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 2,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9817272160633654,
+          "longitudinalCorrelation": 0.8808924291725189,
+          "samples": 5309
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+        "duration": 531.531,
+        "ldOffset": 1183.6690001010895,
+        "ldStart": 1183.6690001010895,
+        "ldEnd": 1715.2000001010895,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 3,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.972398427264942,
+          "longitudinalCorrelation": 0.8939087422142045,
+          "samples": 5310
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH042363.MP4",
+        "duration": 263.44651666666664,
+        "ldOffset": 1715.1,
+        "ldStart": 1719,
+        "ldEnd": 1779,
+        "source": "gopro-pattern",
+        "recordingGroup": "2363",
+        "chapter": 4,
+        "chapterCount": 4,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9805506000585746,
+          "longitudinalCorrelation": 0.8831534966333983,
+          "samples": 599
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+          "offset": 1183.718999999999,
+          "correlation": 0.9882134142353408,
+          "runnerCorrelation": 0.8812307794526784
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1953,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 39,
+        "base": 1772330028.2
+      },
+      {
+        "start": 39,
+        "end": 1952,
+        "base": 1772330039.9
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH042363.MP4",
+        "shift": -1.7999999999999998,
+        "median": 68.42190898434932,
+        "p90": 93.70939754752426,
+        "n": 143
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH012363.MP4",
+        "shift": 0,
+        "median": 40.223059296631256,
+        "p90": 107.80351033091057,
+        "n": 138
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH032363.MP4",
+        "shift": -0.899999999999999,
+        "median": 57.96858221285548,
+        "p90": 107.77705681453482,
+        "n": 123
+      },
+      {
+        "path": "E:\\2026\\20260301\\11am\\GH022363.MP4",
+        "shift": -1.3499999999999994,
+        "median": 67.3009892329077,
+        "p90": 127.54385128851982,
+        "n": 119
+      }
+    ]
+  },
+  "f8102156da751aa2ffc3f1ff83900895a67ecae48e74bfbfdc287c2af29ad98d": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20260301\\20260301-006370002.ld",
+    "ldHash": "f8102156da751aa2ffc3f1ff83900895a67ecae48e74bfbfdc287c2af29ad98d",
+    "clips": [
+      {
+        "path": "E:\\2026\\20260301\\1pm\\GH012365.MP4",
+        "duration": 476.94933333333336,
+        "ldOffset": 812.3006666660309,
+        "ldStart": 857,
+        "ldEnd": 917,
+        "source": "gopro-pattern",
+        "recordingGroup": "2365",
+        "chapter": 1,
+        "chapterCount": 1,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.979568770715583,
+          "longitudinalCorrelation": 0.8775914394584464,
+          "samples": 599
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\1pm\\GH012365.MP4",
+          "offset": 812.2006666666656,
+          "correlation": 0.9885768177029167,
+          "runnerCorrelation": -0.3867914258706479
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\1pm\\GH012365.MP4",
+        "duration": 476.94933333333336,
+        "ldOffset": 812.2506666660308,
+        "ldStart": 917,
+        "ldEnd": 977,
+        "source": "gopro-pattern",
+        "recordingGroup": "2365",
+        "chapter": 1,
+        "chapterCount": 1,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9749961605347933,
+          "longitudinalCorrelation": 0.8840003400131721,
+          "samples": 600
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\1pm\\GH012365.MP4",
+          "offset": 812.2006666666656,
+          "correlation": 0.9885768177029167,
+          "runnerCorrelation": -0.3867914258706479
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\1pm\\GH012365.MP4",
+        "duration": 476.94933333333336,
+        "ldOffset": 812.3006666660309,
+        "ldStart": 1037,
+        "ldEnd": 1097,
+        "source": "gopro-pattern",
+        "recordingGroup": "2365",
+        "chapter": 1,
+        "chapterCount": 1,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.984048496053995,
+          "longitudinalCorrelation": 0.8742587314585288,
+          "samples": 599
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\1pm\\GH012365.MP4",
+          "offset": 812.2006666666656,
+          "correlation": 0.9885768177029167,
+          "runnerCorrelation": -0.3867914258706479
+        }
+      },
+      {
+        "path": "E:\\2026\\20260301\\1pm\\GH012366.MP4",
+        "duration": 351.50933333333336,
+        "ldOffset": 1609.8406665802001,
+        "ldStart": 1609.8406665802001,
+        "ldEnd": 1961.3499999135336,
+        "source": "gopro-pattern",
+        "recordingGroup": "2366",
+        "chapter": 1,
+        "chapterCount": 1,
+        "method": "LD lateral/longitudinal acceleration pattern and recording chapter continuity; GPS clock discontinuities segmented",
+        "validation": {
+          "lateralCorrelation": 0.9807311935925976,
+          "longitudinalCorrelation": 0.8774314991184574,
+          "samples": 3516
+        },
+        "patternAnchor": {
+          "video": "E:\\2026\\20260301\\1pm\\GH012366.MP4",
+          "offset": 1609.7906666666654,
+          "correlation": 0.9928645220185716,
+          "runnerCorrelation": -0.4951963188553992
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1970,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 82,
+        "base": 1772332080.9
+      },
+      {
+        "start": 82,
+        "end": 305,
+        "base": 1772332091.9
+      },
+      {
+        "start": 316,
+        "end": 737,
+        "base": 1772338574.2
+      },
+      {
+        "start": 737,
+        "end": 1337,
+        "base": 1772338669.2
+      },
+      {
+        "start": 1337,
+        "end": 1413,
+        "base": 1772338680.4
+      },
+      {
+        "start": 1413,
+        "end": 1969,
+        "base": 1772338725.4
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification",
+    "candidates": [
+      {
+        "path": "E:\\2026\\20260301\\1pm\\GH012366.MP4",
+        "shift": -0.6499999999999988,
+        "median": 14.057311375488249,
+        "p90": 40.23457588181771,
+        "n": 103
+      }
+    ]
+  },
+  "6db5b669798fc6bf760b550f8f2d21d1c58ae4c516a80b1c5a568a9bfa21193c": {
+    "kind": "ld-video-sync",
+    "version": 1,
+    "ldPath": "E:\\2026\\20261025\\20261025-006370000.ld",
+    "ldHash": "6db5b669798fc6bf760b550f8f2d21d1c58ae4c516a80b1c5a568a9bfa21193c",
+    "clips": [
+      {
+        "path": "E:\\2026\\20261025\\videos\\1\\DJI_20261025085023_0101_D_joined.MP4",
+        "duration": 3247.444233333333,
+        "ldOffset": -1534.0942332744598,
+        "ldStart": 59,
+        "ldEnd": 1325,
+        "source": "dji-ld-imu",
+        "method": "DJI accelerometer matched directly to LD lateral and longitudinal acceleration; no RTK-clock claim",
+        "validation": {
+          "lateralCorrelation": -0.9883812895371827,
+          "longitudinalCorrelation": 0.9377072271974606,
+          "samples": 1264
+        },
+        "patternAnchor": {
+          "correlation": -0.9887300596947968,
+          "runnerCorrelation": -0.47610198060440373
+        }
+      }
+    ],
+    "status": "matched",
+    "duration": 1763,
+    "clockSegments": [
+      {
+        "start": 0,
+        "end": 22,
+        "base": 1792888966
+      },
+      {
+        "start": 22,
+        "end": 59,
+        "base": 1792889112.2
+      },
+      {
+        "start": 59,
+        "end": 1325,
+        "base": 1792889998.5
+      },
+      {
+        "start": 1325,
+        "end": 1762,
+        "base": 1792890085.3
+      }
+    ],
+    "dateNormalization": "GPS 1024-week rollover candidate chosen by filename date, accepted only after trajectory verification"
+  }
+}

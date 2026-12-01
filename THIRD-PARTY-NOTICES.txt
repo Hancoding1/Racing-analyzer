@@ -1,0 +1,14 @@
+LD Telemetry Viewer - GPL-3.0-or-later
+
+The MoTeC LD binary layout and scaling rules were adapted with reference to:
+gotzl/ldparser, https://github.com/gotzl/ldparser (GPL-3.0).
+The parser in src/features/ld-parser.js is a JavaScript implementation of this layout.
+See LICENSE for the GNU General Public License version 3.
+
+Electron and its bundled Chromium/Node.js components have separate licenses.
+The installer includes Electron's LICENSE.electron.txt and LICENSES.chromium.html.
+No affiliation with MoTeC is implied.
+
+LDX marker time unit reference (microseconds):
+https://pages.tobi.lutke.com/racingmagick/motec_format
+LDX groups are selected explicitly by the user; arbitrary marker groups are not merged.
