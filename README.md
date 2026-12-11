@@ -1,6 +1,6 @@
 # Racing-analyzer
 
-**MoTeC LD ver. | Windows x64**
+MoTeC LD file, Windows x64
 
 A desktop workspace for racing telemetry, lap and sector analysis, GPS/RTK tracks, synchronized video, tire temperatures, and vehicle setup.
 
