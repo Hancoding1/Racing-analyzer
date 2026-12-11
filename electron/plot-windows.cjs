@@ -1,4 +1,4 @@
-// 그래프, 타이어, 영상의 별도 창을 만들고 메인 창과 상태를 주고받는다.
+// 그래프, 타이어, 영상의 별도 창을 생성, 그리고 데이터 주구받게
 
 const path = require("node:path");
 function installPlotWindows({ ipcMain, BrowserWindow }, getMain) {
