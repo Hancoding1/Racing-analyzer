@@ -1,4 +1,4 @@
-// 지도에 주행 궤적, 섹션 경계와 현재 위치를 그린다.
+
 
 import { YONGIN_MAP } from "./bundled-map.js";
 import { SECTION_PROFILE } from "./sections-config.js";
