@@ -1,17 +1,9 @@
-const {
-  app,
-  BrowserWindow,
-  Menu,
-  session,
-  dialog,
-  ipcMain,
-} = require("electron");
+const { app, BrowserWindow, Menu, session, dialog, ipcMain } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const devMode = !app.isPackaged && process.argv.includes("--dev");
 const profileArg = process.argv.find((a) => a.startsWith("--test-profile="));
-if (profileArg && !app.isPackaged)
-  app.setPath("userData", path.resolve(profileArg.slice(15)));
+if (profileArg && !app.isPackaged) app.setPath("userData", path.resolve(profileArg.slice(15)));
 let window;
 require("./analysis-files.cjs").installAnalysisIPC(ipcMain, () => window);
 const closePlots = require("./plot-windows.cjs").installPlotWindows(
@@ -52,10 +44,7 @@ function createWindow() {
           { label: "기본 배율", role: "resetZoom" },
           { label: "전체 화면", role: "togglefullscreen" },
           ...(!app.isPackaged
-            ? [
-                { type: "separator" },
-                { label: "개발자 도구", role: "toggleDevTools" },
-              ]
+            ? [{ type: "separator" }, { label: "개발자 도구", role: "toggleDevTools" }]
             : []),
         ],
       },
@@ -88,8 +77,8 @@ function createWindow() {
   }
 }
 app.whenReady().then(() => {
-  session.defaultSession.setPermissionRequestHandler(
-    (_wc, _permission, callback) => callback(false),
+  session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) =>
+    callback(false),
   );
   session.defaultSession.setPermissionCheckHandler(() => false);
   session.defaultSession.webRequest.onBeforeRequest(

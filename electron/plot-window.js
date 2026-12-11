@@ -16,9 +16,7 @@ window.plotView.onFrame((p) => {
   document.getElementById("legend").textContent = p.legend;
   document.title = p.title;
 });
-document
-  .querySelectorAll("button")
-  .forEach((b) => (b.onclick = () => request(b.dataset.action)));
+document.querySelectorAll("button").forEach((b) => (b.onclick = () => request(b.dataset.action)));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     e.preventDefault();

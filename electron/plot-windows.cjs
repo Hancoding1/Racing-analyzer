@@ -34,20 +34,24 @@ function installPlotWindows({ ipcMain, BrowserWindow }, getMain) {
     w.setMenu(null);
     w.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     w.webContents.on("will-navigate", (ev) => ev.preventDefault());
-    w.loadFile(path.join(__dirname, id === -2 ? "video-window.html" : id === -1 ? "tyre-window.html" : "plot-window.html"));
+    w.loadFile(
+      path.join(
+        __dirname,
+        id === -2 ? "video-window.html" : id === -1 ? "tyre-window.html" : "plot-window.html",
+      ),
+    );
     if (id === -2) getMain()?.webContents.setBackgroundThrottling?.(false);
     w.on("closed", () => {
       windows.delete(id);
       if (id === -2) {
         getMain()?.webContents.setBackgroundThrottling?.(true);
-        getMain()?.webContents.send("plot-request", {id:-2,action:"closed"});
+        getMain()?.webContents.send("plot-request", { id: -2, action: "closed" });
       }
     });
   });
   ipcMain.on("plot-command", (e, p) => {
     const entry = [...windows].find(
-      ([, w]) =>
-        w.webContents === e.sender && e.senderFrame === w.webContents.mainFrame,
+      ([, w]) => w.webContents === e.sender && e.senderFrame === w.webContents.mainFrame,
     );
     if (!entry) return;
     const [id, w] = entry;
@@ -61,13 +65,82 @@ function installPlotWindows({ ipcMain, BrowserWindow }, getMain) {
       return;
     }
     if (p?.action === "video-control") {
-      if (id !== -2 || !["current","compare","sync","seek","speed","stop","volume0","volume1","mute0","mute1"].includes(p.control) || typeof p.value !== "string" || p.value.length > 256) return;
-      getMain()?.webContents.send("plot-request",{id,action:"video-control",control:p.control,value:p.value});
+      if (
+        id !== -2 ||
+        ![
+          "current",
+          "compare",
+          "sync",
+          "seek",
+          "speed",
+          "stop",
+          "volume0",
+          "volume1",
+          "mute0",
+          "mute1",
+        ].includes(p.control) ||
+        typeof p.value !== "string" ||
+        p.value.length > 256
+      )
+        return;
+      getMain()?.webContents.send("plot-request", {
+        id,
+        action: "video-control",
+        control: p.control,
+        value: p.value,
+      });
       return;
     }
     if (p?.action === "tyre-select") {
-      if (id !== -1 || !["lap", "file", "lap-check", "all", "none", "band-low", "band-high", "light-low", "light-high", "axis", "gpsCourse", "sectionFrom", "sectionTo", "wholeLap", "sensor-FL", "sensor-FR", "sensor-RL", "sensor-RR", "color-low", "color-high", "mirror-FL", "mirror-FR", "mirror-RL", "mirror-RR", "section", "seek", "speed", "stop", "graph-FL", "graph-FR", "graph-RL", "graph-RR"].includes(p.control) || typeof p.value !== "string" || p.value.length > 256) return;
-      getMain()?.webContents.send("plot-request", {id, action:"tyre-select", control:p.control, value:p.value, checked:p.checked === true, shiftKey:p.shiftKey === true, file:typeof p.file === "string" ? p.file.slice(0,256) : ""});
+      if (
+        id !== -1 ||
+        ![
+          "lap",
+          "file",
+          "lap-check",
+          "all",
+          "none",
+          "band-low",
+          "band-high",
+          "light-low",
+          "light-high",
+          "axis",
+          "gpsCourse",
+          "sectionFrom",
+          "sectionTo",
+          "wholeLap",
+          "sensor-FL",
+          "sensor-FR",
+          "sensor-RL",
+          "sensor-RR",
+          "color-low",
+          "color-high",
+          "mirror-FL",
+          "mirror-FR",
+          "mirror-RL",
+          "mirror-RR",
+          "section",
+          "seek",
+          "speed",
+          "stop",
+          "graph-FL",
+          "graph-FR",
+          "graph-RL",
+          "graph-RR",
+        ].includes(p.control) ||
+        typeof p.value !== "string" ||
+        p.value.length > 256
+      )
+        return;
+      getMain()?.webContents.send("plot-request", {
+        id,
+        action: "tyre-select",
+        control: p.control,
+        value: p.value,
+        checked: p.checked === true,
+        shiftKey: p.shiftKey === true,
+        file: typeof p.file === "string" ? p.file.slice(0, 256) : "",
+      });
       return;
     }
     if (!["frame", "in", "out", "reset", "play"].includes(p?.action)) return;
@@ -87,7 +160,8 @@ function installPlotWindows({ ipcMain, BrowserWindow }, getMain) {
       return;
     }
     if (p.id === -2 && p.video && JSON.stringify(p).length < 12 * 1024 * 1024) {
-      w.webContents.send("plot-image",p); return;
+      w.webContents.send("plot-image", p);
+      return;
     }
     if (p.id === -1 && typeof p.html === "string" && p.html.length < 8 * 1024 * 1024) {
       w.webContents.send("plot-image", p);

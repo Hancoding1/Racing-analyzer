@@ -6,11 +6,7 @@ function installAnalysisIPC(ipcMain, getWindow) {
     queues = new Map();
   function check(event) {
     const w = getWindow();
-    if (
-      !w ||
-      event.sender !== w.webContents ||
-      event.senderFrame !== w.webContents.mainFrame
-    )
+    if (!w || event.sender !== w.webContents || event.senderFrame !== w.webContents.mainFrame)
       throw Error("Invalid sender");
   }
   ipcMain.handle("analysis-open", async (event, filename) => {
@@ -32,18 +28,12 @@ function installAnalysisIPC(ipcMain, getWindow) {
       const stat = await fs.stat(sidecar);
       if (stat.size > 32 * 1024 * 1024) throw Error("설정 파일 크기 초과");
       record = JSON.parse(await fs.readFile(sidecar, "utf8"));
-      if (
-        record.kind !== "ld-analysis" ||
-        record.version !== 1 ||
-        record.hash !== hash
-      ) {
+      if (record.kind !== "ld-analysis" || record.version !== 1 || record.hash !== hash) {
         record = null;
-        warning =
-          "옆 설정 파일이 이 LD와 일치하지 않아 내부 설정을 사용합니다.";
+        warning = "옆 설정 파일이 이 LD와 일치하지 않아 내부 설정을 사용합니다.";
       }
     } catch (e) {
-      if (e.code !== "ENOENT")
-        warning = "옆 설정 파일을 읽지 못했습니다. 내부 설정을 사용합니다.";
+      if (e.code !== "ENOENT") warning = "옆 설정 파일을 읽지 못했습니다. 내부 설정을 사용합니다.";
     }
     return { token, hash, record, warning, path: filename };
   });
@@ -57,14 +47,11 @@ function installAnalysisIPC(ipcMain, getWindow) {
     )
       throw Error("Invalid LD reference");
     const stat = await fs.stat(filename);
-    if (stat.size > 512 * 1024 * 1024)
-      throw Error("한 파일은 512 MB까지 열 수 있습니다.");
+    if (stat.size > 512 * 1024 * 1024) throw Error("한 파일은 512 MB까지 열 수 있습니다.");
     const data = await fs.readFile(filename);
     const hash = crypto.createHash("sha256").update(data).digest("hex");
     if (hash !== expectedHash)
-      throw Error(
-        "파일 내용이 등록 당시와 다릅니다. 원래 LD 파일을 다시 연결하세요.",
-      );
+      throw Error("파일 내용이 등록 당시와 다릅니다. 원래 LD 파일을 다시 연결하세요.");
     const token = crypto.randomUUID();
     files.set(token, {
       hash,
@@ -112,8 +99,7 @@ function installAnalysisIPC(ipcMain, getWindow) {
         const candidate = path.join(root, sub, `drive_${iso}.csv`);
         try {
           const stat = await fs.stat(candidate);
-          if (stat.isFile() && stat.size <= 128 * 1024 * 1024)
-            candidates.push(candidate);
+          if (stat.isFile() && stat.size <= 128 * 1024 * 1024) candidates.push(candidate);
         } catch (e) {
           if (e.code !== "ENOENT") throw e;
         }
@@ -154,15 +140,12 @@ function installAnalysisIPC(ipcMain, getWindow) {
     )
       throw Error("Invalid analysis record");
     const text = JSON.stringify(record, null, 2);
-    if (Buffer.byteLength(text) > 32 * 1024 * 1024)
-      throw Error("설정 크기 초과");
+    if (Buffer.byteLength(text) > 32 * 1024 * 1024) throw Error("설정 크기 초과");
     const write = async () => {
       try {
         const old = JSON.parse(await fs.readFile(file.sidecar, "utf8"));
         if (old.kind !== "ld-analysis" || old.hash !== file.hash)
-          throw Error(
-            "기존 설정 파일이 다른 LD의 파일이어서 덮어쓰지 않았습니다.",
-          );
+          throw Error("기존 설정 파일이 다른 LD의 파일이어서 덮어쓰지 않았습니다.");
       } catch (e) {
         if (e.code !== "ENOENT") throw e;
       }
@@ -176,9 +159,7 @@ function installAnalysisIPC(ipcMain, getWindow) {
       }
       return true;
     };
-    const task = (queues.get(token) || Promise.resolve())
-      .catch(() => {})
-      .then(write);
+    const task = (queues.get(token) || Promise.resolve()).catch(() => {}).then(write);
     queues.set(token, task);
     return task;
   });

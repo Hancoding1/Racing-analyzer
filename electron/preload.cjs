@@ -1,7 +1,6 @@
 const { contextBridge, ipcRenderer, webUtils } = require("electron");
 contextBridge.exposeInMainWorld("ldAnalysisFiles", {
-  open: (file) =>
-    ipcRenderer.invoke("analysis-open", webUtils.getPathForFile(file)),
+  open: (file) => ipcRenderer.invoke("analysis-open", webUtils.getPathForFile(file)),
   openPath: (path) => ipcRenderer.invoke("analysis-open", path),
   read: (path, hash) => ipcRenderer.invoke("analysis-read", path, hash),
   video: (hash) => ipcRenderer.invoke("video-resolve", hash),
