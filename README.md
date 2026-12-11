@@ -8,7 +8,7 @@ A desktop workspace for racing telemetry, lap and sector analysis, GPS/RTK track
 
 [Download the latest Windows installer](https://github.com/Hancoding1/Racing-analyzer/releases/latest)
 
-Open **Assets**, download `LD-Telemetry-Viewer-Setup-0.40.8.exe`, and run the installer. Launch **LD Telemetry Viewer** after installation. The existing installation name is retained for compatibility with saved settings. MATLAB, MoTeC i2, Python, and Node.js are not required to run the application.
+Open **Assets**, download `LD-Telemetry-Viewer-Setup.exe`, and run the installer. Launch **LD Telemetry Viewer** after installation. The existing installation name is retained for compatibility with saved settings. MATLAB, MoTeC i2, Python, and Node.js are not required to run the application.
 
 ## Features
 

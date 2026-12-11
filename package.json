@@ -1,6 +1,6 @@
 {
   "name": "ld-telemetry-viewer",
-  "version": "0.40.8",
+  "version": "0.41.0",
   "private": true,
   "description": "Offline MoTeC LD channel and data viewer",
   "author": "LD Telemetry Viewer contributors",
@@ -48,7 +48,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "LD Telemetry Viewer",
-      "artifactName": "LD-Telemetry-Viewer-Setup-${version}.${ext}",
+      "artifactName": "LD-Telemetry-Viewer-Setup.${ext}",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true
     }
