@@ -239,6 +239,12 @@ export function createVideoComparison(api, sample) {
     unavailable("비교 영상 파일 경로·코덱을 확인하세요.");
   };
   return {
+    reloadAuto: () => {
+      hash = "";
+      record = null;
+      request++;
+      cache = "";
+    },
     refresh,
     sync,
     mapFrame: () => mapFrame,

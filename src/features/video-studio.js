@@ -370,6 +370,12 @@ export function createVideoStudio(api) {
   }
   return {
     detachedFrame,
+    reloadAuto: () => {
+      autoHash = "";
+      autoRequest++;
+      comparison.reloadAuto();
+      loadAutoVideo();
+    },
     refresh,
     sync,
     pause: () => {
