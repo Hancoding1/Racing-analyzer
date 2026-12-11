@@ -11,20 +11,13 @@ import {
 } from "./features/rtk.js";
 let mapPreferences = { source: "gps", color: "lap" };
 try {
-  const saved = JSON.parse(
-    localStorage.getItem("ld-map-preferences-v1") || "null",
-  );
-  if (["gps", "rtk", "both"].includes(saved?.source))
-    mapPreferences.source = saved.source;
-  if (["lap", "speed", "brake"].includes(saved?.color))
-    mapPreferences.color = saved.color;
+  const saved = JSON.parse(localStorage.getItem("ld-map-preferences-v1") || "null");
+  if (["gps", "rtk", "both"].includes(saved?.source)) mapPreferences.source = saved.source;
+  if (["lap", "speed", "brake"].includes(saved?.color)) mapPreferences.color = saved.color;
 } catch {}
 function saveMapPreferences() {
   try {
-    localStorage.setItem(
-      "ld-map-preferences-v1",
-      JSON.stringify(mapPreferences),
-    );
+    localStorage.setItem("ld-map-preferences-v1", JSON.stringify(mapPreferences));
   } catch {}
 }
 let rtkPanel = null;
@@ -47,10 +40,7 @@ import {
 import { createVideoStudio } from "./features/video-studio.js";
 import { TRACK_PROFILES } from "./features/track-profiles.js";
 let videoStudio = null;
-import {
-  alignLapStarts,
-  trackStartGeometry,
-} from "./features/start-alignment.js";
+import { alignLapStarts, trackStartGeometry } from "./features/start-alignment.js";
 import { distanceModel, sectionMetrics } from "./features/analysis.js";
 import { workspaceStore } from "./features/session-store.js";
 import { nearestXY, nearestTime } from "./features/inspection.js";
@@ -123,13 +113,9 @@ let nextSession = 1,
   groups = [],
   savedLayout = [];
 try {
-  const list = JSON.parse(
-    localStorage.getItem("ld-workspace-layout-v1") || "[]",
-  );
+  const list = JSON.parse(localStorage.getItem("ld-workspace-layout-v1") || "[]");
   if (Array.isArray(list))
-    savedLayout = list.filter((p) =>
-      ["x", "y", "w", "h"].every((k) => Number.isFinite(p[k])),
-    );
+    savedLayout = list.filter((p) => ["x", "y", "w", "h"].every((k) => Number.isFinite(p[k])));
 } catch {}
 function status(message, error = false) {
   $("status").textContent = message;
@@ -139,24 +125,19 @@ const dailySetupKey = "ld-daily-chassis-v1";
 let dailySetups = {};
 try {
   const stored = JSON.parse(localStorage.getItem(dailySetupKey) || "{}");
-  if (stored && typeof stored === "object" && !Array.isArray(stored))
-    dailySetups = stored;
+  if (stored && typeof stored === "object" && !Array.isArray(stored)) dailySetups = stored;
 } catch {}
 function setupDate(session) {
   return session.name.match(/^(\d{8})/)?.[1] || null;
 }
 function sharedSetupField(field) {
-  return (
-    /^(FL|FR|RL|RR)_(camber|toe|spring)$/.test(field) || field === "springUnit"
-  );
+  return /^(FL|FR|RL|RR)_(camber|toe|spring)$/.test(field) || field === "springUnit";
 }
 function applyDailySetup(session) {
   if (session.analysisSettings?.chassisOverride) return;
   const shared = dailySetups[setupDate(session)];
   if (!shared) return;
-  const fields = Object.fromEntries(
-    Object.entries(shared).filter(([k]) => sharedSetupField(k)),
-  );
+  const fields = Object.fromEntries(Object.entries(shared).filter(([k]) => sharedSetupField(k)));
   session.analysisSettings ||= {};
   session.analysisSettings.conditions = {
     ...(session.analysisSettings.conditions || {}),
@@ -165,22 +146,12 @@ function applyDailySetup(session) {
 }
 function shareDailySetup(session, field) {
   const date = setupDate(session);
-  if (
-    !date ||
-    session.analysisSettings?.chassisOverride ||
-    !sharedSetupField(field)
-  )
-    return;
+  if (!date || session.analysisSettings?.chassisOverride || !sharedSetupField(field)) return;
   const conditions = session.analysisSettings.conditions;
   const shared = dailySetups[date] || {};
   // Seed existing non-empty chassis values; only explicit edits clear a value.
   for (const [key, value] of Object.entries(conditions))
-    if (
-      sharedSetupField(key) &&
-      !(key in shared) &&
-      value !== null &&
-      value !== ""
-    )
+    if (sharedSetupField(key) && !(key in shared) && value !== null && value !== "")
       shared[key] = value;
   shared[field] = conditions[field];
   dailySetups[date] = shared;
@@ -189,8 +160,7 @@ function shareDailySetup(session, field) {
   } catch {
     status("날짜별 셋업 저장 실패", true);
   }
-  for (const item of state.sessions)
-    if (setupDate(item) === date) applyDailySetup(item);
+  for (const item of state.sessions) if (setupDate(item) === date) applyDailySetup(item);
 }
 
 let lapUseSerial = 0;
@@ -204,8 +174,7 @@ function sessionMetadata(session) {
     channels: session.data.channels.map((c) =>
       Object.fromEntries(
         Object.entries(c).filter(
-          ([, v]) =>
-            v === null || ["string", "number", "boolean"].includes(typeof v),
+          ([, v]) => v === null || ["string", "number", "boolean"].includes(typeof v),
         ),
       ),
     ),
@@ -243,12 +212,9 @@ function sessionRecord(session) {
 }
 function protectedSessionIds() {
   const ids = new Set(
-    state.sessions
-      .filter((s) => s.selected.size || s.id === state.focus)
-      .map((s) => s.id),
+    state.sessions.filter((s) => s.selected.size || s.id === state.focus).map((s) => s.id),
   );
-  for (const key of tyreDistribution?.snapshot().selected || [])
-    ids.add(Number(key.split(":")[0]));
+  for (const key of tyreDistribution?.snapshot().selected || []) ids.add(Number(key.split(":")[0]));
   return ids;
 }
 function unloadSession(session) {
@@ -270,13 +236,8 @@ function unloadSession(session) {
 }
 function sweepSessionMemory() {
   const pinned = protectedSessionIds();
-  let bytes = state.sessions.reduce(
-    (sum, s) => sum + (s.resident === false ? 0 : s.bytes),
-    0,
-  );
-  for (const session of [...state.sessions].sort(
-    (a, b) => (a.lastUse || 0) - (b.lastUse || 0),
-  )) {
+  let bytes = state.sessions.reduce((sum, s) => sum + (s.resident === false ? 0 : s.bytes), 0);
+  for (const session of [...state.sessions].sort((a, b) => (a.lastUse || 0) - (b.lastUse || 0))) {
     if (pinned.has(session.id)) continue;
     if (lapUseSerial - (session.lastUse || 0) >= 20 || bytes > 1024 ** 3) {
       if (unloadSession(session)) bytes -= session.bytes;
@@ -286,8 +247,7 @@ function sweepSessionMemory() {
 function recordLapUse(session) {
   lapUseSerial++;
   session.lastUse = lapUseSerial;
-  for (const s of state.sessions)
-    if (protectedSessionIds().has(s.id)) s.lastUse = lapUseSerial;
+  for (const s of state.sessions) if (protectedSessionIds().has(s.id)) s.lastUse = lapUseSerial;
   sweepSessionMemory();
 }
 async function autoLoadRTK(session) {
@@ -295,8 +255,7 @@ async function autoLoadRTK(session) {
     attachRTKChannels(session);
     if (
       session.analysisSettings.rtk.telemetry &&
-      (!session.analysisSettings.rtk.automatic ||
-        session.analysisSettings.rtk.clockSegments)
+      (!session.analysisSettings.rtk.automatic || session.analysisSettings.rtk.clockSegments)
     )
       return;
   }
@@ -323,8 +282,7 @@ async function autoLoadRTK(session) {
     if (
       verified?.segments?.length &&
       verified.base === data.base &&
-      verified.path.replace(/\\/g, "/").toLowerCase() ===
-        csv.path.replace(/\\/g, "/").toLowerCase()
+      verified.path.replace(/\\/g, "/").toLowerCase() === csv.path.replace(/\\/g, "/").toLowerCase()
     ) {
       data = alignRTKClockSegments(data, verified.segments);
       session.analysisSettings = {
@@ -342,17 +300,12 @@ async function autoLoadRTK(session) {
       };
       session.rtkStatus = "RTK · LD · DJI 공통 시간 동기화";
       attachRTKChannels(session);
-      applyStartAlignment(
-        session,
-        session.alignmentMode || "auto",
-        session.rawLaps,
-      );
+      applyStartAlignment(session, session.alignmentMode || "auto", session.rawLaps);
       return;
     }
     if (saved?.points?.length) {
       if (csv.name !== saved.file || data.base !== saved.base) {
-        session.rtkStatus =
-          "RTK 추가 채널: 기존 연결 CSV와 달라 수동 재연결 필요";
+        session.rtkStatus = "RTK 추가 채널: 기존 연결 CSV와 달라 수동 재연결 필요";
         return;
       }
       saved.telemetry = rtkTelemetrySlice(data, saved.offset, session.duration);
@@ -381,11 +334,7 @@ async function autoLoadRTK(session) {
     };
     session.rtkStatus = `RTK 자동 연결 · ${csv.name} · 위치차 ${match.error.toFixed(2)} m`;
     attachRTKChannels(session);
-    applyStartAlignment(
-      session,
-      session.alignmentMode || "auto",
-      session.rawLaps,
-    );
+    applyStartAlignment(session, session.alignmentMode || "auto", session.rawLaps);
   } catch (e) {
     session.rtkStatus = "RTK 미적용 · " + e.message;
   }
@@ -393,8 +342,7 @@ async function autoLoadRTK(session) {
 async function ensureSessionLoaded(session, suppliedBuffer = null) {
   if (!session) return false;
   if (session.resident !== false) return true;
-  if (pendingSessionLoads.has(session.id))
-    return pendingSessionLoads.get(session.id);
+  if (pendingSessionLoads.has(session.id)) return pendingSessionLoads.get(session.id);
   const task = (async () => {
     await Promise.resolve();
     session.loadError = "";
@@ -406,15 +354,9 @@ async function ensureSessionLoaded(session, suppliedBuffer = null) {
           throw Error("파일 내용이 등록 당시와 다릅니다.");
         buffer = suppliedBuffer;
       } else if (session.sourcePath && window.ldAnalysisFiles?.read) {
-        const result = await window.ldAnalysisFiles.read(
-          session.sourcePath,
-          session.analysisHash,
-        );
+        const result = await window.ldAnalysisFiles.read(session.sourcePath, session.analysisHash);
         const bytes = new Uint8Array(result.data);
-        buffer = bytes.buffer.slice(
-          bytes.byteOffset,
-          bytes.byteOffset + bytes.byteLength,
-        );
+        buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
         session.analysisToken = result.token;
       } else if (session.sourceFile) {
         buffer = await session.sourceFile.arrayBuffer();
@@ -423,8 +365,7 @@ async function ensureSessionLoaded(session, suppliedBuffer = null) {
       } else throw Error("원본 파일을 다시 연결하세요.");
       const parsed = parseLD(buffer);
       const settings = session.analysisSettings || {};
-      if (settings.rtk?.points?.length)
-        parsed.channels.rtkPoints = settings.rtk.points;
+      if (settings.rtk?.points?.length) parsed.channels.rtkPoints = settings.rtk.points;
       const speed = parsed.channels.find((c) => c.name === "Ground Speed");
       if (speed && !speed.unit)
         speed.unit = settings.groundSpeedUnit || settings.rtk?.speedUnit || "";
@@ -490,9 +431,7 @@ async function restoreSessionLibrary() {
     state.sessions = restored.sort(compareSessionFiles);
     tyreDistribution?.restore({
       selected: restored.flatMap((s) =>
-        (s.analysisSettings.distributionLaps || []).map(
-          (id) => `${s.id}:${id}`,
-        ),
+        (s.analysisSettings.distributionLaps || []).map((id) => `${s.id}:${id}`),
       ),
       file: String(restored[0]?.id || ""),
       axis: restored[0]?.analysisSettings.distribution?.axis || "distance",
@@ -503,15 +442,11 @@ async function restoreSessionLibrary() {
       lightBandHigh: restored[0]?.analysisSettings.distribution?.lightBandHigh,
     });
     nextSession = Math.max(0, ...state.sessions.map((s) => s.id)) + 1;
-    for (const date of saved.collapsedDates || [])
-      collapsedSessionDates.add(date);
+    for (const date of saved.collapsedDates || []) collapsedSessionDates.add(date);
     refreshSessions();
     renderFocus();
-    for (const s of state.sessions)
-      if (s.selected.size) await ensureSessionLoaded(s);
-    const active = state.sessions.find(
-      (s) => s.selected.size && s.resident !== false,
-    );
+    for (const s of state.sessions) if (s.selected.size) await ensureSessionLoaded(s);
+    const active = state.sessions.find((s) => s.selected.size && s.resident !== false);
     if (active) await setFocus(active);
     syncComparison();
     renderFocus();
@@ -534,9 +469,7 @@ async function reconnectSession(session) {
         throw Error("한 파일은 512 MB까지 연결할 수 있습니다.");
       const buffer = await file.arrayBuffer();
       if ((await ldFingerprint(buffer)) !== session.analysisHash)
-        throw Error(
-          "등록한 LD와 내용이 다른 파일입니다. 원래 파일을 선택하세요.",
-        );
+        throw Error("등록한 LD와 내용이 다른 파일입니다. 원래 파일을 선택하세요.");
       if (window.ldAnalysisFiles) {
         const info = await window.ldAnalysisFiles.open(file);
         if (info.hash !== session.analysisHash)
@@ -577,16 +510,11 @@ function lapLabel(lap) {
 }
 function displayTime(lap) {
   return formatLapTime(
-    lap.alignment?.status === "aligned"
-      ? lap.duration
-      : (lap.recordedDuration ?? lap.duration),
+    lap.alignment?.status === "aligned" ? lap.duration : (lap.recordedDuration ?? lap.duration),
   );
 }
 function uncertainty(lap) {
-  return [
-    lap.partialStart ? "시작 미확인" : "",
-    lap.partialEnd ? "끝 미확인" : "",
-  ]
+  return [lap.partialStart ? "시작 미확인" : "", lap.partialEnd ? "끝 미확인" : ""]
     .filter(Boolean)
     .join(" · ");
 }
@@ -607,18 +535,13 @@ function sectionResult(session, lapId) {
           points: [],
           note: "완료된 랩을 선택하면 GPS 섹션을 분석합니다. 미확인 주행 구간의 여러 바퀴를 섞지 않습니다.",
         }
-      : analyzeSections(
-          session.data.channels,
-          lap,
-          courseSectionProfile(sessionCourse(session)),
-        );
+      : analyzeSections(session.data.channels, lap, courseSectionProfile(sessionCourse(session)));
   session.sections.set(key, result);
   return result;
 }
 function sourceScope(session, lapId) {
   const lap = getLap(session, lapId);
-  if (!lap)
-    return { error: "랩 정보가 변경되었습니다. 데이터를 다시 추가하세요." };
+  if (!lap) return { error: "랩 정보가 변경되었습니다. 데이터를 다시 추가하세요." };
   if (state.section < 0) return { ...lap, origin: lap.start };
   const wanted = selectedSectionIds();
   const sections = wanted.map((id) =>
@@ -646,9 +569,7 @@ function resolveTrace(trace) {
   if (!session || !channel)
     return {
       ...trace,
-      error: session
-        ? "이 파일에 같은 이름·단위의 채널이 없습니다."
-        : "파일이 닫혔습니다.",
+      error: session ? "이 파일에 같은 이름·단위의 채널이 없습니다." : "파일이 닫혔습니다.",
       label: `F${sessionDisplayNumber(trace.session)} · ${lapLabel(lap)} · ${trace.channelName || "채널"}`,
     };
   const scope = sourceScope(session, trace.lap);
@@ -659,10 +580,7 @@ function resolveTrace(trace) {
         ? distanceChannel(session, trace.lap, channel)
         : trace.xSpec
           ? session.data.channels.find(
-              (c) =>
-                c.name === trace.xSpec.name &&
-                c.unit === trace.xSpec.unit &&
-                !c.error,
+              (c) => c.name === trace.xSpec.name && c.unit === trace.xSpec.unit && !c.error,
             )
           : null;
   return {
@@ -676,9 +594,7 @@ function resolveTrace(trace) {
       new Set(selectedEntries().map((e) => sessionCourse(e.session))).size > 1
         ? "코스 기준 거리: 롱/숏의 거리 원점·길이가 달라 같은 코스의 랩만 선택하세요."
         : undefined) ||
-      (trace.xSpec && !xChannel?.hz
-        ? "X축 채널이 없거나 시간 정보가 없습니다."
-        : undefined),
+      (trace.xSpec && !xChannel?.hz ? "X축 채널이 없거나 시간 정보가 없습니다." : undefined),
     label: `F${sessionDisplayNumber(session.id)} · ${session.name} · ${lapLabel(lap)} · ${channel.name}`,
     detail: `${trace.xSpec ? "X: " + trace.xSpec.name + " · " + (xChannel?.hz || "—") + " Hz / Y: " : ""}${channel.unit || "단위 없음"} · ${channel.hz} Hz · ${state.section < 0 ? "전체 랩/구간" : sectionRangeLabel()}`,
   };
@@ -691,27 +607,16 @@ function sessionDisplayNumber(id) {
 }
 function sessionClockMinutes(tail) {
   const text = tail.replace(/^[\s_-]+/, "");
-  const suffix = text.match(
-    /^(\d{1,2})(?:[:._-](\d{2}))?\s*(am|pm)(?=$|[^a-z])/i,
-  );
-  const prefix = text.match(
-    /^(am|pm|오전|오후)\s*(\d{1,2})(?:[:._-](\d{2})|시\s*(\d{1,2})분?)?/i,
-  );
+  const suffix = text.match(/^(\d{1,2})(?:[:._-](\d{2}))?\s*(am|pm)(?=$|[^a-z])/i);
+  const prefix = text.match(/^(am|pm|오전|오후)\s*(\d{1,2})(?:[:._-](\d{2})|시\s*(\d{1,2})분?)?/i);
   if (suffix || prefix) {
     const hour = Number(suffix ? suffix[1] : prefix[2]);
-    const minute = Number(
-      suffix ? suffix[2] || 0 : prefix[3] || prefix[4] || 0,
-    );
+    const minute = Number(suffix ? suffix[2] || 0 : prefix[3] || prefix[4] || 0);
     const period = (suffix ? suffix[3] : prefix[1]).toLowerCase();
     if (hour < 1 || hour > 12 || minute > 59) return null;
-    return (
-      ((hour % 12) + (period === "pm" || period === "오후" ? 12 : 0)) * 60 +
-      minute
-    );
+    return ((hour % 12) + (period === "pm" || period === "오후" ? 12 : 0)) * 60 + minute;
   }
-  const clock = text.match(
-    /^(\d{1,2})(?::(\d{2})|시(?:\s*(\d{1,2})분)?)(?=$|[^\d])/,
-  );
+  const clock = text.match(/^(\d{1,2})(?::(\d{2})|시(?:\s*(\d{1,2})분)?)(?=$|[^\d])/);
   if (clock) {
     const hour = Number(clock[1]),
       minute = Number(clock[2] || clock[3] || 0);
@@ -730,8 +635,7 @@ function compareSessionFiles(a, b) {
       tailB = y[2].replace(/\.ld$/i, "");
     const timeA = sessionClockMinutes(tailA),
       timeB = sessionClockMinutes(tailB);
-    if (timeA !== null && timeB !== null && timeA !== timeB)
-      return timeA - timeB;
+    if (timeA !== null && timeB !== null && timeA !== timeB) return timeA - timeB;
     // Keep recognized times together when legacy run-number files are mixed in.
     if ((timeA === null) !== (timeB === null)) return timeA === null ? 1 : -1;
     const nA = tailA.match(/^-(\d+)(.*)$/),
@@ -769,8 +673,7 @@ function videoPresence(session) {
   const hash = session.analysisHash;
   if (!hash) return { label: "영상 확인 대기", missing: false };
   if (!VIDEO_CATALOG[hash]) return { label: "자동매칭 대기", missing: true };
-  if (!window.ldAnalysisFiles?.video)
-    return { label: "영상 등록", missing: false };
+  if (!window.ldAnalysisFiles?.video) return { label: "영상 등록", missing: false };
   if (!videoPresenceCache.has(hash)) {
     videoPresenceCache.set(hash, { label: "영상 확인 중", missing: false });
     window.ldAnalysisFiles
@@ -826,11 +729,7 @@ function renderFocus() {
       const title =
         dateKey === "unknown"
           ? "날짜 미확인"
-          : dateKey.slice(0, 4) +
-            "." +
-            dateKey.slice(4, 6) +
-            "." +
-            dateKey.slice(6, 8);
+          : dateKey.slice(0, 4) + "." + dateKey.slice(4, 6) + "." + dateKey.slice(6, 8);
       const count = state.sessions.filter(
         (item) => (item.name.match(/^(\d{8})/)?.[1] || "unknown") === dateKey,
       ).length;
@@ -877,20 +776,11 @@ function renderFocus() {
     };
     const memory = el(
       "small",
-      session.loadError
-        ? "연결 필요"
-        : session.resident === false
-          ? "대기"
-          : "열림",
+      session.loadError ? "연결 필요" : session.resident === false ? "대기" : "열림",
       "session-memory-state",
     );
-    memory.title =
-      session.sourcePath || "필요할 때 원본 데이터를 다시 읽습니다.";
-    const videoBadge = el(
-      "small",
-      videoPresence(session).label,
-      "session-video-state",
-    );
+    memory.title = session.sourcePath || "필요할 때 원본 데이터를 다시 읽습니다.";
+    const videoBadge = el("small", videoPresence(session).label, "session-video-state");
     videoBadge.title =
       "자동 연결 기준. 미연결은 촬영 여부를 뜻하지 않으며, 영상 경로 확인은 등록 경로에서 찾지 못한 경우입니다.";
     heading.replaceChildren(name, memory, videoBadge, setup);
@@ -944,8 +834,7 @@ function renderFocus() {
       const b = el(
         "span",
         undefined,
-        "lap-item" +
-          (session.id === state.focus && id === state.lap ? " active" : ""),
+        "lap-item" + (session.id === state.focus && id === state.lap ? " active" : ""),
       );
       b.dataset.lap = id === null ? "all" : id;
       b.style.borderLeft = `3px solid ${lapColor(session, id)}`;
@@ -984,32 +873,22 @@ function renderChannels() {
   const q = $("search").value.toLowerCase();
   for (const c of s.data.channels) {
     if (!`${c.name} ${c.unit}`.toLowerCase().includes(q)) continue;
-    const o = el(
-      "option",
-      `${c.name} [${c.unit || "—"}]${c.error ? " · 읽기 제한" : ""}`,
-    );
+    const o = el("option", `${c.name} [${c.unit || "—"}]${c.error ? " · 읽기 제한" : ""}`);
     o.value = c.id;
     o.disabled = !!c.error;
     $("channelSelect").append(o);
   }
-  if (
-    [...$("channelSelect").options].some(
-      (o) => Number(o.value) === state.channel,
-    )
-  )
+  if ([...$("channelSelect").options].some((o) => Number(o.value) === state.channel))
     $("channelSelect").value = state.channel;
-  else
-    state.channel =
-      $("channelSelect").value !== "" ? Number($("channelSelect").value) : null;
+  else state.channel = $("channelSelect").value !== "" ? Number($("channelSelect").value) : null;
   channelInfo();
 }
 function channelInfo() {
   const c = currentSession()?.data.channels[state.channel];
-  $("channelInfo").textContent = c
-    ? `${c.hz} Hz · ${c.count.toLocaleString()}개 · ${c.type}`
-    : "";
+  $("channelInfo").textContent = c ? `${c.hz} Hz · ${c.count.toLocaleString()}개 · ${c.type}` : "";
   $("newGraph").disabled = !c || !!c.error;
-  $("overlay").disabled = !c || !tabGraphs().some(g => g.id === Number($("targetWindow").value)) || !!c.error;
+  $("overlay").disabled =
+    !c || !tabGraphs().some((g) => g.id === Number($("targetWindow").value)) || !!c.error;
 }
 function renderSections() {
   const s = currentSession(),
@@ -1022,13 +901,8 @@ function renderSections() {
   $("sections").style.setProperty("--section-columns", ids.length);
   for (let i = 0; i < ids.length; i++) {
     const section = result?.sections.find((s) => s.id === ids[i]);
-    const active =
-      state.section >= 0 && i >= state.section && i <= sectionLast();
-    const b = el(
-      "button",
-      sectionIdLabel(ids[i]),
-      "section-button" + (active ? " active" : ""),
-    );
+    const active = state.section >= 0 && i >= state.section && i <= sectionLast();
+    const b = el("button", sectionIdLabel(ids[i]), "section-button" + (active ? " active" : ""));
     b.dataset.section = i;
     b.dataset.sectionId = ids[i];
     b.disabled = !sectionAllowed(ids[i]);
@@ -1036,8 +910,7 @@ function renderSections() {
     b.setAttribute("aria-pressed", String(active));
     b.title = `${sectionIdLabel(ids[i])} · ${section?.matched ? formatLapTime(section.duration) : "교차 미검출/코스 불일치"} · Shift+클릭으로 범위 선택`;
     b.onclick = (event) => {
-      const anchor =
-        event.shiftKey && state.sectionAnchor >= 0 ? state.sectionAnchor : i;
+      const anchor = event.shiftKey && state.sectionAnchor >= 0 ? state.sectionAnchor : i;
       setSectionRange(anchor, i, anchor);
     };
     $("sections").append(b);
@@ -1080,8 +953,7 @@ async function setFocus(session) {
   restoreFileView(session);
   state.lap = session.selected.values().next().value ?? null;
   state.channel =
-    session.data.channels.find((c) => c.name === "Ground Speed" && !c.error)
-      ?.id ??
+    session.data.channels.find((c) => c.name === "Ground Speed" && !c.error)?.id ??
     session.data.channels.find((c) => !c.error)?.id ??
     null;
   state.page = 0;
@@ -1098,16 +970,11 @@ function initializeSessionGraphs(s) {
   const data = s.data;
   if (!state.graphs.length || state.graphs.some((g) => g.placeholder)) {
     const defaults = [];
-    for (const re of [
-      /^Ground Speed$/i,
-      /Throttle Pos/i,
-      /Brake Pres Front/i,
-    ]) {
+    for (const re of [/^Ground Speed$/i, /Throttle Pos/i, /Brake Pres Front/i]) {
       const c = data.channels.find((c) => re.test(c.name) && !c.error);
       if (c) defaults.push(c);
     }
-    if (!defaults.length)
-      defaults.push(...data.channels.filter((c) => !c.error).slice(0, 2));
+    if (!defaults.length) defaults.push(...data.channels.filter((c) => !c.error).slice(0, 2));
     const placeholders = state.graphs.filter((g) => g.placeholder);
     for (const [i, c] of defaults.entries()) {
       state.channel = c.id;
@@ -1125,13 +992,7 @@ function initializeSessionGraphs(s) {
     renderTable();
   }
 }
-async function addData(
-  data,
-  name,
-  bytes = 0,
-  buffer = null,
-  originalFile = null,
-) {
+async function addData(data, name, bytes = 0, buffer = null, originalFile = null) {
   data.channels.forEach((c, i) => (c.id = i));
   const detected = await detectLaps(data.channels);
   const s = {
@@ -1187,16 +1048,11 @@ async function loadFiles(files) {
         for (const session of state.sessions)
           if (!session.analysisHash && session.buffer)
             session.analysisHash = await ldFingerprint(session.buffer);
-        const existing = state.sessions.find(
-          (session) => session.analysisHash === hash,
-        );
+        const existing = state.sessions.find((session) => session.analysisHash === hash);
         if (existing) {
           existing.collapsed = false;
-          collapsedSessionDates.delete(
-            existing.name.match(/^(\d{8})/)?.[1] || "unknown",
-          );
-          if (existing.resident === false)
-            await ensureSessionLoaded(existing, buffer);
+          collapsedSessionDates.delete(existing.name.match(/^(\d{8})/)?.[1] || "unknown");
+          if (existing.resident === false) await ensureSessionLoaded(existing, buffer);
           await setFocus(existing);
           renderFocus();
           document
@@ -1228,8 +1084,7 @@ const board = attachWorkspace(
   (id) => {
     if (id === "map" || id === "video") return;
     state.active = Number(id);
-    if ($("targetWindow").querySelector(`option[value="${id}"]`))
-      $("targetWindow").value = id;
+    if ($("targetWindow").querySelector(`option[value="${id}"]`)) $("targetWindow").value = id;
     channelInfo();
   },
   (id) => scheduleDraw(Number(id)),
@@ -1341,38 +1196,41 @@ function graphById(id) {
 function updateTargets() {
   $("targetWindow").replaceChildren();
   for (const g of tabGraphs()) {
-    const o = el("option", `창 ${g.id} · ${g.variables.map(v => v.name).join(" + ") || g.title}`);
+    const o = el("option", `창 ${g.id} · ${g.variables.map((v) => v.name).join(" + ") || g.title}`);
     o.value = g.id;
     $("targetWindow").append(o);
   }
-  if (!tabGraphs().some((g) => g.id === state.active))
-    state.active = tabGraphs()[0]?.id ?? null;
+  if (!tabGraphs().some((g) => g.id === state.active)) state.active = tabGraphs()[0]?.id ?? null;
   if (state.active !== null) $("targetWindow").value = state.active;
   channelInfo();
 }
 function updateComparisonOrder() {
-  const selected = state.sessions.flatMap((s) =>
-    [...s.selected].map((lap) => `${s.id}:${lap}`),
-  );
+  const selected = state.sessions.flatMap((s) => [...s.selected].map((lap) => `${s.id}:${lap}`));
   const active = new Set(selected);
-  state.comparisonOrder = state.comparisonOrder.filter((key) =>
-    active.has(key),
-  );
+  state.comparisonOrder = state.comparisonOrder.filter((key) => active.has(key));
   for (const key of selected)
     if (!state.comparisonOrder.includes(key)) state.comparisonOrder.push(key);
 }
 function lapColor(session, lap) {
   const index = state.comparisonOrder.indexOf(`${session.id}:${lap}`);
-  return index < 0
-    ? "#66758a"
-    : SETTINGS.chartColors[index % SETTINGS.chartColors.length];
+  return index < 0 ? "#66758a" : SETTINGS.chartColors[index % SETTINGS.chartColors.length];
 }
 function graphChannelColor(base, name) {
   // Channel identity, not insertion order, determines the shade within a lap colour.
-  let hash=0;for(const ch of name) hash=(hash*31+ch.charCodeAt(0))>>>0;
-  const amount=[0,.18,.32,-.16,-.28,.42][hash%6];
-  const rgb=[1,3,5].map(i=>parseInt(base.slice(i,i+2),16));
-  return '#'+rgb.map(v=>Math.round(amount>=0?v+(255-v)*amount:v*(1+amount)).toString(16).padStart(2,'0')).join('');
+  let hash = 0;
+  for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  const amount = [0, 0.18, 0.32, -0.16, -0.28, 0.42][hash % 6];
+  const rgb = [1, 3, 5].map((i) => parseInt(base.slice(i, i + 2), 16));
+  return (
+    "#" +
+    rgb
+      .map((v) =>
+        Math.round(amount >= 0 ? v + (255 - v) * amount : v * (1 + amount))
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
 function syncComparison() {
   updateComparisonOrder();
@@ -1383,9 +1241,7 @@ function syncComparison() {
     state.section = -1;
     state.sectionEnd = -1;
     state.sectionAnchor = -1;
-    status(
-      "코스가 다른 랩이 추가되어 전체 랩으로 전환했습니다. 공통 섹션을 선택하세요.",
-    );
+    status("코스가 다른 랩이 추가되어 전체 랩으로 전환했습니다. 공통 섹션을 선택하세요.");
   }
   refreshReference();
   renderSectionTimes();
@@ -1408,7 +1264,7 @@ function syncComparison() {
             channelName: spec.name,
             derived: spec.derived,
             xSpec: graph.xSpec,
-            color: graphChannelColor(lapColor(session,lap),spec.name),
+            color: graphChannelColor(lapColor(session, lap), spec.name),
             hidden: old.get(key)?.hidden ?? false,
             dash: [],
           });
@@ -1428,11 +1284,7 @@ function syncComparison() {
 function addVariable(graph) {
   const channel = currentSession()?.data.channels[state.channel];
   if (!channel || channel.error) return false;
-  if (
-    graph.variables.some(
-      (v) => v.name === channel.name && v.unit === channel.unit,
-    )
-  ) {
+  if (graph.variables.some((v) => v.name === channel.name && v.unit === channel.unit)) {
     status("이 변수는 이미 표시 중입니다. 비교할 랩만 체크하세요.");
     return false;
   }
@@ -1503,11 +1355,13 @@ function axisControls(graph) {
   bar.append(el("span", "X"), x, el("span", "Y"), y, gg, style, label);
   const apply = (event) => {
     graph.xSpec = x.value ? JSON.parse(x.value) : null;
-    if (["distance", "courseDistance"].includes(graph.xSpec?.derived))
-      style.value = "line";
+    if (["distance", "courseDistance"].includes(graph.xSpec?.derived)) style.value = "line";
     if (y.value && event?.target === y) {
       const next = JSON.parse(y.value);
-      graph.variables = [next, ...graph.variables.slice(1).filter(v => v.name !== next.name || v.unit !== next.unit)];
+      graph.variables = [
+        next,
+        ...graph.variables.slice(1).filter((v) => v.name !== next.name || v.unit !== next.unit),
+      ];
     }
     applyAxisLayout(graph);
     syncComparison();
@@ -1520,12 +1374,8 @@ function axisControls(graph) {
   };
   gg.onclick = () => {
     const channels = currentSession()?.data.channels || [];
-    const lat = channels.find(
-        (c) => /^G Force Lat$/i.test(c.name) && c.hz && !c.error,
-      ),
-      lon = channels.find(
-        (c) => /^G Force Long$/i.test(c.name) && c.hz && !c.error,
-      );
+    const lat = channels.find((c) => /^G Force Lat$/i.test(c.name) && c.hz && !c.error),
+      lon = channels.find((c) => /^G Force Long$/i.test(c.name) && c.hz && !c.error);
     if (!lat || !lon) {
       status(
         "G Force Lat / G Force Long 채널을 찾지 못했습니다. X·Y 변수를 직접 선택하세요.",
@@ -1538,9 +1388,7 @@ function axisControls(graph) {
     equal.checked = true;
     applyAxisLayout(graph);
     syncComparison();
-    status(
-      "G-G: X=횡가속도, Y=종가속도. 원본 부호와 단위를 유지하며 선택 랩/섹션을 비교합니다.",
-    );
+    status("G-G: X=횡가속도, Y=종가속도. 원본 부호와 단위를 유지하며 선택 랩/섹션을 비교합니다.");
   };
   return { bar, x, y, equal, style };
 }
@@ -1553,10 +1401,7 @@ function refreshAxes(graph) {
         const spec = { name: c.name, unit: c.unit };
         specs.set(JSON.stringify(spec), spec);
       }
-  for (const spec of [
-    ...graph.variables,
-    ...(graph.xSpec ? [graph.xSpec] : []),
-  ])
+  for (const spec of [...graph.variables, ...(graph.xSpec ? [graph.xSpec] : [])])
     specs.set(JSON.stringify(spec), spec);
   axes.x.replaceChildren();
   axes.y.replaceChildren();
@@ -1630,8 +1475,7 @@ function insertGraph(id, destination) {
   } else if (destination.before)
     index = state.graphs.findIndex((g) => String(g.id) === destination.before);
   else if (destination.after)
-    index =
-      state.graphs.findIndex((g) => String(g.id) === destination.after) + 1;
+    index = state.graphs.findIndex((g) => String(g.id) === destination.after) + 1;
   if (index < 0) index = original;
   graph.row = destination.row;
   state.graphs.splice(Math.min(index, state.graphs.length), 0, graph);
@@ -1644,35 +1488,18 @@ function fitGraphs() {
   const currentGraphs = tabGraphs();
   const pages = Math.max(1, Math.ceil(currentGraphs.length / limit));
   state.graphPage = Math.min(state.graphPage, pages - 1);
-  const subset = currentGraphs.slice(
-    state.graphPage * limit,
-    (state.graphPage + 1) * limit,
-  );
+  const subset = currentGraphs.slice(state.graphPage * limit, (state.graphPage + 1) * limit);
   const mapItem = {
     id: "map",
     row: currentGraphs.length ? state.mapRow : 0,
     elements: { panel: $("mapWindow") },
   };
-  const groups = [
-    subset.filter((g) => g.row !== 1),
-    subset.filter((g) => g.row === 1),
-  ];
-  const mapIndex = groups[mapItem.row].findIndex(
-    (g) => g.id === state.mapBefore,
-  );
-  groups[mapItem.row].splice(
-    mapIndex < 0 ? groups[mapItem.row].length : mapIndex,
-    0,
-    mapItem,
-  );
-  if (
-    state.videoDocked &&
-    !document.querySelector("main").classList.contains("video-view")
-  ) {
+  const groups = [subset.filter((g) => g.row !== 1), subset.filter((g) => g.row === 1)];
+  const mapIndex = groups[mapItem.row].findIndex((g) => g.id === state.mapBefore);
+  groups[mapItem.row].splice(mapIndex < 0 ? groups[mapItem.row].length : mapIndex, 0, mapItem);
+  if (state.videoDocked && !document.querySelector("main").classList.contains("video-view")) {
     const group = groups[state.videoRow],
-      index = group.findIndex(
-        (g) => String(g.id) === String(state.videoBefore),
-      );
+      index = group.findIndex((g) => String(g.id) === String(state.videoBefore));
     group.splice(index < 0 ? group.length : index, 0, {
       id: "video",
       elements: { panel: $("videoWindow") },
@@ -1683,9 +1510,7 @@ function fitGraphs() {
   const h = currentGraphs.length ? (height - gap * 3) / 2 : height - gap * 2;
   for (const g of state.graphs) g.elements.panel.hidden = !subset.includes(g);
   groups.forEach((group, row) => {
-    const w =
-      ($("workspace").clientWidth - gap * (group.length + 1)) /
-      Math.max(1, group.length);
+    const w = ($("workspace").clientWidth - gap * (group.length + 1)) / Math.max(1, group.length);
     group.forEach((g, i) => {
       g.elements.panel.dataset.row = row;
       Object.assign(g.elements.panel.style, {
@@ -1704,9 +1529,7 @@ function fitGraphs() {
 }
 function maximizeGraph(graph) {
   graph.elements.panel.classList.toggle("is-maximized");
-  graph.elements.maximize.textContent = graph.elements.panel.classList.contains(
-    "is-maximized",
-  )
+  graph.elements.maximize.textContent = graph.elements.panel.classList.contains("is-maximized")
     ? "복원"
     : "크게";
   scheduleDraw(graph.id);
@@ -1726,10 +1549,7 @@ function zoomPlot(graph, factor, rx = 0.5, ry = 0.5) {
       ymax: y + (1 - ry) * h,
     };
   } else {
-    const width = Math.min(
-        p.maximum,
-        Math.max(0.001, (p.end - p.from) * factor),
-      ),
+    const width = Math.min(p.maximum, Math.max(0.001, (p.end - p.from) * factor)),
       center = p.from + rx * (p.end - p.from);
     graph.from = Math.max(0, Math.min(p.maximum - width, center - rx * width));
     graph.to = graph.from + width;
@@ -1738,17 +1558,13 @@ function zoomPlot(graph, factor, rx = 0.5, ry = 0.5) {
 }
 function shortFilename(name) {
   const base = name.replace(/\.ld$/i, "");
-  if (/^\d{8}-\d{6,}$/.test(base))
-    return base.slice(4, 8) + "-" + base.split("-")[1].slice(0, 6);
+  if (/^\d{8}-\d{6,}$/.test(base)) return base.slice(4, 8) + "-" + base.split("-")[1].slice(0, 6);
   return base.length > 16 ? base.slice(0, 9) + "…" + base.slice(-5) : base;
 }
 function shortTrace(trace) {
   const session = state.sessions.find((s) => s.id === trace.session),
-    name = shortFilename(
-      session?.name || `F${sessionDisplayNumber(trace.session)}`,
-    );
-  const duplicate =
-    state.sessions.filter((s) => shortFilename(s.name) === name).length > 1;
+    name = shortFilename(session?.name || `F${sessionDisplayNumber(trace.session)}`);
+  const duplicate = state.sessions.filter((s) => shortFilename(s.name) === name).length > 1;
   return `${name}${duplicate ? " (F" + trace.session + ")" : ""} · ${lapLabel(session ? getLap(session, trace.lap) : null)}`;
 }
 function tipScope(trace) {
@@ -1765,28 +1581,20 @@ function renderTips(graph, restore = false) {
   if (restore) ctx.putImageData(p.image, 0, 0);
   const occupied = [];
   for (const tip of graph.tips || []) {
-    const trace = graph.resolved.find(
-      (t) => t.key === tip.key && tipScope(t) === tip.scope,
-    );
+    const trace = graph.resolved.find((t) => t.key === tip.key && tipScope(t) === tip.scope);
     if (!trace || trace.hidden || trace.error || !!p.xy !== tip.xy) continue;
     const point = tip.point,
       relative = point.time - trace.start;
     if (relative < p.from || relative >= p.end) continue;
     let px, py;
     if (p.xy) {
-      px =
-        p.left + ((point.x - p.xmin) / (p.xmax - p.xmin)) * (p.right - p.left);
-      py =
-        p.bottom -
-        ((point.y - p.ymin) / (p.ymax - p.ymin)) * (p.bottom - p.top);
+      px = p.left + ((point.x - p.xmin) / (p.xmax - p.xmin)) * (p.right - p.left);
+      py = p.bottom - ((point.y - p.ymin) / (p.ymax - p.ymin)) * (p.bottom - p.top);
     } else {
       const scale = p.scales[trace.channel.unit || "단위 없음"];
       if (!scale || !(scale.max > scale.min)) continue;
-      px =
-        p.left + ((relative - p.from) / (p.end - p.from)) * (p.right - p.left);
-      py =
-        p.bottom -
-        ((point.y - scale.min) / (scale.max - scale.min)) * (p.bottom - p.top);
+      px = p.left + ((relative - p.from) / (p.end - p.from)) * (p.right - p.left);
+      py = p.bottom - ((point.y - scale.min) / (scale.max - scale.min)) * (p.bottom - p.top);
     }
     if (px < p.left || px > p.right || py < p.top || py > p.bottom) continue;
     const box = el("div", undefined, "graph-inspection"),
@@ -1813,10 +1621,7 @@ function renderTips(graph, restore = false) {
       h = box.offsetHeight;
     let left = Math.max(
         2,
-        Math.min(
-          area.clientWidth - w - 2,
-          px + 12 + w <= area.clientWidth ? px + 12 : px - w - 12,
-        ),
+        Math.min(area.clientWidth - w - 2, px + 12 + w <= area.clientWidth ? px + 12 : px - w - 12),
       ),
       top = Math.max(2, Math.min(area.clientHeight - h - 2, py - h - 10));
     for (const other of occupied)
@@ -1875,8 +1680,7 @@ function inspectGraph(graph, event) {
 }
 function enableLegendDrag(legends, area) {
   legends.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest(".legend-grip") || event.target.closest("button"))
-      return;
+    if (!event.target.closest(".legend-grip") || event.target.closest("button")) return;
     event.preventDefault();
     const grip = event.target.closest(".legend-grip"),
       x = event.clientX,
@@ -1887,21 +1691,9 @@ function enableLegendDrag(legends, area) {
     const move = (e) => {
       legends.style.right = "auto";
       legends.style.left =
-        Math.max(
-          0,
-          Math.min(
-            area.clientWidth - legends.offsetWidth,
-            left + e.clientX - x,
-          ),
-        ) + "px";
+        Math.max(0, Math.min(area.clientWidth - legends.offsetWidth, left + e.clientX - x)) + "px";
       legends.style.top =
-        Math.max(
-          0,
-          Math.min(
-            area.clientHeight - legends.offsetHeight,
-            top + e.clientY - y,
-          ),
-        ) + "px";
+        Math.max(0, Math.min(area.clientHeight - legends.offsetHeight, top + e.clientY - y)) + "px";
     };
     const end = () => {
       grip.removeEventListener("pointermove", move);
@@ -1919,8 +1711,7 @@ function addGraph(initialSpec = null) {
     return;
   }
   const channel =
-    currentSession()?.data.channels[state.channel] ||
-    (initialSpec?.name ? initialSpec : null);
+    currentSession()?.data.channels[state.channel] || (initialSpec?.name ? initialSpec : null);
   if (!channel) return;
   const graph = {
     id: nextGraph++,
@@ -1978,29 +1769,14 @@ function addGraph(initialSpec = null) {
   const zoom = el("button", "확대"),
     reset = el("button", "전체"),
     readout = el("span", "0초 기준", "cursor-readout");
-  footer.append(
-    el("span", "구간 초"),
-    from,
-    el("span", "~"),
-    to,
-    zoom,
-    reset,
-    readout,
-  );
+  footer.append(el("span", "구간 초"), from, el("span", "~"), to, zoom, reset, readout);
   zoom.onclick = () => {
     const a = Number(from.value),
       b = Number(to.value),
       max =
-        graph.resolved
-          ?.filter((t) => !t.error)
-          .reduce((n, t) => Math.max(n, t.end - t.start), 0) || 0;
-    if (
-      !Number.isFinite(a) ||
-      !Number.isFinite(b) ||
-      a < 0 ||
-      b <= a ||
-      b > max + 0.0001
-    ) {
+        graph.resolved?.filter((t) => !t.error).reduce((n, t) => Math.max(n, t.end - t.start), 0) ||
+        0;
+    if (!Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b <= a || b > max + 0.0001) {
       readout.textContent = "범위 확인";
       return;
     }
@@ -2092,20 +1868,8 @@ function addGraph(initialSpec = null) {
       const p = graph.plot;
       if (!p || p.empty) return;
       const rect = canvas.getBoundingClientRect(),
-        rx = Math.max(
-          0,
-          Math.min(
-            1,
-            (event.clientX - rect.left - p.left) / (p.right - p.left),
-          ),
-        ),
-        ry = Math.max(
-          0,
-          Math.min(
-            1,
-            (p.bottom - event.clientY + rect.top) / (p.bottom - p.top),
-          ),
-        );
+        rx = Math.max(0, Math.min(1, (event.clientX - rect.left - p.left) / (p.right - p.left))),
+        ry = Math.max(0, Math.min(1, (p.bottom - event.clientY + rect.top) / (p.bottom - p.top)));
       zoomPlot(graph, event.deltaY < 0 ? 0.8 : 1.25, rx, ry);
     },
     { passive: false },
@@ -2122,19 +1886,20 @@ function addGraph(initialSpec = null) {
         px = event.clientX - rect.left,
         py = event.clientY - rect.top;
       if (px < p.left || px > p.right || py < p.top || py > p.bottom) return;
-      const x =
-          p.xmin + ((px - p.left) / (p.right - p.left)) * (p.xmax - p.xmin),
+      const x = p.xmin + ((px - p.left) / (p.right - p.left)) * (p.xmax - p.xmin),
         y = p.ymin + ((p.bottom - py) / (p.bottom - p.top)) * (p.ymax - p.ymin);
       readout.textContent = `X ${x.toFixed(2)} / Y ${y.toFixed(2)} · 인접 원본 샘플`;
-      const now=performance.now();
-      if(now-(graph.lastMonitorAt||0)>=60) {
-        graph.lastMonitorAt=now;
-        for(const t of graph.resolved) {
-          const output=legends.querySelector(`[data-value="${t.id}"]`);
-          if(!output)continue;
-          const hit=nearestXY([t],p,px,py)?.point;
-          output.textContent=hit?`${fmt(hit.y)} ${t.channel?.unit||''}`:'—';
-          output.title=hit?`X ${hit.x.toFixed(2)} ${t.xChannel?.unit||''} · LD ${hit.time.toFixed(3)} s`:'';
+      const now = performance.now();
+      if (now - (graph.lastMonitorAt || 0) >= 60) {
+        graph.lastMonitorAt = now;
+        for (const t of graph.resolved) {
+          const output = legends.querySelector(`[data-value="${t.id}"]`);
+          if (!output) continue;
+          const hit = nearestXY([t], p, px, py)?.point;
+          output.textContent = hit ? `${fmt(hit.y)} ${t.channel?.unit || ""}` : "—";
+          output.title = hit
+            ? `X ${hit.x.toFixed(2)} ${t.xChannel?.unit || ""} · LD ${hit.time.toFixed(3)} s`
+            : "";
         }
       }
       return;
@@ -2143,9 +1908,7 @@ function addGraph(initialSpec = null) {
         0,
         Math.min(
           1,
-          (event.clientX -
-            canvas.getBoundingClientRect().left -
-            graph.plot.left) /
+          (event.clientX - canvas.getBoundingClientRect().left - graph.plot.left) /
             (graph.plot.right - graph.plot.left),
         ),
       ),
@@ -2153,9 +1916,7 @@ function addGraph(initialSpec = null) {
     paintCursor(canvas, graph.plot, time);
     readout.textContent = `${time.toFixed(2)} s`;
     for (const t of graph.resolved) {
-      const output = graph.elements.legends.querySelector(
-        `[data-value="${t.id}"]`,
-      );
+      const output = graph.elements.legends.querySelector(`[data-value="${t.id}"]`);
       if (!output) continue;
       if (t.error || t.hidden || !t.channel?.hz || time >= t.end - t.start) {
         output.textContent = "—";
@@ -2163,12 +1924,7 @@ function addGraph(initialSpec = null) {
       }
       const index = Math.round((t.start + time) * t.channel.hz),
         sampleTime = index / t.channel.hz;
-      if (
-        index < 0 ||
-        index >= t.channel.count ||
-        sampleTime < t.start ||
-        sampleTime >= t.end
-      ) {
+      if (index < 0 || index >= t.channel.count || sampleTime < t.start || sampleTime >= t.end) {
         output.textContent = "—";
         continue;
       }
@@ -2191,39 +1947,62 @@ function closeGraphChannelMenu() {
   graphChannelMenu?.remove();
   graphChannelMenu = null;
 }
-document.addEventListener("pointerdown", event => {
+document.addEventListener("pointerdown", (event) => {
   if (graphChannelMenu && !graphChannelMenu.contains(event.target)) closeGraphChannelMenu();
 });
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && graphChannelMenu) {
-    event.preventDefault();event.stopImmediatePropagation();closeGraphChannelMenu();
-  }
-},true);
+document.addEventListener(
+  "keydown",
+  (event) => {
+    if (event.key === "Escape" && graphChannelMenu) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeGraphChannelMenu();
+    }
+  },
+  true,
+);
 function showGraphChannelMenu(event, graph, trace) {
-  event.preventDefault();event.stopPropagation();closeGraphChannelMenu();
-  const spec=graph.variables.find(v=>v.name===trace.channelName && (!trace.channel || v.unit===trace.channel.unit));
-  if(!spec) return;
-  const menu=el('div',undefined,'graph-channel-menu');
-  menu.setAttribute('role','menu');
-  const heading=el('strong',spec.name),remove=el('button','이 그래프에서 채널 제거');
-  remove.setAttribute('role','menuitem');
-  remove.onclick=()=>{
+  event.preventDefault();
+  event.stopPropagation();
+  closeGraphChannelMenu();
+  const spec = graph.variables.find(
+    (v) => v.name === trace.channelName && (!trace.channel || v.unit === trace.channel.unit),
+  );
+  if (!spec) return;
+  const menu = el("div", undefined, "graph-channel-menu");
+  menu.setAttribute("role", "menu");
+  const heading = el("strong", spec.name),
+    remove = el("button", "이 그래프에서 채널 제거");
+  remove.setAttribute("role", "menuitem");
+  remove.onclick = () => {
     closeGraphChannelMenu();
-    if(!state.graphs.includes(graph))return;
-    graph.variables=graph.variables.filter(v=>!(v.name===spec.name && v.unit===spec.unit));
-    const removedKeys=new Set(graph.traces.filter(t=>t.channelName===spec.name && t.key.endsWith(':'+spec.unit)).map(t=>t.key));
-    graph.traces=graph.traces.filter(t=>!removedKeys.has(t.key));
-    graph.tips=(graph.tips||[]).filter(t=>!removedKeys.has(t.key));
-    graph.placeholder=false;graph.xyView=null;
-    graph.title=graph.variables.length ? graph.variables[0].name+(graph.xSpec?' / '+graph.xSpec.name:'') : '빈 그래프';
-    graph.elements.panel.querySelector('.window-name').value=graph.title;
-    renderGraph(graph);updateTargets();refreshPlayback();
+    if (!state.graphs.includes(graph)) return;
+    graph.variables = graph.variables.filter(
+      (v) => !(v.name === spec.name && v.unit === spec.unit),
+    );
+    const removedKeys = new Set(
+      graph.traces
+        .filter((t) => t.channelName === spec.name && t.key.endsWith(":" + spec.unit))
+        .map((t) => t.key),
+    );
+    graph.traces = graph.traces.filter((t) => !removedKeys.has(t.key));
+    graph.tips = (graph.tips || []).filter((t) => !removedKeys.has(t.key));
+    graph.placeholder = false;
+    graph.xyView = null;
+    graph.title = graph.variables.length
+      ? graph.variables[0].name + (graph.xSpec ? " / " + graph.xSpec.name : "")
+      : "빈 그래프";
+    graph.elements.panel.querySelector(".window-name").value = graph.title;
+    renderGraph(graph);
+    updateTargets();
+    refreshPlayback();
     status(`창 ${graph.id}에서 ${spec.name} 제거 · 다른 그래프와 원본 LD는 유지`);
   };
-  menu.append(heading,remove,el('small','이 그래프의 모든 랩에서 해당 채널만 제거'));
-  document.body.append(menu);graphChannelMenu=menu;
-  menu.style.left=Math.max(4,Math.min(event.clientX,innerWidth-menu.offsetWidth-8))+'px';
-  menu.style.top=Math.max(4,Math.min(event.clientY,innerHeight-menu.offsetHeight-8))+'px';
+  menu.append(heading, remove, el("small", "이 그래프의 모든 랩에서 해당 채널만 제거"));
+  document.body.append(menu);
+  graphChannelMenu = menu;
+  menu.style.left = Math.max(4, Math.min(event.clientX, innerWidth - menu.offsetWidth - 8)) + "px";
+  menu.style.top = Math.max(4, Math.min(event.clientY, innerHeight - menu.offsetHeight - 8)) + "px";
   remove.focus();
 }
 function renderGraph(graph) {
@@ -2250,53 +2029,75 @@ function renderGraph(graph) {
   body.hidden = !!graph.legendCollapsed;
   legends.append(body);
   const groups = new Map();
-  const sessions=[...state.sessions].sort(compareSessionFiles);
-  for(const session of sessions) {
-    const date=session.name.match(/^(\d{8})/)?.[1] || 'unknown';
-    const traces=graph.resolved.filter(t=>t.session===session.id).sort((a,b)=>{
-      const lapA=getLap(session,a.lap),lapB=getLap(session,b.lap);
-      return (lapA?.start||0)-(lapB?.start||0) || a.channelName.localeCompare(b.channelName,undefined,{numeric:true});
-    });
-    if(!traces.length) continue;
-    if(!groups.has(date)) groups.set(date,[]);
-    groups.get(date).push({session,traces});
+  const sessions = [...state.sessions].sort(compareSessionFiles);
+  for (const session of sessions) {
+    const date = session.name.match(/^(\d{8})/)?.[1] || "unknown";
+    const traces = graph.resolved
+      .filter((t) => t.session === session.id)
+      .sort((a, b) => {
+        const lapA = getLap(session, a.lap),
+          lapB = getLap(session, b.lap);
+        return (
+          (lapA?.start || 0) - (lapB?.start || 0) ||
+          a.channelName.localeCompare(b.channelName, undefined, { numeric: true })
+        );
+      });
+    if (!traces.length) continue;
+    if (!groups.has(date)) groups.set(date, []);
+    groups.get(date).push({ session, traces });
   }
-  for(const [date,files] of groups) {
-    const heading=el('div',date==='unknown'?'날짜 미확인':`${date.slice(0,4)}.${date.slice(4,6)}.${date.slice(6,8)}`,'legend-date');
+  for (const [date, files] of groups) {
+    const heading = el(
+      "div",
+      date === "unknown"
+        ? "날짜 미확인"
+        : `${date.slice(0, 4)}.${date.slice(4, 6)}.${date.slice(6, 8)}`,
+      "legend-date",
+    );
     body.append(heading);
-    for(const {session,traces} of files) {
-      let previousLap=Symbol();
-    for (const t of traces) {
-      const row = el("button", undefined, "trace legend-item"),
-        swatch = el("span", undefined, "legend-line"),
-        label = el("span", t.channelName, "trace-name");
-      if(previousLap!==t.lap) {
-        previousLap=t.lap;
-        body.append(el('div',`F${sessionDisplayNumber(session.id)} · ${shortFilename(session.name)} · ${lapLabel(getLap(session,t.lap))}`,'legend-lap'));
+    for (const { session, traces } of files) {
+      let previousLap = Symbol();
+      for (const t of traces) {
+        const row = el("button", undefined, "trace legend-item"),
+          swatch = el("span", undefined, "legend-line"),
+          label = el("span", t.channelName, "trace-name");
+        if (previousLap !== t.lap) {
+          previousLap = t.lap;
+          body.append(
+            el(
+              "div",
+              `F${sessionDisplayNumber(session.id)} · ${shortFilename(session.name)} · ${lapLabel(getLap(session, t.lap))}`,
+              "legend-lap",
+            ),
+          );
+        }
+        row.title = `${t.label}\n${t.error || t.detail}\n클릭하면 표시/숨김 · 우클릭하면 채널 제거`;
+        row.setAttribute("aria-label", shortTrace(t) + " 표시");
+        row.setAttribute("aria-pressed", String(!t.hidden));
+        row.classList.toggle("muted", !!t.hidden);
+        swatch.style.borderColor = t.color;
+        swatch.style.borderTopStyle = "solid";
+        if (graph.xSpec && graph.elements.axes.style.value === "scatter")
+          swatch.classList.add("legend-dot");
+        if (t.error) label.classList.add("error");
+        const initial = sampleAt(t, playback.time);
+        const value = el(
+          "span",
+          initial ? `${fmt(initial.y)} ${t.channel?.unit || ""}` : "—",
+          "trace-value",
+        );
+        value.dataset.value = t.id;
+        row.append(swatch, label, value);
+        row.oncontextmenu = (event) => showGraphChannelMenu(event, graph, t);
+        row.onclick = () => {
+          const original = graph.traces.find((s) => s.id === t.id);
+          original.hidden = !original.hidden;
+          row.classList.toggle("muted", original.hidden);
+          row.setAttribute("aria-pressed", String(!original.hidden));
+          scheduleDraw(graph.id);
+        };
+        body.append(row);
       }
-      row.title = `${t.label}\n${t.error || t.detail}\n클릭하면 표시/숨김 · 우클릭하면 채널 제거`;
-      row.setAttribute("aria-label", shortTrace(t) + " 표시");
-      row.setAttribute("aria-pressed", String(!t.hidden));
-      row.classList.toggle("muted", !!t.hidden);
-      swatch.style.borderColor = t.color;
-      swatch.style.borderTopStyle = "solid";
-      if (graph.xSpec && graph.elements.axes.style.value === "scatter")
-        swatch.classList.add("legend-dot");
-      if (t.error) label.classList.add("error");
-      const initial=sampleAt(t,playback.time);
-      const value = el("span", initial ? `${fmt(initial.y)} ${t.channel?.unit||''}` : "—", "trace-value");
-      value.dataset.value = t.id;
-      row.append(swatch, label, value);
-      row.oncontextmenu = event => showGraphChannelMenu(event,graph,t);
-      row.onclick = () => {
-        const original = graph.traces.find((s) => s.id === t.id);
-        original.hidden = !original.hidden;
-        row.classList.toggle("muted", original.hidden);
-        row.setAttribute("aria-pressed", String(!original.hidden));
-        scheduleDraw(graph.id);
-      };
-      body.append(row);
-    }
     }
   }
   scheduleDraw(graph.id);
@@ -2314,33 +2115,19 @@ function drawGraph(graph) {
     graph.xyView,
     graph.grid !== false,
   );
-  graph.elements.readout.textContent = graph.xSpec
-    ? `XY · ${graph.plot.count || 0}점`
-    : "0초 기준";
+  graph.elements.readout.textContent = graph.xSpec ? `XY · ${graph.plot.count || 0}점` : "0초 기준";
   graph.elements.from.value = graph.from;
-  graph.elements.to.value = Number(
-    (graph.to ?? graph.plot.maximum ?? 0).toFixed(3),
-  );
+  graph.elements.to.value = Number((graph.to ?? graph.plot.maximum ?? 0).toFixed(3));
   const legend = graph.elements.legends,
     area = graph.elements.canvas.parentElement;
   if (legend.style.left)
     legend.style.left =
-      Math.max(
-        0,
-        Math.min(
-          parseFloat(legend.style.left),
-          area.clientWidth - legend.offsetWidth,
-        ),
-      ) + "px";
+      Math.max(0, Math.min(parseFloat(legend.style.left), area.clientWidth - legend.offsetWidth)) +
+      "px";
   if (legend.style.top)
     legend.style.top =
-      Math.max(
-        0,
-        Math.min(
-          parseFloat(legend.style.top),
-          area.clientHeight - legend.offsetHeight,
-        ),
-      ) + "px";
+      Math.max(0, Math.min(parseFloat(legend.style.top), area.clientHeight - legend.offsetHeight)) +
+      "px";
   refreshPlayback();
   if (playback.visible) paintPlayback(graph, playback.time);
   renderTips(graph);
@@ -2397,11 +2184,7 @@ function renderTable() {
     $("rows").append(row);
     return;
   }
-  for (
-    let j = state.page * 100;
-    j < Math.min(count, (state.page + 1) * 100);
-    j++
-  ) {
+  for (let j = state.page * 100; j < Math.min(count, (state.page + 1) * 100); j++) {
     const i = view.offset + j,
       tr = el("tr");
     for (const value of [
@@ -2423,9 +2206,7 @@ function replaceLaps(session, result) {
   session.selected.clear();
   setFocus(session);
   syncComparison();
-  status(
-    "랩 경계를 변경했습니다. 이 파일의 랩 체크를 해제했습니다. 비교할 랩을 선택하세요.",
-  );
+  status("랩 경계를 변경했습니다. 이 파일의 랩 체크를 해제했습니다. 비교할 랩을 선택하세요.");
 }
 $("file").onchange = (e) => {
   loadFiles([...e.target.files]);
@@ -2448,9 +2229,7 @@ $("demo").onclick = async () => {
   }
 };
 $("sessionSelect").onchange = async () => {
-  const s = state.sessions.find(
-    (s) => s.id === Number($("sessionSelect").value),
-  );
+  const s = state.sessions.find((s) => s.id === Number($("sessionSelect").value));
   if (s) {
     await setFocus(s);
     syncComparison();
@@ -2495,21 +2274,26 @@ $("targetWindow").onchange = () => {
   if (g) board.select(g.elements.panel);
 };
 $("overlay").onclick = () => {
-  const graph = tabGraphs().find(g => g.id === Number($("targetWindow").value));
-  if (!graph) {updateTargets();status("현재 탭에서 겹쳐 볼 그래프를 선택하세요.");return;}
+  const graph = tabGraphs().find((g) => g.id === Number($("targetWindow").value));
+  if (!graph) {
+    updateTargets();
+    status("현재 탭에서 겹쳐 볼 그래프를 선택하세요.");
+    return;
+  }
   state.active = graph.id;
   if (graph && addVariable(graph)) {
     syncComparison();
     updateTargets();
-    status(`창 ${graph.id}에 ${graph.variables.at(-1).name} 추가 · ${graph.variables.length}개 변수 겹쳐 보기`);
+    status(
+      `창 ${graph.id}에 ${graph.variables.at(-1).name} 추가 · ${graph.variables.length}개 변수 겹쳐 보기`,
+    );
   }
 };
 $("selectAllLaps").onclick = async () => {
   for (const s of state.sessions) {
     if (!(await ensureSessionLoaded(s))) continue;
     s.selected.clear();
-    for (const l of s.laps)
-      if (!l.partialStart && !l.partialEnd) s.selected.add(l.id);
+    for (const l of s.laps) if (!l.partialStart && !l.partialEnd) s.selected.add(l.id);
   }
   const focus = currentSession();
   if (focus) recordLapUse(focus);
@@ -2539,9 +2323,7 @@ $("saveLayout").onclick = () => {
   try {
     savedLayout = board.positions();
     localStorage.setItem("ld-workspace-layout-v1", JSON.stringify(savedLayout));
-    status(
-      "그래프 위치와 크기를 저장했습니다. 파일과 데이터 선택은 저장하지 않습니다.",
-    );
+    status("그래프 위치와 크기를 저장했습니다. 파일과 데이터 선택은 저장하지 않습니다.");
   } catch {
     status("이 환경에서는 배치를 저장할 수 없습니다.", true);
   }
@@ -2580,8 +2362,7 @@ $("ldx").onchange = async (e) => {
   $("ldxOptions").hidden = true;
   if (!file || !session) return;
   try {
-    if (file.size > 10 * 1024 ** 2)
-      throw Error("LDX는 10 MB 이하만 지원합니다.");
+    if (file.size > 10 * 1024 ** 2) throw Error("LDX는 10 MB 이하만 지원합니다.");
     const text = await file.text();
     if (token !== ldxEpoch || session !== currentSession()) return;
     const doc = new DOMParser().parseFromString(text, "application/xml");
@@ -2602,8 +2383,7 @@ $("ldx").onchange = async (e) => {
       $("markerGroup").append(o);
     });
     $("ldxOptions").hidden = false;
-    $("lapMessage").textContent =
-      `현재 LD와 짝인 파일인지 확인하세요. ${summary}`;
+    $("lapMessage").textContent = `현재 LD와 짝인 파일인지 확인하세요. ${summary}`;
   } catch (error) {
     if (token === ldxEpoch) $("lapMessage").textContent = error.message;
   }
@@ -2637,9 +2417,7 @@ $("csv").onclick = async () => {
   const scope = sourceScope(s, state.lap);
   if (scope.error) return;
   const view =
-      !c.hz && state.lap === null
-        ? { ...c, offset: 0 }
-        : sliceChannel(c, scope.start, scope.end),
+      !c.hz && state.lap === null ? { ...c, offset: 0 } : sliceChannel(c, scope.start, scope.end),
     filename = s.name,
     label = `${lapLabel(getLap(s, state.lap))}_${state.section < 0 ? "all" : sectionRangeLabel()}_${c.name}`;
   $("csv").disabled = true;
@@ -2672,8 +2450,7 @@ function refreshPlayback() {
   $("playSeek").disabled = !playback.max;
   $("playSeek").max = playback.max;
   $("playSeek").value = playback.time;
-  $("playTime").textContent =
-    `${playback.time.toFixed(2)} / ${playback.max.toFixed(2)} s`;
+  $("playTime").textContent = `${playback.time.toFixed(2)} / ${playback.max.toFixed(2)} s`;
   $("playToggle").textContent = playback.playing ? "일시정지" : "▶ 재생";
 }
 function pausePlayback() {
@@ -2701,8 +2478,7 @@ function playbackFrame(now) {
   if (!playback.playing) return;
   playback.time = Math.min(
     playback.max,
-    playback.time +
-      ((now - playback.last) / 1000) * Number($("playSpeed").value),
+    playback.time + ((now - playback.last) / 1000) * Number($("playSpeed").value),
   );
   playback.last = now;
   paintAllPlayback();
@@ -2759,23 +2535,17 @@ function selectedEntries() {
       const [sid, lapKey] = key.split(":"),
         lid = lapKey === "null" ? null : Number(lapKey),
         session = state.sessions.find((s) => s.id === Number(sid));
-      return session
-        ? { key, session, lap: getLap(session, lid), lapId: lid }
-        : null;
+      return session ? { key, session, lap: getLap(session, lid), lapId: lid } : null;
     })
     .filter((e) => e?.lap && e.session.resident !== false);
 }
 function refreshReference() {
   const entries = selectedEntries();
-  if (!entries.some((e) => e.key === state.reference))
-    state.reference = entries[0]?.key || "";
+  if (!entries.some((e) => e.key === state.reference)) state.reference = entries[0]?.key || "";
   for (const id of ["referenceLap", "sectionReferenceLap"]) {
     $(id).replaceChildren();
     for (const e of entries) {
-      const o = el(
-        "option",
-        `${shortFilename(e.session.name)} · ${lapLabel(e.lap)}`,
-      );
+      const o = el("option", `${shortFilename(e.session.name)} · ${lapLabel(e.lap)}`);
       o.value = e.key;
       $(id).append(o);
     }
@@ -2792,10 +2562,7 @@ function modelFor(session, lapId) {
   session.distances ||= new Map();
   const key = `${scope.start}:${scope.end}`;
   if (!session.distances.has(key))
-    session.distances.set(
-      key,
-      distanceModel(session.data.channels, scope.start, scope.end),
-    );
+    session.distances.set(key, distanceModel(session.data.channels, scope.start, scope.end));
   return session.distances.get(key);
 }
 function distanceChannel(session, lapId, channel) {
@@ -2823,9 +2590,7 @@ function deltaChannel(session, lapId) {
     value: (i) => {
       const t = i / hz,
         rt = reference.timeAt(model.distanceAt(t));
-      return Number.isFinite(rt)
-        ? t - model.start - (rt - reference.start)
-        : NaN;
+      return Number.isFinite(rt) ? t - model.start - (rt - reference.start) : NaN;
     },
   };
 }
@@ -2836,17 +2601,14 @@ function chooseReference(key) {
   renderAllGraphs(false);
 }
 $("referenceLap").onchange = () => chooseReference($("referenceLap").value);
-$("sectionReferenceLap").onchange = () =>
-  chooseReference($("sectionReferenceLap").value);
+$("sectionReferenceLap").onchange = () => chooseReference($("sectionReferenceLap").value);
 function showDeltaGraph() {
   if (!selectedEntries().length) {
     status("비교할 랩부터 체크하세요.");
     return;
   }
   setAnalysisView(false);
-  let g = tabGraphs().find((graph) =>
-    graph.variables.some((v) => v.derived === "delta"),
-  );
+  let g = tabGraphs().find((graph) => graph.variables.some((v) => v.derived === "delta"));
   if (!g) {
     const n = state.graphs.length;
     addGraph();
@@ -2879,12 +2641,10 @@ $("graphNext").onclick = () => {
 };
 function showSectionStats() {
   const rows = [];
-  const threshold =
-    $("brakeThreshold").value === "" ? null : Number($("brakeThreshold").value);
+  const threshold = $("brakeThreshold").value === "" ? null : Number($("brakeThreshold").value);
   for (const e of selectedEntries())
     for (const section of sectionResult(e.session, e.lapId).sections) {
-      if (state.section >= 0 && !selectedSectionIds().includes(section.id))
-        continue;
+      if (state.section >= 0 && !selectedSectionIds().includes(section.id)) continue;
       rows.push({
         ...e,
         section,
@@ -2894,10 +2654,7 @@ function showSectionStats() {
   const best = new Map();
   for (const r of rows)
     if (r.section.matched)
-      best.set(
-        r.section.id,
-        Math.min(best.get(r.section.id) ?? Infinity, r.section.duration),
-      );
+      best.set(r.section.id, Math.min(best.get(r.section.id) ?? Infinity, r.section.duration));
   $("statsRows").replaceChildren();
   for (const r of rows) {
     const tr = el("tr"),
@@ -2906,12 +2663,8 @@ function showSectionStats() {
       `${shortFilename(r.session.name)} · ${lapLabel(r.lap)}`,
       r.section.name,
       m ? formatLapTime(r.section.duration) : "GPS 미일치",
-      m
-        ? "+" + (r.section.duration - best.get(r.section.id)).toFixed(3) + " s"
-        : "—",
-      m && Number.isFinite(m.minimum)
-        ? m.minimum.toFixed(2) + " " + m.unit
-        : "—",
+      m ? "+" + (r.section.duration - best.get(r.section.id)).toFixed(3) + " s" : "—",
+      m && Number.isFinite(m.minimum) ? m.minimum.toFixed(2) + " " + m.unit : "—",
       m && Number.isFinite(m.exit) ? m.exit.toFixed(2) + " " + m.unit : "—",
       threshold === null
         ? "임계값 미설정"
@@ -2942,34 +2695,18 @@ function updateMap() {
       entries.push({ session: s, lapId: state.lap, lap: getLap(s, state.lap) });
   }
   const hasRTK = entries.some((e) =>
-    e.session.data.channels.rtkPoints?.some(
-      (p) => p.t >= e.lap.start && p.t <= e.lap.end,
-    ),
+    e.session.data.channels.rtkPoints?.some((p) => p.t >= e.lap.start && p.t <= e.lap.end),
   );
   const hasGPS = entries.some(
-    (e) =>
-      gpsPoints([...e.session.data.channels], e.lap.start, e.lap.end).length >
-      1,
+    (e) => gpsPoints([...e.session.data.channels], e.lap.start, e.lap.end).length > 1,
   );
   for (const option of $("mapSource").options)
     option.disabled =
-      option.value === "gps"
-        ? !hasGPS
-        : option.value === "rtk"
-          ? !hasRTK
-          : !(hasGPS && hasRTK);
+      option.value === "gps" ? !hasGPS : option.value === "rtk" ? !hasRTK : !(hasGPS && hasRTK);
   $("mapSource").disabled = !(hasGPS || hasRTK);
-  const wanted = [...$("mapSource").options].find(
-    (o) => o.value === mapPreferences.source,
-  );
+  const wanted = [...$("mapSource").options].find((o) => o.value === mapPreferences.source);
   $("mapSource").value =
-    wanted && !wanted.disabled
-      ? mapPreferences.source
-      : hasGPS
-        ? "gps"
-        : hasRTK
-          ? "rtk"
-          : "gps";
+    wanted && !wanted.disabled ? mapPreferences.source : hasGPS ? "gps" : hasRTK ? "rtk" : "gps";
   $("mapSource").title =
     $("mapSource").value !== mapPreferences.source
       ? `저장된 선택: ${mapPreferences.source.toUpperCase()} · 해당 좌표가 있는 랩에서 자동 복원`
@@ -2979,23 +2716,15 @@ function updateMap() {
   const tracks = entries.flatMap((e) => {
     const sources = mode === "both" ? ["gps", "rtk"] : [mode];
     return sources
-      .filter(
-        (source) =>
-          source !== "rtk" || e.session.data.channels.rtkPoints?.length,
-      )
+      .filter((source) => source !== "rtk" || e.session.data.channels.rtkPoints?.length)
       .map((source) => {
         const channels = [...e.session.data.channels];
-        if (source === "rtk")
-          channels.rtkPoints = e.session.data.channels.rtkPoints;
+        if (source === "rtk") channels.rtkPoints = e.session.data.channels.rtkPoints;
         const cacheKey = `map:${source}:${e.lapId}:${sessionCourse(e.session)}`;
         if (!e.session.sections.has(cacheKey))
           e.session.sections.set(
             cacheKey,
-            analyzeSections(
-              channels,
-              e.lap,
-              courseSectionProfile(sessionCourse(e.session)),
-            ),
+            analyzeSections(channels, e.lap, courseSectionProfile(sessionCourse(e.session))),
           );
         const result = e.session.sections.get(cacheKey),
           scope = sourceScope(e.session, e.lapId);
@@ -3007,24 +2736,17 @@ function updateMap() {
           session: e.session,
           lapId: e.lapId,
           label:
-            shortFilename(e.session.name) +
-            " · " +
-            lapLabel(e.lap) +
-            " · " +
-            source.toUpperCase(),
+            shortFilename(e.session.name) + " · " + lapLabel(e.lap) + " · " + source.toUpperCase(),
           time: scope.start + playback.time,
         };
       });
   });
   const options = {
     startGates: [
-      ...new Set(
-        entries.map((e) => e.session.startAlignment?.profile).filter(Boolean),
-      ),
+      ...new Set(entries.map((e) => e.session.startAlignment?.profile).filter(Boolean)),
     ].map((key) => trackStartGeometry(TRACK_PROFILES[key]).gateCoordinates),
     selectedIds: selectedSectionIds(),
-    visibleGates:
-      state.gpsCourse === "short" ? [0, 1, 2, 3, 4, 5, 13, 14, 15, 16] : null,
+    visibleGates: state.gpsCourse === "short" ? [0, 1, 2, 3, 4, 5, 13, 14, 15, 16] : null,
     sectionEnd: sectionLast(),
     color: $("mapColor").value,
     playback: playback.visible,
@@ -3053,9 +2775,7 @@ function togglePinnedMap() {
 }
 $("mapWindowMaximize").onclick = togglePinnedMap;
 function setOverviewExpanded(expanded) {
-  document
-    .querySelector(".section-panel")
-    .classList.toggle("map-expanded", expanded);
+  document.querySelector(".section-panel").classList.toggle("map-expanded", expanded);
   $("mapExpand").textContent = expanded ? "지도 복원" : "지도 크게";
   $("closeOverview").hidden = !expanded;
   requestAnimationFrame(updateMap);
@@ -3073,11 +2793,7 @@ $("satelliteColor").onchange = () => {
   updateMap();
 };
 $("mapExpand").onclick = () =>
-  setOverviewExpanded(
-    !document
-      .querySelector(".section-panel")
-      .classList.contains("map-expanded"),
-  );
+  setOverviewExpanded(!document.querySelector(".section-panel").classList.contains("map-expanded"));
 $("closeOverview").onclick = () => setOverviewExpanded(false);
 $("mapSettings").onclick = () => {
   overviewSatellite = !overviewSatellite;
@@ -3089,16 +2805,11 @@ $("mapSettings").onclick = () => {
 document.addEventListener(
   "keydown",
   (event) => {
-    if (event.key !== "Escape" || document.querySelector("dialog[open]"))
-      return;
+    if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
     for (const g of state.graphs)
       if (g.elements.panel.classList.contains("is-maximized")) maximizeGraph(g);
     if ($("mapWindow").classList.contains("is-maximized")) togglePinnedMap();
-    if (
-      document
-        .querySelector(".section-panel")
-        .classList.contains("map-expanded")
-    )
+    if (document.querySelector(".section-panel").classList.contains("map-expanded"))
       setOverviewExpanded(false);
   },
   true,
@@ -3126,12 +2837,9 @@ $("disconnectMap").onclick = () => {
 $("saveWorkspace").onclick = async () => {
   if (loading) return;
   try {
-    if (!state.sessions.length)
-      throw new Error("저장할 LD 파일을 먼저 열어주세요.");
+    if (!state.sessions.length) throw new Error("저장할 LD 파일을 먼저 열어주세요.");
     if (state.sessions.some((s) => !s.buffer && !s.sourcePath && !s.sourceFile))
-      throw new Error(
-        "데모 파일은 저장 대상이 아닙니다. 데모를 닫고 실제 LD 파일을 저장하세요.",
-      );
+      throw new Error("데모 파일은 저장 대상이 아닙니다. 데모를 닫고 실제 LD 파일을 저장하세요.");
     const snapshot = {
       version: 1,
       focus: state.focus,
@@ -3224,8 +2932,7 @@ $("restoreWorkspace").onclick = async () => {
   if (loading) return;
   try {
     const saved = await workspaceStore("load");
-    if (!saved || saved.version !== 1)
-      throw new Error("이 화면에서 저장한 작업이 없습니다.");
+    if (!saved || saved.version !== 1) throw new Error("이 화면에서 저장한 작업이 없습니다.");
     // Validate and parse before replacing the current view.
     if (
       !Array.isArray(saved.sessions) ||
@@ -3246,20 +2953,17 @@ $("restoreWorkspace").onclick = async () => {
       if (s.analysisSettings?.rtk?.points?.length) {
         attachRTKChannels(s);
         const speed = s.data.channels.find((c) => c.name === "Ground Speed");
-        if (speed && !speed.unit)
-          speed.unit = s.analysisSettings.rtk.speedUnit || "";
+        if (speed && !speed.unit) speed.unit = s.analysisSettings.rtk.speedUnit || "";
       }
       if (s.buffer) s.analysisHash ||= await ldFingerprint(s.buffer);
       s.analysisReady = true;
-      if (s.buffer)
-        applyStartAlignment(s, s.alignmentMode || "auto", s.rawLaps || s.laps);
+      if (s.buffer) applyStartAlignment(s, s.alignmentMode || "auto", s.rawLaps || s.laps);
     }
     pausePlayback();
     parsed.forEach(applyDailySetup);
     state.sessions = parsed.sort(compareSessionFiles);
     collapsedSessionDates.clear();
-    for (const date of saved.collapsedSessionDates || [])
-      collapsedSessionDates.add(date);
+    for (const date of saved.collapsedSessionDates || []) collapsedSessionDates.add(date);
     state.graphs.forEach((g) => g.elements.panel.remove());
     state.graphs = [];
     state.focus = saved.focus;
@@ -3274,10 +2978,7 @@ $("restoreWorkspace").onclick = async () => {
         : -1;
     state.sectionEnd = Math.max(
       state.section,
-      Math.min(
-        activeSectionIds().length - 1,
-        saved.sectionEnd ?? state.section,
-      ),
+      Math.min(activeSectionIds().length - 1, saved.sectionEnd ?? state.section),
     );
     state.sectionAnchor = state.section;
     state.reference = saved.reference;
@@ -3292,15 +2993,12 @@ $("restoreWorkspace").onclick = async () => {
     nextSession = Math.max(0, ...parsed.map((s) => s.id)) + 1;
 
     for (const session of state.sessions)
-      if (protectedSessionIds().has(session.id))
-        await ensureSessionLoaded(session);
+      if (protectedSessionIds().has(session.id)) await ensureSessionLoaded(session);
     $("mapColor").value = saved.mapColor || "lap";
     $("brakeThreshold").value = saved.brakeThreshold ?? "";
     refreshSessions();
     renderFocus();
-    state.graphTabs = saved.graphTabs?.length
-      ? saved.graphTabs
-      : [{ id: 1, name: "그래프 1" }];
+    state.graphTabs = saved.graphTabs?.length ? saved.graphTabs : [{ id: 1, name: "그래프 1" }];
     for (const stored of saved.graphs) {
       state.graphTab = stored.tabId || 1;
       addGraph(stored.variables?.[0] || { name: stored.title });
@@ -3336,8 +3034,7 @@ $("restoreWorkspace").onclick = async () => {
     });
     state.graphTab = saved.graphTab || 1;
     renderGraphTabs();
-    if (["gps", "rtk", "both"].includes(saved.mapSource))
-      mapPreferences.source = saved.mapSource;
+    if (["gps", "rtk", "both"].includes(saved.mapSource)) mapPreferences.source = saved.mapSource;
     if (["lap", "speed", "brake"].includes(saved.satelliteColor))
       mapPreferences.color = saved.satelliteColor;
     saveMapPreferences();
@@ -3419,21 +3116,13 @@ function renderSectionTimes() {
       });
       const best = Math.min(...values.filter(Number.isFinite));
       for (const [index, value] of values.entries()) {
-        const cell = el(
-          "td",
-          Number.isFinite(value) ? formatLapTime(value) : "—",
-        );
+        const cell = el("td", Number.isFinite(value) ? formatLapTime(value) : "—");
         if (!Number.isFinite(value))
           cell.title =
             "이 코스에 없는 섹션, 실제 선분 교차 미검출 또는 Ground Speed 결측입니다. 최근접점으로 대체하지 않습니다.";
         if (Number.isFinite(value) && Math.abs(value - best) < 1e-7)
           cell.classList.add("best-section-time");
-        appendSectionDelta(
-          cell,
-          value,
-          values[referenceIndex],
-          index === referenceIndex,
-        );
+        appendSectionDelta(cell, value, values[referenceIndex], index === referenceIndex);
         row.append(cell);
       }
       body.append(row);
@@ -3441,28 +3130,15 @@ function renderSectionTimes() {
   if (entries.length) {
     const row = el("tr");
     row.className = "section-total";
-    row.append(
-      el("th", state.section < 0 ? "합계" : sectionRangeLabel() + " 합계"),
-    );
-    const sumIds =
-      state.section < 0 ? activeSectionIds() : selectedSectionIds();
+    row.append(el("th", state.section < 0 ? "합계" : sectionRangeLabel() + " 합계"));
+    const sumIds = state.section < 0 ? activeSectionIds() : selectedSectionIds();
     const totals = results.map((r) => {
       const list = sumIds.map((id) => r.sections.find((s) => s.id === id));
-      return list.every((s) => s?.matched)
-        ? list.reduce((sum, s) => sum + s.duration, 0)
-        : NaN;
+      return list.every((s) => s?.matched) ? list.reduce((sum, s) => sum + s.duration, 0) : NaN;
     });
     for (const [index, value] of totals.entries()) {
-      const cell = el(
-        "td",
-        Number.isFinite(value) ? formatLapTime(value) : "—",
-      );
-      appendSectionDelta(
-        cell,
-        value,
-        totals[referenceIndex],
-        index === referenceIndex,
-      );
+      const cell = el("td", Number.isFinite(value) ? formatLapTime(value) : "—");
+      appendSectionDelta(cell, value, totals[referenceIndex], index === referenceIndex);
       row.append(cell);
     }
     body.append(row);
@@ -3525,9 +3201,7 @@ function appendSectionDelta(cell, value, reference, isReference) {
 }
 
 function sectionLast() {
-  return state.section < 0
-    ? -1
-    : Math.max(state.section, state.sectionEnd ?? state.section);
+  return state.section < 0 ? -1 : Math.max(state.section, state.sectionEnd ?? state.section);
 }
 function sectionRangeLabel() {
   const ids = activeSectionIds();
@@ -3536,14 +3210,8 @@ function sectionRangeLabel() {
     : `${sectionIdLabel(ids[state.section])} ~ ${sectionIdLabel(ids[sectionLast()])} · ${sectionLast() - state.section + 1}개 섹션`;
 }
 function setSectionRange(from, to, anchor = from) {
-  const a = Math.max(
-      0,
-      Math.min(activeSectionIds().length - 1, Math.min(from, to)),
-    ),
-    b = Math.max(
-      0,
-      Math.min(activeSectionIds().length - 1, Math.max(from, to)),
-    );
+  const a = Math.max(0, Math.min(activeSectionIds().length - 1, Math.min(from, to))),
+    b = Math.max(0, Math.min(activeSectionIds().length - 1, Math.max(from, to)));
   if (
     activeSectionIds()
       .slice(a, b + 1)
@@ -3574,21 +3242,16 @@ function sectionIdLabel(id) {
   return id === 16 ? "5끝→14시작" : `${id + 1}번`;
 }
 function selectedSectionIds() {
-  return state.section < 0
-    ? []
-    : activeSectionIds().slice(state.section, sectionLast() + 1);
+  return state.section < 0 ? [] : activeSectionIds().slice(state.section, sectionLast() + 1);
 }
 function sectionAllowed(id) {
   const entries = selectedEntries();
   if (id === 16)
     return (
       state.gpsCourse === "short" &&
-      (!entries.length ||
-        entries.some((e) => sessionCourse(e.session) === "short"))
+      (!entries.length || entries.some((e) => sessionCourse(e.session) === "short"))
     );
-  return entries.every((e) =>
-    courseSectionProfile(sessionCourse(e.session)).ids.includes(id),
-  );
+  return entries.every((e) => courseSectionProfile(sessionCourse(e.session)).ids.includes(id));
 }
 $("gpsCourse").onchange = () => {
   state.gpsCourse = $("gpsCourse").value;
@@ -3608,11 +3271,7 @@ $("sectionTo").onchange = () => {
   setSectionRange(Math.min(to, Number($("sectionFrom").value)), to);
 };
 
-function applyStartAlignment(
-  session,
-  mode,
-  rawLaps = session.rawLaps || session.laps,
-) {
+function applyStartAlignment(session, mode, rawLaps = session.rawLaps || session.laps) {
   session.rawLaps = rawLaps.map((l) => ({ ...l }));
   session.alignmentMode = mode;
   session.startAlignment = alignLapStarts(
@@ -3622,9 +3281,7 @@ function applyStartAlignment(
     mode,
   );
   session.course =
-    session.startAlignment.profile ||
-    session.course ||
-    (mode === "short" ? "short" : "long");
+    session.startAlignment.profile || session.course || (mode === "short" ? "short" : "long");
   session.laps = session.startAlignment.laps;
   session.sections.clear();
   session.distances = new Map();
@@ -3640,10 +3297,10 @@ $("startAlignmentMode").onchange = () => {
 };
 
 videoStudio = createVideoStudio({
-  color: e => lapColor(e.session, e.lapId),
+  color: (e) => lapColor(e.session, e.lapId),
   temperatureRange: () => tyreView?.snapshot(),
   distance: (e, time) => {
-    const c = courseAxisChannel(e.session, e.lapId, {hz: 100, count: 1});
+    const c = courseAxisChannel(e.session, e.lapId, { hz: 100, count: 1 });
     return c ? c.value(time * c.hz) : NaN;
   },
   course: (e) => sessionCourse(e.session),
@@ -3678,20 +3335,21 @@ $("showVideo").onclick = showVideoView;
 $("videoSettings").onclick = showVideoView;
 $("detachVideoComparison").disabled = !window.ldPlotWindows;
 $("detachVideoComparison").onclick = async () => {
-  $("videoCompareMode").value="compare";
+  $("videoCompareMode").value = "compare";
   videoStudio.sync();
-  try {await window.ldPlotWindows.open(-2);videoDetached=true;} catch(e) {status("영상 창 열기 실패: "+e.message);}
+  try {
+    await window.ldPlotWindows.open(-2);
+    videoDetached = true;
+  } catch (e) {
+    status("영상 창 열기 실패: " + e.message);
+  }
 };
 function dockVideo(replace) {
   if (replace) {
-    const graph = state.graphs.find((g) =>
-      g.variables.some((v) => /throttle/i.test(v.name)),
-    );
+    const graph = state.graphs.find((g) => g.variables.some((v) => /throttle/i.test(v.name)));
     if (graph) {
       state.videoRow = graph.row;
-      state.videoBefore = String(
-        state.graphs[state.graphs.indexOf(graph) + 1]?.id ?? "map",
-      );
+      state.videoBefore = String(state.graphs[state.graphs.indexOf(graph) + 1]?.id ?? "map");
       removeGraph(graph.id);
     }
   }
@@ -3723,7 +3381,7 @@ tyreView = createTyreView({
     addGraph();
     if (state.graphs.length > before) {
       const g = state.graphs.at(-1);
-      g.variables = channels.map(c => ({name:c.name,unit:c.unit}));
+      g.variables = channels.map((c) => ({ name: c.name, unit: c.unit }));
       g.sensorColors = true;
       g.title = wheel + " 전체 온도 센서";
       g.elements.panel.querySelector(".window-name").value = g.title;
@@ -3734,13 +3392,9 @@ tyreView = createTyreView({
       fitGraphs();
       if (options.detached) await window.ldPlotWindows?.open(g.id);
     }
-
   },
   current: currentSession,
-  entries: () =>
-    selectedEntries().length
-      ? selectedEntries()
-      : tyreDistribution?.entries() || [],
+  entries: () => (selectedEntries().length ? selectedEntries() : tyreDistribution?.entries() || []),
   scope: (e) => sourceScope(e.session, e.lapId),
   label: (e) => shortFilename(e.session.name) + " · " + lapLabel(e.lap),
   time: () => playback.time,
@@ -3762,12 +3416,7 @@ function courseAxisChannel(session, lapId, channel) {
     lap = getLap(session, lapId),
     profile = TRACK_PROFILES[sessionCourse(session)];
   if (!lap || !profile || !result.points.length) return null;
-  result.courseDistance ||= courseDistanceModel(
-    profile,
-    result,
-    lap,
-    session.data.channels,
-  );
+  result.courseDistance ||= courseDistanceModel(profile, result, lap, session.data.channels);
   return {
     name: "Course Distance · JSON/GPS",
     unit: "m",
@@ -3853,29 +3502,20 @@ async function prepareFileAnalysis(session, file) {
   session.analysisSettings = candidates[0]?.settings || {};
   applyDailySetup(session);
   session.analysisState =
-    warning ||
-    (candidates.length ? "파일 설정 자동 복원" : "저장 설정 없음 · 기본 상태");
+    warning || (candidates.length ? "파일 설정 자동 복원" : "저장 설정 없음 · 기본 상태");
   await autoLoadRTK(session);
   const settings = session.analysisSettings;
-  if (settings.rtk?.points?.length)
-    session.data.channels.rtkPoints = settings.rtk.points;
+  if (settings.rtk?.points?.length) session.data.channels.rtkPoints = settings.rtk.points;
   if (settings.groundSpeedUnit || settings.rtk?.speedUnit) {
     const speed = session.data.channels.find((c) => c.name === "Ground Speed");
-    if (speed && !speed.unit)
-      speed.unit = settings.groundSpeedUnit || settings.rtk.speedUnit;
+    if (speed && !speed.unit) speed.unit = settings.groundSpeedUnit || settings.rtk.speedUnit;
   }
   if (settings.rtk?.points?.length)
-    applyStartAlignment(
-      session,
-      settings.alignmentMode || "auto",
-      session.rawLaps,
-    );
+    applyStartAlignment(session, settings.alignmentMode || "auto", session.rawLaps);
   if (["auto", "long", "short", "off"].includes(settings.alignmentMode))
     applyStartAlignment(session, settings.alignmentMode, session.rawLaps);
   session.selected = new Set(
-    (settings.selected || []).filter((id) =>
-      session.laps.some((l) => l.id === id),
-    ),
+    (settings.selected || []).filter((id) => session.laps.some((l) => l.id === id)),
   );
 }
 function restoreFileView(session) {
@@ -3883,22 +3523,16 @@ function restoreFileView(session) {
   try {
     const settings = session.analysisSettings || {},
       ts = settings.tyres || { reversed: {}, low: 20, high: 120 };
-    state.gpsCourse =
-      settings.gpsCourse === "short" ? "short" : sessionCourse(session);
+    state.gpsCourse = settings.gpsCourse === "short" ? "short" : sessionCourse(session);
     const maxSection = courseSectionProfile(state.gpsCourse).ids.length;
     state.section =
-      Number.isInteger(settings.section) &&
-      settings.section >= 0 &&
-      settings.section < maxSection
+      Number.isInteger(settings.section) && settings.section >= 0 && settings.section < maxSection
         ? settings.section
         : -1;
     state.sectionEnd =
       state.section < 0
         ? -1
-        : Math.max(
-            state.section,
-            Math.min(maxSection - 1, settings.sectionEnd ?? state.section),
-          );
+        : Math.max(state.section, Math.min(maxSection - 1, settings.sectionEnd ?? state.section));
     state.sectionAnchor = state.section;
     tyreView?.restore({
       ...ts,
@@ -3907,15 +3541,9 @@ function restoreFileView(session) {
     const previous = tyreDistribution?.snapshot() || {};
     tyreDistribution?.restore({
       selected: [
-        ...(previous.selected || []).filter(
-          (k) => !k.startsWith(session.id + ":"),
-        ),
+        ...(previous.selected || []).filter((k) => !k.startsWith(session.id + ":")),
         ...(settings.distributionLaps || [])
-          .filter((id) =>
-            session.laps.some(
-              (l) => l.id === id && !l.partialStart && !l.partialEnd,
-            ),
-          )
+          .filter((id) => session.laps.some((l) => l.id === id && !l.partialStart && !l.partialEnd))
           .map((id) => `${session.id}:${id}`),
       ],
       file: String(session.id),
@@ -3934,8 +3562,7 @@ function restoreFileView(session) {
 }
 function persistFileAnalyses() {
   scheduleLibrarySave();
-  if (restoringLibrary || analysisApplying || !tyreView || !tyreDistribution)
-    return;
+  if (restoringLibrary || analysisApplying || !tyreView || !tyreDistribution) return;
   const tv = tyreView.snapshot(),
     dist = tyreDistribution.snapshot();
   for (const session of state.sessions) {
@@ -3989,17 +3616,10 @@ function persistFileAnalyses() {
         let label = localOK
           ? "설정 자동 저장됨 · 앱 내부"
           : "자동 저장 실패 · 작업 저장을 사용하세요.";
-        if (
-          !session.analysisToken &&
-          session.sourcePath &&
-          window.ldAnalysisFiles?.openPath
-        ) {
+        if (!session.analysisToken && session.sourcePath && window.ldAnalysisFiles?.openPath) {
           try {
-            const info = await window.ldAnalysisFiles.openPath(
-              session.sourcePath,
-            );
-            if (info.hash === session.analysisHash)
-              session.analysisToken = info.token;
+            const info = await window.ldAnalysisFiles.openPath(session.sourcePath);
+            if (info.hash === session.analysisHash) session.analysisToken = info.token;
           } catch {}
         }
         if (session.analysisToken && window.ldAnalysisFiles)
@@ -4007,13 +3627,10 @@ function persistFileAnalyses() {
             await window.ldAnalysisFiles.save(session.analysisToken, record);
             label = "설정 자동 저장됨 · LD 옆 + 앱 내부";
           } catch (e) {
-            label = localOK
-              ? "앱 내부 저장됨 · LD 옆 저장 실패"
-              : "설정 자동 저장 실패";
+            label = localOK ? "앱 내부 저장됨 · LD 옆 저장 실패" : "설정 자동 저장 실패";
           }
         session.analysisState = label;
-        if (!localOK && !session.analysisToken)
-          session.analysisSignature = null;
+        if (!localOK && !session.analysisToken) session.analysisSignature = null;
         if (session.id === state.focus) analysisStatus(label);
       });
     analysisWrites.set(session.analysisHash, task);
@@ -4079,21 +3696,55 @@ libraryRestoreTask = restoreSessionLibrary();
 
 window.ldPlotWindows?.onRequest(async (request) => {
   if (request.id === -2) {
-    if (request.action === "closed") {videoDetached=false;return;}
+    if (request.action === "closed") {
+      videoDetached = false;
+      return;
+    }
     if (request.action === "play") $("playToggle").click();
     if (request.action === "video-control") {
-      const ids={current:"videoLap",compare:"videoCompareLap",sync:"videoCompareSync",seek:"playSeek",speed:"playSpeed",stop:"playStop",volume0:"videoVolume0",volume1:"videoVolume1",mute0:"videoMute0",mute1:"videoMute1"};
-      const control=$(ids[request.control]);
-      if(control) {
-        if(control.tagName==="BUTTON") control.click();
-        else if(control.tagName==="SELECT") {
-          if([...control.options].some(o=>o.value===request.value&&!o.disabled)) {control.value=request.value;control.dispatchEvent(new Event("change",{bubbles:true}));}
-        } else if(control.type==="checkbox") {control.checked=request.value==="true";control.dispatchEvent(new Event("change",{bubbles:true}));}
-        else if(Number.isFinite(Number(request.value))) {control.value=Math.max(Number(control.min)||0,Math.min(Number(control.max)||playback.max,Number(request.value)));control.dispatchEvent(new Event("input",{bubbles:true}));}
+      const ids = {
+        current: "videoLap",
+        compare: "videoCompareLap",
+        sync: "videoCompareSync",
+        seek: "playSeek",
+        speed: "playSpeed",
+        stop: "playStop",
+        volume0: "videoVolume0",
+        volume1: "videoVolume1",
+        mute0: "videoMute0",
+        mute1: "videoMute1",
+      };
+      const control = $(ids[request.control]);
+      if (control) {
+        if (control.tagName === "BUTTON") control.click();
+        else if (control.tagName === "SELECT") {
+          if ([...control.options].some((o) => o.value === request.value && !o.disabled)) {
+            control.value = request.value;
+            control.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        } else if (control.type === "checkbox") {
+          control.checked = request.value === "true";
+          control.dispatchEvent(new Event("change", { bubbles: true }));
+        } else if (Number.isFinite(Number(request.value))) {
+          control.value = Math.max(
+            Number(control.min) || 0,
+            Math.min(Number(control.max) || playback.max, Number(request.value)),
+          );
+          control.dispatchEvent(new Event("input", { bubbles: true }));
+        }
       }
     }
     videoStudio.sync();
-    window.ldPlotWindows.frame({id:-2,video:videoStudio.detachedFrame(),playback:{time:playback.time,max:playback.max,playing:playback.playing,speed:$("playSpeed").value}});
+    window.ldPlotWindows.frame({
+      id: -2,
+      video: videoStudio.detachedFrame(),
+      playback: {
+        time: playback.time,
+        max: playback.max,
+        playing: playback.playing,
+        speed: $("playSpeed").value,
+      },
+    });
     return;
   }
 
@@ -4103,45 +3754,78 @@ window.ldPlotWindows?.onRequest(async (request) => {
     tyreDistribution.refresh(true);
     if (request.action === "tyre-select") {
       const controls = {
-        seek: $("playSeek"), speed: $("playSpeed"), stop: $("playStop"),
-        "color-low": $("tyreLow"), "color-high": $("tyreHigh"),
-        lap: $("tyreLap"), file: $("tyreView").querySelector(".tyre-distribution .files"),
-        gpsCourse: $("gpsCourse"), sectionFrom: $("sectionFrom"), sectionTo: $("sectionTo"), wholeLap: $("wholeLap"),
+        seek: $("playSeek"),
+        speed: $("playSpeed"),
+        stop: $("playStop"),
+        "color-low": $("tyreLow"),
+        "color-high": $("tyreHigh"),
+        lap: $("tyreLap"),
+        file: $("tyreView").querySelector(".tyre-distribution .files"),
+        gpsCourse: $("gpsCourse"),
+        sectionFrom: $("sectionFrom"),
+        sectionTo: $("sectionTo"),
+        wholeLap: $("wholeLap"),
       };
-      for (const key of ["all","none","band-low","band-high","light-low","light-high","axis"])
+      for (const key of ["all", "none", "band-low", "band-high", "light-low", "light-high", "axis"])
         controls[key] = $("tyreView").querySelector(".tyre-distribution ." + key);
-      for (const wheel of ["FL","FR","RL","RR"])
-        controls["sensor-" + wheel] = $("tyreView").querySelector('[data-tyre-sensor="' + wheel + '"]');
-      for (const wheel of ["FL","FR","RL","RR"])
-        controls["mirror-" + wheel] = $("tyreView").querySelector('[data-tyre-mirror="' + wheel + '"]');
-      for (const wheel of ["FL","FR","RL","RR"])
-        controls["graph-" + wheel] = $("tyreView").querySelector('[data-tyre-graph="' + wheel + '"]');
-      const cohortControl = ["lap-check","all","none","band-low","band-high","light-low","light-high"].includes(request.control);
+      for (const wheel of ["FL", "FR", "RL", "RR"])
+        controls["sensor-" + wheel] = $("tyreView").querySelector(
+          '[data-tyre-sensor="' + wheel + '"]',
+        );
+      for (const wheel of ["FL", "FR", "RL", "RR"])
+        controls["mirror-" + wheel] = $("tyreView").querySelector(
+          '[data-tyre-mirror="' + wheel + '"]',
+        );
+      for (const wheel of ["FL", "FR", "RL", "RR"])
+        controls["graph-" + wheel] = $("tyreView").querySelector(
+          '[data-tyre-graph="' + wheel + '"]',
+        );
+      const cohortControl = [
+        "lap-check",
+        "all",
+        "none",
+        "band-low",
+        "band-high",
+        "light-low",
+        "light-high",
+      ].includes(request.control);
       let control = controls[request.control];
-      if (request.control === "section") control = [...$("sections").querySelectorAll("button")].find(b => b.dataset.section === request.value);
-      if (request.control === "lap-check") control = [...$("tyreView").querySelectorAll("[data-lap-key]")].find(c => c.dataset.lapKey === request.value);
-      if (control && !control.disabled && (!cohortControl || request.file === controls.file.value)) {
+      if (request.control === "section")
+        control = [...$("sections").querySelectorAll("button")].find(
+          (b) => b.dataset.section === request.value,
+        );
+      if (request.control === "lap-check")
+        control = [...$("tyreView").querySelectorAll("[data-lap-key]")].find(
+          (c) => c.dataset.lapKey === request.value,
+        );
+      if (
+        control &&
+        !control.disabled &&
+        (!cohortControl || request.file === controls.file.value)
+      ) {
         if (control.tagName === "BUTTON") {
-          if (request.control.startsWith("graph-")) await control.onclick?.({detached:true});
-          else await control.onclick?.(new MouseEvent("click", {shiftKey:request.shiftKey === true}));
-        }
-        else if (control.type === "checkbox") {
+          if (request.control.startsWith("graph-")) await control.onclick?.({ detached: true });
+          else
+            await control.onclick?.(
+              new MouseEvent("click", { shiftKey: request.shiftKey === true }),
+            );
+        } else if (control.type === "checkbox") {
           control.checked = request.checked === true;
-          await control.onchange?.call(control,new Event("change"));
+          await control.onchange?.call(control, new Event("change"));
         } else if (control.tagName === "SELECT") {
-          if ([...control.options].some(o => o.value === request.value && !o.disabled)) {
+          if ([...control.options].some((o) => o.value === request.value && !o.disabled)) {
             control.value = request.value;
-            await control.onchange?.call(control,new Event("change"));
+            await control.onchange?.call(control, new Event("change"));
           }
         } else if (control.type === "range") {
           const time = Number(request.value);
           if (Number.isFinite(time)) {
             control.value = Math.max(0, Math.min(playback.max, time));
-            await control.oninput?.call(control,new Event("input"));
+            await control.oninput?.call(control, new Event("input"));
           }
         } else if (control.type === "number") {
           control.value = request.value;
-          await control.onchange?.call(control,new Event("change"));
+          await control.onchange?.call(control, new Event("change"));
         }
         tyreView.refresh(true);
         tyreDistribution.refresh(true);
@@ -4153,32 +3837,51 @@ window.ldPlotWindows?.onRequest(async (request) => {
     const originals = [...$("tyreView").querySelectorAll("input,select,button")];
     const sectionBar = document.createElement("div");
     sectionBar.className = "detached-tyre-sections";
-    for (const [id,label] of [["gpsCourse","코스"],["sectionFrom","시작"],["sectionTo","끝"],["wholeLap",""]]) {
+    for (const [id, label] of [
+      ["gpsCourse", "코스"],
+      ["sectionFrom", "시작"],
+      ["sectionTo", "끝"],
+      ["wholeLap", ""],
+    ]) {
       const wrap = document.createElement("label");
       wrap.textContent = label + " ";
-      const source = $(id), copy = source.cloneNode(true);
+      const source = $(id),
+        copy = source.cloneNode(true);
       copy.dataset.tyreControl = id;
-      if (copy.tagName === "SELECT") [...copy.options].forEach(o => o.toggleAttribute("selected",o.value === source.value));
-      wrap.append(copy); sectionBar.append(wrap);
+      if (copy.tagName === "SELECT")
+        [...copy.options].forEach((o) => o.toggleAttribute("selected", o.value === source.value));
+      wrap.append(copy);
+      sectionBar.append(wrap);
     }
     const range = document.createElement("strong");
     range.textContent = sectionRangeLabel();
     sectionBar.append(range);
-    clone.querySelectorAll("input,select,button").forEach((node,i) => {
+    clone.querySelectorAll("input,select,button").forEach((node, i) => {
       const source = originals[i];
-      if (node.tagName === "SELECT") [...node.options].forEach(o => o.toggleAttribute("selected",o.value === source.value));
+      if (node.tagName === "SELECT")
+        [...node.options].forEach((o) => o.toggleAttribute("selected", o.value === source.value));
       if (node.tagName === "INPUT") {
-        node.setAttribute("value",source.value);
-        node.toggleAttribute("checked",source.checked);
+        node.setAttribute("value", source.value);
+        node.toggleAttribute("checked", source.checked);
       }
-      let control = source.id === "tyreLap" ? "lap" : source.matches(".tyre-distribution .files") ? "file" : source.dataset.lapKey ? "lap-check" : null;
-      for (const key of ["all","none","band-low","band-high","light-low","light-high","axis"])
+      let control =
+        source.id === "tyreLap"
+          ? "lap"
+          : source.matches(".tyre-distribution .files")
+            ? "file"
+            : source.dataset.lapKey
+              ? "lap-check"
+              : null;
+      for (const key of ["all", "none", "band-low", "band-high", "light-low", "light-high", "axis"])
         if (source.matches(".tyre-distribution ." + key)) control = key;
-      if (["FL","FR","RL","RR"].includes(source.dataset.tyreSensor)) control = "sensor-" + source.dataset.tyreSensor;
-      if (["FL","FR","RL","RR"].includes(source.dataset.tyreMirror)) control = "mirror-" + source.dataset.tyreMirror;
+      if (["FL", "FR", "RL", "RR"].includes(source.dataset.tyreSensor))
+        control = "sensor-" + source.dataset.tyreSensor;
+      if (["FL", "FR", "RL", "RR"].includes(source.dataset.tyreMirror))
+        control = "mirror-" + source.dataset.tyreMirror;
       if (source.id === "tyreLow") control = "color-low";
       if (source.id === "tyreHigh") control = "color-high";
-      if (["FL","FR","RL","RR"].includes(source.dataset.tyreGraph)) control = "graph-" + source.dataset.tyreGraph;
+      if (["FL", "FR", "RL", "RR"].includes(source.dataset.tyreGraph))
+        control = "graph-" + source.dataset.tyreGraph;
       node.disabled = control ? source.disabled : true;
       if (control) node.dataset.tyreControl = control;
       if (source.validationMessage) node.dataset.validationMessage = source.validationMessage;
@@ -4205,10 +3908,20 @@ window.ldPlotWindows?.onRequest(async (request) => {
     help.textContent = "클릭: 한 섹션 · Shift+클릭: 연속 섹션 선택";
     const note = document.createElement("p");
     note.textContent = $("sectionNote").textContent;
-    gpsControls.append(heading,context,sectionBar,buttons,help,note);
-    gpsPanel.append(map,gpsControls);
+    gpsControls.append(heading, context, sectionBar, buttons, help, note);
+    gpsPanel.append(map, gpsControls);
     clone.prepend(gpsPanel);
-    window.ldPlotWindows.frame({id:-1,title:"타이어 온도 · 셋업 비교",html:clone.outerHTML,playback:{time:playback.time,max:playback.max,playing:playback.playing,speed:$("playSpeed").value}});
+    window.ldPlotWindows.frame({
+      id: -1,
+      title: "타이어 온도 · 셋업 비교",
+      html: clone.outerHTML,
+      playback: {
+        time: playback.time,
+        max: playback.max,
+        playing: playback.playing,
+        speed: $("playSpeed").value,
+      },
+    });
     return;
   }
   const g = graphById(request.id);
@@ -4271,4 +3984,3 @@ window.ldPlotWindows?.onRequest(async (request) => {
     canvas.remove();
   }
 });
-

@@ -2065,8 +2065,13 @@ main.tyre-view .table-panel {
   height: 8px;
   background: rgb(99 183 255 / 16%);
 }
-.distribution-swatch.dark { background: rgb(99 183 255 / 35%); }
-.distribution-swatch.median { height: 2px; background: #93e9ff; }
+.distribution-swatch.dark {
+  background: rgb(99 183 255 / 35%);
+}
+.distribution-swatch.median {
+  height: 2px;
+  background: #93e9ff;
+}
 #editRunConditions {
   margin-top: 5px;
   width: 100%;
@@ -2376,49 +2381,242 @@ select option:disabled {
   width: 60px;
 }
 
-.tyre-comparison-setups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin-bottom:10px}.tyre-comparison-setups .run-summary{margin:0}.tyre-all-sensors{margin-top:6px;font-size:11px}
+.tyre-comparison-setups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tyre-comparison-setups .run-summary {
+  margin: 0;
+}
+.tyre-all-sensors {
+  margin-top: 6px;
+  font-size: 11px;
+}
 
-.tyre-card{height:auto;min-height:250px}.tyre-all-sensors{flex-shrink:0}
+.tyre-card {
+  height: auto;
+  min-height: 250px;
+}
+.tyre-all-sensors {
+  flex-shrink: 0;
+}
 
-.tyre-setup-pair{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
-.tyre-setup-pair > .run-summary,.tyre-setup-pair .tyre-comparison-setups{margin:0;min-width:0}
-.tyre-setup-pair .tyre-comparison-setups{display:flex;flex-direction:column}
-.tyre-setup-pair .run-summary{flex:1;box-sizing:border-box;font-size:12px;padding:10px}
-.tyre-setup-pair .run-summary table{width:100%;table-layout:fixed}
-.tyre-setup-pair .run-summary th,.tyre-setup-pair .run-summary td{overflow-wrap:anywhere}
-.detached-tyre-sections{grid-column:1 / -1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px}
+.tyre-setup-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.tyre-setup-pair > .run-summary,
+.tyre-setup-pair .tyre-comparison-setups {
+  margin: 0;
+  min-width: 0;
+}
+.tyre-setup-pair .tyre-comparison-setups {
+  display: flex;
+  flex-direction: column;
+}
+.tyre-setup-pair .run-summary {
+  flex: 1;
+  box-sizing: border-box;
+  font-size: 12px;
+  padding: 10px;
+}
+.tyre-setup-pair .run-summary table {
+  width: 100%;
+  table-layout: fixed;
+}
+.tyre-setup-pair .run-summary th,
+.tyre-setup-pair .run-summary td {
+  overflow-wrap: anywhere;
+}
+.detached-tyre-sections {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px;
+}
 
-.detached-tyre-gps{grid-column:1 / -1;display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:12px;padding:10px;background:#172330;border:1px solid #31465c;border-radius:8px}
-.detached-tyre-track{width:100%;height:210px;object-fit:contain;align-self:center}
-.detached-tyre-gps .detached-tyre-sections{padding:4px 0;gap:8px}
-.detached-tyre-gps .section-buttons{display:flex;flex-wrap:wrap;gap:4px}
-.detached-tyre-gps .section-button{min-width:44px;flex:1 0 44px}
-.detached-tyre-gps p,.detached-tyre-gps small{font-size:11px;color:#adc0d2;margin:5px 0}
+.detached-tyre-gps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px;
+  background: #172330;
+  border: 1px solid #31465c;
+  border-radius: 8px;
+}
+.detached-tyre-track {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  align-self: center;
+}
+.detached-tyre-gps .detached-tyre-sections {
+  padding: 4px 0;
+  gap: 8px;
+}
+.detached-tyre-gps .section-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.detached-tyre-gps .section-button {
+  min-width: 44px;
+  flex: 1 0 44px;
+}
+.detached-tyre-gps p,
+.detached-tyre-gps small {
+  font-size: 11px;
+  color: #adc0d2;
+  margin: 5px 0;
+}
 
-.video-pair {display:flex; flex:1; min-height:0; min-width:0; gap:8px;}
-.video-primary,.video-secondary {display:flex; flex:1; flex-direction:column; min-width:0; min-height:0;}
-.video-secondary[hidden] {display:none;}
-.video-pane-title {display:flex; align-items:center; gap:8px; padding:5px 8px; color:var(--text); font-size:12px;}
-.video-pane-title select {min-width:0; max-width:85%;}
-#compareVideoHud {position:absolute; inset:0 0 46px; pointer-events:none;}
-.compare-video-message {position:absolute; left:10%; right:10%; top:48%; text-align:center; color:white; background:#101820d9; padding:10px; pointer-events:none;}
-.compare-video-message:empty {display:none;}
+.video-pair {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 8px;
+}
+.video-primary,
+.video-secondary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.video-secondary[hidden] {
+  display: none;
+}
+.video-pane-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+.video-pane-title select {
+  min-width: 0;
+  max-width: 85%;
+}
+#compareVideoHud {
+  position: absolute;
+  inset: 0 0 46px;
+  pointer-events: none;
+}
+.compare-video-message {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 48%;
+  text-align: center;
+  color: white;
+  background: #101820d9;
+  padding: 10px;
+  pointer-events: none;
+}
+.compare-video-message:empty {
+  display: none;
+}
 
-.video-audio-dialog {background:#142131;color:#edf4ff;border:1px solid #556b83;border-radius:12px;padding:20px;width:360px;max-width:85vw;}
-.video-audio-dialog::backdrop {background:#0008;}
-.video-audio-dialog>div {padding:12px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
-.video-audio-heading {justify-content:space-between;}
-.video-audio-dialog label {display:flex;align-items:center;gap:8px;}
-.video-audio-dialog output {min-width:42px;}
+.video-audio-dialog {
+  background: #142131;
+  color: #edf4ff;
+  border: 1px solid #556b83;
+  border-radius: 12px;
+  padding: 20px;
+  width: 360px;
+  max-width: 85vw;
+}
+.video-audio-dialog::backdrop {
+  background: #0008;
+}
+.video-audio-dialog > div {
+  padding: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.video-audio-heading {
+  justify-content: space-between;
+}
+.video-audio-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.video-audio-dialog output {
+  min-width: 42px;
+}
 
-.graph-window .legend-date {font-weight:700;color:#e5edf7;margin-top:7px;font-size:11px;}
-.graph-window .legend-lap {font-size:10px;color:#a7b9ce;margin:4px 0 2px;}
-.graph-window .legend-item .trace-value {display:block;margin-left:auto;min-width:75px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#edf4ff;}
-.graph-window .legend-item .trace-name {flex:1;min-width:35px;}
-.graph-window .trace-list {min-width:200px;max-width:85%;max-height:65%;pointer-events:auto;}
-.graph-window .legend-item {gap:7px;}
-.graph-window .trace-list{ text-shadow:0 1px 2px #10151e,1px 0 2px #10151e; }
+.graph-window .legend-date {
+  font-weight: 700;
+  color: #e5edf7;
+  margin-top: 7px;
+  font-size: 11px;
+}
+.graph-window .legend-lap {
+  font-size: 10px;
+  color: #a7b9ce;
+  margin: 4px 0 2px;
+}
+.graph-window .legend-item .trace-value {
+  display: block;
+  margin-left: auto;
+  min-width: 75px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #edf4ff;
+}
+.graph-window .legend-item .trace-name {
+  flex: 1;
+  min-width: 35px;
+}
+.graph-window .trace-list {
+  min-width: 200px;
+  max-width: 85%;
+  max-height: 65%;
+  pointer-events: auto;
+}
+.graph-window .legend-item {
+  gap: 7px;
+}
+.graph-window .trace-list {
+  text-shadow:
+    0 1px 2px #10151e,
+    1px 0 2px #10151e;
+}
 
-.graph-channel-menu {position:fixed;z-index:100000;background:#172537;color:#edf4ff;border:1px solid #52667f;border-radius:7px;padding:10px;box-shadow:0 6px 25px #0008;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 20px);}
-.graph-channel-menu button {text-align:left;color:#ffae96;}
-.graph-channel-menu small {color:#a9bbce;font-size:11px;}
+.graph-channel-menu {
+  position: fixed;
+  z-index: 100000;
+  background: #172537;
+  color: #edf4ff;
+  border: 1px solid #52667f;
+  border-radius: 7px;
+  padding: 10px;
+  box-shadow: 0 6px 25px #0008;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+}
+.graph-channel-menu button {
+  text-align: left;
+  color: #ffae96;
+}
+.graph-channel-menu small {
+  color: #a9bbce;
+  font-size: 11px;
+}
