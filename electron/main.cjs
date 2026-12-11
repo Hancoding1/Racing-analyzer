@@ -1,3 +1,5 @@
+// 설치판의 시작점이다. 메인 창과 메뉴를 만들고 파일 처리 기능을 연결한다.
+
 const { app, BrowserWindow, Menu, session, dialog, ipcMain } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");

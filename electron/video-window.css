@@ -1,3 +1,5 @@
+/* 분리한 영상 비교 창의 화면 비율과 조작 영역 크기를 지정한다. */
+
 body {
   height: 100vh;
   display: flex;

@@ -1,3 +1,5 @@
+// 그래프, 타이어, 영상의 별도 창을 만들고 메인 창과 상태를 주고받는다.
+
 const path = require("node:path");
 function installPlotWindows({ ipcMain, BrowserWindow }, getMain) {
   const windows = new Map();

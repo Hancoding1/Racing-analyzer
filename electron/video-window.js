@@ -1,3 +1,5 @@
+// 분리한 영상 창의 랩 선택, 재생, 음량 조작을 메인 창과 연동한다.
+
 const by = (id) => document.getElementById(id),
   send = (control, value) =>
     window.plotView.command({ action: "video-control", control, value: String(value) });

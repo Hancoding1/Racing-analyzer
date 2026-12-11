@@ -1,3 +1,5 @@
+// 분리한 그래프를 갱신하고 마우스 조작과 Esc 입력을 전달한다.
+
 const plot = document.getElementById("plot");
 let pending = false;
 function request(action = "frame") {
