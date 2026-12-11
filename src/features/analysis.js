@@ -1,4 +1,4 @@
-// 속도로 주행거리를 계산하고 선택 구간의 분석값을 구한다. 원본 채널은 바꾸지 않는다.
+
 
 // Distance and delta are derived estimates; source channels are never modified.
 export function distanceModel(channels, start, end) {
