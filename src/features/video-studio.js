@@ -1,4 +1,4 @@
-// 연결된 영상 파일을 불러와 LD 시간에 맞춰 재생하고 기록 주기에 맞는 값을 표시한다.
+// display에 내가 선택한 데이터 나오게
 
 import { createVideoAudio } from "./video-audio.js";
 import { createVideoComparison } from "./video-comparison.js";
