@@ -1,4 +1,4 @@
-// 용인 롱코스와 숏코스의 기준 경로 및 거리 정보를 담는다.
+// 용인 롱코스 숏코스
 
 export const TRACK_PROFILES = {
   long: {
