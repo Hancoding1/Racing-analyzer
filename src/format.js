@@ -1,4 +1,4 @@
-// 화면에 표시할 숫자와 랩타임의 자릿수를 맞춘다.
+// 화면에 표시할 숫자와 랩타임의 자릿수 맞추기
 
 export function formatNumber(value) {
   return Number.isFinite(value)
