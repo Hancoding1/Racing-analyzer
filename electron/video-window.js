@@ -1,4 +1,4 @@
-// 분리한 영상 창의 랩 선택, 재생, 음량 조작을 메인 창과 연동한다.
+// 분리한 영상 창의 랩 선택, 재생, 음량 조작 메인과 연동
 
 const by = (id) => document.getElementById(id),
   send = (control, value) =>
