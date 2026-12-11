@@ -1,4 +1,4 @@
-// 분리한 타이어 창의 선택값과 재생 상태를 메인 창에 맞춰 갱신한다.
+// 분리한 타이어 창의 선택값과 재생 상태를 메인 창에 맞춰 갱신
 
 const content = document.getElementById("content");
 let previous = "",
