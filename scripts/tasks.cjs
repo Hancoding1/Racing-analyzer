@@ -9,8 +9,7 @@ process.env.ELECTRON_CACHE = path.join(root, ".cache/electron");
 process.env.electron_config_cache = process.env.ELECTRON_CACHE;
 process.env.ELECTRON_BUILDER_CACHE = path.join(root, ".cache/builder");
 process.env.npm_config_cache = path.join(root, ".cache/npm");
-process.env.PATH =
-  path.dirname(process.execPath) + path.delimiter + process.env.PATH;
+process.env.PATH = path.dirname(process.execPath) + path.delimiter + process.env.PATH;
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
     cwd: root,
@@ -22,23 +21,15 @@ function run(command, args, options = {}) {
   if (result.status !== 0) process.exit(result.status || 1);
 }
 if (!fs.existsSync(path.join(root, "node_modules/electron/package.json"))) {
-  console.log(
-    "Installing development tools. Internet is needed on the first run.",
-  );
-  const npmAvailable =
-    spawnSync("where.exe", ["npm.cmd"], { encoding: "utf8" }).status === 0;
-  if (npmAvailable)
-    run("npm.cmd", ["install", "--ignore-scripts"], { shell: true });
+  console.log("Installing development tools. Internet is needed on the first run.");
+  const npmAvailable = spawnSync("where.exe", ["npm.cmd"], { encoding: "utf8" }).status === 0;
+  if (npmAvailable) run("npm.cmd", ["install", "--ignore-scripts"], { shell: true });
   else throw Error("Install Node.js with npm, then run again.");
 }
 if (!fs.existsSync(path.join(root, "node_modules/electron/dist/electron.exe")))
   run(process.execPath, [path.join(root, "node_modules/electron/install.js")]);
 if (mode === "dev")
-  run(process.execPath, [
-    path.join(root, "node_modules/electron/cli.js"),
-    ".",
-    "--dev",
-  ]);
+  run(process.execPath, [path.join(root, "node_modules/electron/cli.js"), ".", "--dev"]);
 if (mode === "build")
   run(process.execPath, [
     path.join(root, "node_modules/electron-builder/out/cli/cli.js"),

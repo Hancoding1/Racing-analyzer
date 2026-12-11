@@ -2,8 +2,22 @@ const fs = require("node:fs"),
   path = require("node:path");
 const root = path.resolve(__dirname, ".."),
   src = path.join(root, "src");
-const videoManifest = JSON.parse(fs.readFileSync(path.join(src, 'video-sync.json'), 'utf8'));
-fs.writeFileSync(path.join(src, 'features/video-catalog.js'), 'export const VIDEO_CATALOG = '+JSON.stringify(Object.fromEntries(Object.entries(videoManifest).map(([hash, record])=>[hash,new Set(record.clips.map(c=>c.path)).size])))+';\n');
+const videoManifest = JSON.parse(fs.readFileSync(path.join(src, "video-sync.json"), "utf8"));
+fs.writeFileSync(
+  path.join(src, "features/video-catalog.js"),
+  "export const VIDEO_CATALOG = " +
+    JSON.stringify(
+      Object.fromEntries(
+        Object.entries(videoManifest).map(([hash, record]) => [
+          hash,
+          new Set(record.clips.map((c) => c.path)).size,
+        ]),
+      ),
+      null,
+      2,
+    ) +
+    ";\n",
+);
 const modules = [
   "config.js",
   "format.js",
@@ -61,9 +75,7 @@ html = html
 html = html.replace(
   '<link rel="stylesheet" href="./styles.css" />',
   () =>
-    '<style nonce="ld-local">' +
-    fs.readFileSync(path.join(src, "styles.css"), "utf8") +
-    "</style>",
+    '<style nonce="ld-local">' + fs.readFileSync(path.join(src, "styles.css"), "utf8") + "</style>",
 );
 html = html.replace(
   '<script type="module" src="./app.js"></script>',
@@ -78,4 +90,3 @@ const dest = process.argv[2]
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 fs.writeFileSync(dest, html);
 console.log(dest);
-
