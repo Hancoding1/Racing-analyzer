@@ -34,6 +34,10 @@ Video and RTK views require matching files and valid synchronization information
 
 Close the application before installing an update. Keep your LD files and their `.analysis.json` files. Use the same Windows account to retain local settings. Changed file paths or drive letters may require relinking. Back up important analysis records before updating.
 
+<img width="1918" height="1030" alt="스크린샷 2026-12-11 182916" src="https://github.com/user-attachments/assets/a9c72330-4c26-4fc3-83bc-35d0504eab7e" />
+<img width="1918" height="1030" alt="스크린샷 2026-12-11 182927" src="https://github.com/user-attachments/assets/2853a6ea-c7ff-4d87-8200-686f15f499e5" />
+<img width="1918" height="1033" alt="스크린샷 2026-12-11 182937" src="https://github.com/user-attachments/assets/fa54aa31-f06f-4c4a-a746-14352b574169" />
+
 ## Development
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for the source layout and build instructions.
