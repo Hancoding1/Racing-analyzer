@@ -2622,3 +2622,64 @@ select option:disabled {
   color: #a9bbce;
   font-size: 11px;
 }
+
+.folder-sync-dialog {
+  width: min(920px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+  color: #dce8f4;
+  background: #152130;
+  border: 1px solid #54728b;
+  border-radius: 12px;
+  padding: 22px;
+}
+.folder-sync-dialog::backdrop {
+  background: #0009;
+}
+.folder-sync-dialog p {
+  line-height: 1.6;
+}
+.folder-sync-dialog pre {
+  background: #0d1723;
+  padding: 14px;
+  border-radius: 6px;
+}
+.sync-heading,
+.sync-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sync-heading {
+  justify-content: space-between;
+}
+.sync-controls [data-path] {
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 200px;
+}
+.sync-results {
+  max-height: 34vh;
+  overflow: auto;
+}
+.sync-results table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sync-results th,
+.sync-results td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #304256;
+  overflow-wrap: anywhere;
+}
+.sync-results thead {
+  position: sticky;
+  top: 0;
+  background: #152130;
+}
+#folderSync {
+  margin-top: 7px;
+  width: 100%;
+}

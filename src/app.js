@@ -1,6 +1,7 @@
 // 파일 불러오기부터 랩 선택, 그래프, 영상까지 메인 화면의 동작 연결
 
 import { VIDEO_CATALOG } from "./features/video-catalog.js";
+import { installFolderSyncUI } from "./features/folder-sync-ui.js";
 import { gpsPoints } from "./features/sections.js";
 import {
   createRTKPanel,
@@ -252,10 +253,11 @@ function recordLapUse(session) {
   for (const s of state.sessions) if (protectedSessionIds().has(s.id)) s.lastUse = lapUseSerial;
   sweepSessionMemory();
 }
-async function autoLoadRTK(session) {
+async function autoLoadRTK(session, force = false) {
   if (session.analysisSettings?.rtk?.points?.length) {
     attachRTKChannels(session);
     if (
+      !force &&
       session.analysisSettings.rtk.telemetry &&
       (!session.analysisSettings.rtk.automatic || session.analysisSettings.rtk.clockSegments)
     )
@@ -276,7 +278,8 @@ async function autoLoadRTK(session) {
     status(session.name + " · RTK 시간 동기화 중…");
     await new Promise((r) => setTimeout(r, 20));
     let data = parseRTKCSV(csv.text);
-    const saved = session.analysisSettings?.rtk;
+    const saved =
+      force && session.analysisSettings?.rtk?.automatic ? null : session.analysisSettings?.rtk;
     const verified =
       (!saved || saved.automatic) && window.ldAnalysisFiles.video
         ? (await window.ldAnalysisFiles.video(session.analysisHash))?.rtkSync
@@ -360,6 +363,7 @@ async function ensureSessionLoaded(session, suppliedBuffer = null) {
         const bytes = new Uint8Array(result.data);
         buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
         session.analysisToken = result.token;
+        if (result.path) session.sourcePath = result.path;
       } else if (session.sourceFile) {
         buffer = await session.sourceFile.arrayBuffer();
         if ((await ldFingerprint(buffer)) !== session.analysisHash)
@@ -674,7 +678,6 @@ let videoPresenceTimer = 0;
 function videoPresence(session) {
   const hash = session.analysisHash;
   if (!hash) return { label: "영상 확인 대기", missing: false };
-  if (!VIDEO_CATALOG[hash]) return { label: "자동매칭 대기", missing: true };
   if (!window.ldAnalysisFiles?.video) return { label: "영상 등록", missing: false };
   if (!videoPresenceCache.has(hash)) {
     videoPresenceCache.set(hash, { label: "영상 확인 중", missing: false });
@@ -3482,7 +3485,9 @@ async function prepareFileAnalysis(session, file) {
   }
   if (file && window.ldAnalysisFiles)
     try {
-      const info = await window.ldAnalysisFiles.open(file);
+      const info = file.nativePath
+        ? await window.ldAnalysisFiles.openPath(file.nativePath)
+        : await window.ldAnalysisFiles.open(file);
       if (info.hash === session.analysisHash) {
         session.analysisToken = info.token;
         session.sourcePath = info.path;
@@ -3985,4 +3990,50 @@ window.ldPlotWindows?.onRequest(async (request) => {
   } finally {
     canvas.remove();
   }
+});
+
+installFolderSyncUI({
+  importFiles: async (records) => {
+    await libraryRestoreTask;
+    if (loading) throw Error("파일 읽기가 끝난 뒤 다시 시도하세요.");
+    for (const r of records) {
+      const existing = state.sessions.find((s) => s.analysisHash === r.hash);
+      if (existing) {
+        const info = await window.ldAnalysisFiles.openPath(r.path);
+        if (info.hash !== r.hash) throw Error("파일 내용이 변경되었습니다: " + r.path);
+        existing.sourcePath = info.path;
+        existing.analysisToken = info.token;
+        existing.loadError = "";
+        if (existing.resident !== false) await autoLoadRTK(existing, true);
+        continue;
+      }
+      const read = await window.ldAnalysisFiles.read(r.path, r.hash);
+      const bytes = new Uint8Array(read.data);
+      const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      await loadFiles([
+        {
+          name: r.path.split(/[\\/]/).pop(),
+          size: buffer.byteLength,
+          nativePath: r.path,
+          arrayBuffer: async () => buffer,
+        },
+      ]);
+    }
+    scheduleLibrarySave();
+    refreshSessions();
+    renderFocus();
+  },
+  refresh: async () => {
+    videoPresenceCache.clear();
+    videoStudio?.reloadAuto();
+    for (const s of state.sessions)
+      if (
+        s.resident !== false &&
+        s.analysisToken &&
+        (!s.analysisSettings?.rtk || s.analysisSettings.rtk.automatic)
+      )
+        await autoLoadRTK(s, true);
+    scheduleLibrarySave();
+    renderFocus();
+  },
 });
