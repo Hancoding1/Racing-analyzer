@@ -1,4 +1,4 @@
-// 파일별 주행 조건과 차량 셋업을 입력하고 수정하는 창을 만든다.
+// 파일별 셋업 적을수 있게
 
 export function createRunConditions(api) {
   const button = document.createElement("button");
