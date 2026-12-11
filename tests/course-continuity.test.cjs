@@ -1,8 +1,7 @@
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("parallel track projection follows prior station instead of nearest opposite leg", async () => {
-  const { courseProjector } =
-    await import("../src/features/course-distance.js");
+  const { courseProjector } = await import("../src/features/course-distance.js");
   const p = {
     length_m: 220,
     s_m: [0, 100, 110, 210],

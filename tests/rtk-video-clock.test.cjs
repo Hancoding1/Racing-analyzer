@@ -1,8 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("RTK follows discontinuous LD UTC segments without filling the skipped interval", async () => {
-  const { alignRTKClockSegments, rtkSlice } =
-    await import("../src/features/rtk.js");
+  const { alignRTKClockSegments, rtkSlice } = await import("../src/features/rtk.js");
   const rows = [0, 1, 2, 50, 101, 102, 103].map((t) => [t, 37, 127, 2, 1, 0.1]);
   const data = {
     base: 1000,
@@ -31,18 +30,12 @@ test("DJI automatic mappings have independent RTK trajectory and rotation eviden
     for (const clip of record.clips.filter((c) => c.source === "dji-rtk")) {
       count++;
       assert(clip.validation.correlation > 0.94);
-      assert(
-        clip.validation.correlation - clip.validation.runnerCorrelation > 0.15,
-      );
+      assert(clip.validation.correlation - clip.validation.runnerCorrelation > 0.15);
       assert(clip.validation.medianMeters < 8);
       assert(clip.ldEnd > clip.ldStart);
       assert(clip.ldStart - clip.ldOffset >= -1e-6);
       assert(clip.ldEnd - clip.ldOffset <= clip.duration + 1e-6);
-      assert(
-        record.rtkSync.segments.some(
-          (s) => clip.ldStart >= s.start && clip.ldEnd <= s.end,
-        ),
-      );
+      assert(record.rtkSync.segments.some((s) => clip.ldStart >= s.start && clip.ldEnd <= s.end));
     }
   assert(count > 0);
 });

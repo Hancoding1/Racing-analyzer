@@ -18,12 +18,9 @@ test("playback uses shared relative seconds with each lap origin and unequal Hz"
 test("playback does not clamp past channel end or bridge invalid samples", async () => {
   const { sampleAt } = await import("../src/features/playback.js");
   assert.equal(sampleAt({ start: 0, end: 20, channel: c(25) }, 11), null);
-  assert.equal(
-    sampleAt({ start: 0, end: 5, channel: { ...c(25), value: () => NaN } }, 1),
-    null,
-  );
-  const boundary=sampleAt({ start:0.02,end:5,channel:c(25),xChannel:c(20)},0);
+  assert.equal(sampleAt({ start: 0, end: 5, channel: { ...c(25), value: () => NaN } }, 1), null);
+  const boundary = sampleAt({ start: 0.02, end: 5, channel: c(25), xChannel: c(20) }, 0);
   assert.ok(boundary.interpolated);
-  assert.ok(Math.abs(boundary.x-.02)<1e-9);
-  assert.ok(Math.abs(boundary.y-.02)<1e-9);
+  assert.ok(Math.abs(boundary.x - 0.02) < 1e-9);
+  assert.ok(Math.abs(boundary.y - 0.02) < 1e-9);
 });

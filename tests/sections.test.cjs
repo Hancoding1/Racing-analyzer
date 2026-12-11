@@ -40,8 +40,7 @@ test("section boundaries use nearest line sample, preserve order, reject far GPS
   assert.equal(matchSections([], profile).sections.length, 0);
 });
 test("completed held lap time is cross-checked with running timer and coarse counter", async () => {
-  const { recordedLapBoundaries } =
-    await import("../src/features/recorded-laps.js");
+  const { recordedLapBoundaries } = await import("../src/features/recorded-laps.js");
   const channel = (name, hz, fn, unit = "s") => ({
     name,
     hz,
@@ -51,9 +50,7 @@ test("completed held lap time is cross-checked with running timer and coarse cou
   });
   const channels = [
     channel("Lap Time", 100, (t) => (t < 40.48 ? 0 : t < 72.48 ? 30 : 32)),
-    channel("Running Lap Time", 10, (t) =>
-      t < 40.4 ? t - 10.4 : t < 72.4 ? t - 40.4 : t - 72.4,
-    ),
+    channel("Running Lap Time", 10, (t) => (t < 40.4 ? t - 10.4 : t < 72.4 ? t - 40.4 : t - 72.4)),
     channel("Lap Number", 1, (t) => (t < 41 ? 0 : t < 73 ? 1 : 2), "count"),
   ];
   const result = recordedLapBoundaries(channels, 100);
@@ -67,9 +64,7 @@ test("completed held lap time is cross-checked with running timer and coarse cou
   );
   assert.equal(
     recordedLapBoundaries(
-      channels.map((c) =>
-        c.name === "Running Lap Time" ? { ...c, value: () => 50 } : c,
-      ),
+      channels.map((c) => (c.name === "Running Lap Time" ? { ...c, value: () => 50 } : c)),
       100,
     ),
     null,
@@ -77,27 +72,44 @@ test("completed held lap time is cross-checked with running timer and coarse cou
 });
 test("section timing includes scope endpoints and does not require the old outside gates", async () => {
   const { analyzeSections } = await import("../src/features/sections.js");
-  const profile = { names: ["1", "2", "3"], maxDistanceM: 50,
-    gates: [-1,0.001,0.002,1].map(d=>[[127+d,37],[127+d,37.001]]) };
+  const profile = {
+    names: ["1", "2", "3"],
+    maxDistanceM: 50,
+    gates: [-1, 0.001, 0.002, 1].map((d) => [
+      [127 + d, 37],
+      [127 + d, 37.001],
+    ]),
+  };
   const channels = [
-    {name:"GPS Latitude",hz:10,count:100,value:()=>37.0005},
-    {name:"GPS Longitude",hz:10,count:100,value:i=>127+i*0.00003},
-    {name:"Ground Speed",hz:10,count:100,unit:"m/s",value:()=>30}
+    { name: "GPS Latitude", hz: 10, count: 100, value: () => 37.0005 },
+    { name: "GPS Longitude", hz: 10, count: 100, value: (i) => 127 + i * 0.00003 },
+    { name: "Ground Speed", hz: 10, count: 100, unit: "m/s", value: () => 30 },
   ];
-  for (const partialEnd of [false,true]) {
-    const lap = {start:0.035,end:9.975,partialEnd};
-    const result = analyzeSections(channels,lap,profile);
-    assert.equal(result.sections.length,3);
-    assert.ok(result.sections.every(s=>s.matched));
-    assert.equal(result.sections[0].start,lap.start);
-    assert.equal(result.sections[2].end,lap.end);
-    assert.ok(Math.abs(result.sections.reduce((v,s)=>v+s.duration,0)-(lap.end-lap.start))<1e-8);
+  for (const partialEnd of [false, true]) {
+    const lap = { start: 0.035, end: 9.975, partialEnd };
+    const result = analyzeSections(channels, lap, profile);
+    assert.equal(result.sections.length, 3);
+    assert.ok(result.sections.every((s) => s.matched));
+    assert.equal(result.sections[0].start, lap.start);
+    assert.equal(result.sections[2].end, lap.end);
+    assert.ok(
+      Math.abs(result.sections.reduce((v, s) => v + s.duration, 0) - (lap.end - lap.start)) < 1e-8,
+    );
   }
 });
-test('gate extension adds exactly 2m at each end and keeps center fixed',async()=>{
- const {extendGate}=await import('../src/features/sections-config.js');
- const gate=[[127,37],[127.0001,37.00005]],out=extendGate(gate,2),kx=111319.49*Math.cos(37.000025*Math.PI/180),ky=111319.49;
- for(let i=0;i<2;i++)assert.ok(Math.abs(Math.hypot((out[i][0]-gate[i][0])*kx,(out[i][1]-gate[i][1])*ky)-2)<1e-7);
- assert.ok(Math.abs(out[0][0]+out[1][0]-gate[0][0]-gate[1][0])<1e-12);
- assert.ok(Math.abs(out[0][1]+out[1][1]-gate[0][1]-gate[1][1])<1e-12);
+test("gate extension adds exactly 2m at each end and keeps center fixed", async () => {
+  const { extendGate } = await import("../src/features/sections-config.js");
+  const gate = [
+      [127, 37],
+      [127.0001, 37.00005],
+    ],
+    out = extendGate(gate, 2),
+    kx = 111319.49 * Math.cos((37.000025 * Math.PI) / 180),
+    ky = 111319.49;
+  for (let i = 0; i < 2; i++)
+    assert.ok(
+      Math.abs(Math.hypot((out[i][0] - gate[i][0]) * kx, (out[i][1] - gate[i][1]) * ky) - 2) < 1e-7,
+    );
+  assert.ok(Math.abs(out[0][0] + out[1][0] - gate[0][0] - gate[1][0]) < 1e-12);
+  assert.ok(Math.abs(out[0][1] + out[1][1] - gate[0][1] - gate[1][1]) < 1e-12);
 });

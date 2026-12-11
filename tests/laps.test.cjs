@@ -11,9 +11,7 @@ const channel = (name, hz, seconds, fn, unit = "") => ({
 test("lap counter boundaries retain partial first/last and lap numbering", async () => {
   const { detectLaps } = await import("../src/features/laps.js");
   const r = await detectLaps([
-    channel("Lap Number", 10, 85, (t) =>
-      t < 10 ? 5 : t < 40 ? 6 : t < 70 ? 7 : 8,
-    ),
+    channel("Lap Number", 10, 85, (t) => (t < 10 ? 5 : t < 40 ? 6 : t < 70 ? 7 : 8)),
   ]);
   assert.deepEqual(
     r.laps.map((l) => [l.number, l.start, l.end]),
@@ -31,27 +29,20 @@ test("lap counter boundaries retain partial first/last and lap numbering", async
 });
 test("lap timer milliseconds fallback is explicitly estimated; jitter is rejected", async () => {
   const { detectLaps } = await import("../src/features/laps.js");
-  const r = await detectLaps([
-    channel("Lap Time", 10, 95, (t) => (t % 30) * 1000, "ms"),
-  ]);
+  const r = await detectLaps([channel("Lap Time", 10, 95, (t) => (t % 30) * 1000, "ms")]);
   assert.deepEqual(
     r.laps.map((l) => l.start),
     [0, 30, 60, 90],
   );
   assert.match(r.source, /추정/);
-  const bad = await detectLaps([
-    channel("Lap Number", 10, 30, (t) => (t === 10 ? 2 : 1)),
-  ]);
+  const bad = await detectLaps([channel("Lap Number", 10, 30, (t) => (t === 10 ? 2 : 1))]);
   assert.equal(bad.laps.length, 0);
   const backwards = await detectLaps([
     channel("Lap Number", 10, 30, (t) => (t < 10 ? 2 : t < 20 ? 3 : 1)),
   ]);
   assert.equal(backwards.laps.length, 0);
   assert.equal(
-    await detectLaps(
-      [channel("Lap Number", 10, 30, (t) => (t < 10 ? 1 : 2))],
-      () => true,
-    ),
+    await detectLaps([channel("Lap Number", 10, 30, (t) => (t < 10 ? 1 : 2))], () => true),
     null,
   );
 });
@@ -67,8 +58,7 @@ test("half-open slices have no missing or duplicated samples across mixed Hz", a
     );
     assert.equal(ranges[0].from, 0);
     assert.equal(ranges.at(-1).to, c.count);
-    for (let i = 1; i < ranges.length; i++)
-      assert.equal(ranges[i - 1].to, ranges[i].from);
+    for (let i = 1; i < ranges.length; i++) assert.equal(ranges[i - 1].to, ranges[i].from);
   }
   assert.equal(
     sampleRange(
@@ -86,15 +76,7 @@ test("manual boundaries validate order, range and finite numbers", async () => {
     parseManualBoundaries("0, 30.5, 60", 70).map((l) => l.duration),
     [30.5, 29.5, 10],
   );
-  for (const bad of [
-    "",
-    "0, 20, 10",
-    "-1,10",
-    "NaN",
-    "Infinity",
-    "0,0",
-    "0,71",
-  ])
+  for (const bad of ["", "0, 20, 10", "-1,10", "NaN", "Infinity", "0,0", "0,71"])
     assert.throws(() => parseManualBoundaries(bad, 70));
 });
 test("selected-lap CSV retains original sample and session/lap time", async () => {

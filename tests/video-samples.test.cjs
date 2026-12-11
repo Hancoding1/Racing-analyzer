@@ -1,8 +1,7 @@
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("video HUD holds recorded samples at each channel Hz without interpolation", async () => {
-  const { recordedVideoSample: sample } =
-    await import("../src/features/video-studio.js");
+  const { recordedVideoSample: sample } = await import("../src/features/video-studio.js");
   const slow = { hz: 1, count: 3, value: (i) => [20, 40, 60][i] };
   const fast = { hz: 25, count: 100, value: (i) => i };
   assert.equal(sample(slow, 0.99).value, 20);
@@ -14,15 +13,8 @@ test("video HUD holds recorded samples at each channel Hz without interpolation"
   assert.equal(sample(slow, 3), null);
   assert.equal(sample(slow, -0.1), null);
   assert.equal(sample(slow, NaN), null);
-  assert.equal(
-    sample(fast, 0.2).index,
-    5,
-    "seeking backwards uses original index",
-  );
-  assert.equal(
-    sample({ hz: 10, count: 2, value: () => NaN }, 0.1).value.toString(),
-    "NaN",
-  );
+  assert.equal(sample(fast, 0.2).index, 5, "seeking backwards uses original index");
+  assert.equal(sample({ hz: 10, count: 2, value: () => NaN }, 0.1).value.toString(), "NaN");
 });
 test("new pattern links require evidence in both acceleration axes", () => {
   const records = Object.values(require("../src/video-sync.json"));

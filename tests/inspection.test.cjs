@@ -51,11 +51,8 @@ test("XY selection finds actual nearest visible sample, skips hidden traces and 
   assert.equal(hit.point.y, 4);
   assert.equal(hit.point.time, 2);
   assert.equal(nearestXY([{ ...t, hidden: true }], p, 201, 101), null);
-  assert.equal(
-    nearestXY([t], { ...p, xmin: 2.5, xmax: 3 }, 100, 100).point.x,
-    3,
-  );
-  const boundary=nearestXY([t], { ...p, from: 1.1, end: 1.5 }, 100, 100);
+  assert.equal(nearestXY([t], { ...p, xmin: 2.5, xmax: 3 }, 100, 100).point.x, 3);
+  const boundary = nearestXY([t], { ...p, from: 1.1, end: 1.5 }, 100, 100);
   assert.ok(boundary.point.interpolated);
-  assert.ok(boundary.point.time>=1.1 && boundary.point.time<=1.5);
+  assert.ok(boundary.point.time >= 1.1 && boundary.point.time <= 1.5);
 });

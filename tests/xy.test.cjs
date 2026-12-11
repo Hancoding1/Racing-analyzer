@@ -11,8 +11,7 @@ test("XY pairs align unequal sample rates by time and preserve values", async ()
   assert.equal(pairs[1].yi, 1);
   assert.equal(pairs[1].x, 5);
   assert.equal(pairs[1].y, 0.4);
-  for (const p of pairs)
-    assert.ok(Math.abs(p.xi / 20 - p.yi / 25) <= 0.0200001);
+  for (const p of pairs) assert.ok(Math.abs(p.xi / 20 - p.yi / 25) <= 0.0200001);
 });
 test("XY scopes exclude samples outside lap/section and invalid values", async () => {
   const { xyPairs } = await import("../src/features/xy-chart.js");

@@ -22,17 +22,10 @@ test("lazy source reload validates sender, content hash, missing and changed fil
     const data = await handlers["analysis-read"](e, info.path, info.hash);
     assert.equal(Buffer.from(data.data).toString(), "first");
     await assert.rejects(() =>
-      handlers["analysis-read"](
-        { sender: {}, senderFrame: frame },
-        file,
-        info.hash,
-      ),
+      handlers["analysis-read"]({ sender: {}, senderFrame: frame }, file, info.hash),
     );
     await fs.writeFile(file, "changed");
-    await assert.rejects(
-      () => handlers["analysis-read"](e, file, info.hash),
-      /등록 당시/,
-    );
+    await assert.rejects(() => handlers["analysis-read"](e, file, info.hash), /등록 당시/);
     await fs.unlink(file);
     await assert.rejects(() => handlers["analysis-read"](e, file, info.hash));
   } finally {

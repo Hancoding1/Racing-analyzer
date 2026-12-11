@@ -9,9 +9,7 @@ test("2025 chapter chains have two-axis evidence and preserve logger time jumps"
       assert(c.validation.lateralCorrelation > 0.8);
       assert(c.validation.longitudinalCorrelation > 0.9);
       assert(c.patternAnchor.correlation > 0.97);
-      assert(
-        c.patternAnchor.correlation - c.patternAnchor.runnerCorrelation > 0.3,
-      );
+      assert(c.patternAnchor.correlation - c.patternAnchor.runnerCorrelation > 0.3);
       assert(c.ldEnd > c.ldStart);
       assert(c.ldStart - c.ldOffset >= -1e-6);
       assert(c.ldEnd - c.ldOffset <= c.duration + 1e-6);

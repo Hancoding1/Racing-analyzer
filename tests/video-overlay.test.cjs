@@ -2,8 +2,7 @@ const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("GG trail is limited to two seconds, respects lap boundaries and leaves invalid samples as gaps", async () => {
   const { videoGGTrail } = await import("../src/features/video-overlay.js");
-  const { recordedVideoSample } =
-    await import("../src/features/video-studio.js");
+  const { recordedVideoSample } = await import("../src/features/video-studio.js");
   const channels = [
     {
       name: "G Force Lat",
@@ -27,10 +26,7 @@ test("GG trail is limited to two seconds, respects lap boundaries and leaves inv
   assert.equal(videoGGTrail(channels, 10, 9, recordedVideoSample)[0].t, 9);
   assert.deepEqual(videoGGTrail([], 10, 0, recordedVideoSample), []);
   assert.equal(videoGGTrail(channels, 10, 0, recordedVideoSample, 5)[0].t, 5);
-  assert.equal(
-    videoGGTrail(channels, 10.03, 0, recordedVideoSample, 0).length,
-    1,
-  );
+  assert.equal(videoGGTrail(channels, 10.03, 0, recordedVideoSample, 0).length, 1);
   channels[0].unit = "m/s2";
   assert.deepEqual(videoGGTrail(channels, 10, 0, recordedVideoSample), []);
 });

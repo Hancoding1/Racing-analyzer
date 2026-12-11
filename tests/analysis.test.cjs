@@ -16,10 +16,7 @@ test("distance integration supports partial boundaries, inverse distance and rej
   assert.ok(Number.isNaN(m.timeAt(96)));
   assert.ok(Number.isNaN(m.distanceAt(10)));
   assert.equal(distanceModel([{ ...c, unit: "unknown" }], 0, 10), null);
-  assert.equal(
-    distanceModel([{ ...c, value: (i) => (i === 5 ? NaN : 36) }], 0, 10),
-    null,
-  );
+  assert.equal(distanceModel([{ ...c, value: (i) => (i === 5 ? NaN : 36) }], 0, 10), null);
   const slow = distanceModel([{ ...c, value: () => 18 }], 0, 10),
     fast = distanceModel([c], 0, 10);
   assert.ok(Math.abs(slow.timeAt(40) - fast.timeAt(40) - 4) < 1e-9);
