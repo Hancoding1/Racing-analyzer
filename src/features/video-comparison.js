@@ -1,8 +1,7 @@
-// 비교 랩의 코스 위치에 맞는 영상 시점을 찾고 두 영상의 재생을 맞춘다.
+// 영상 2개 sink 맞추기
 
 import { createVideoOverlay } from "./video-overlay.js";
 
-// Never bridge missing GPS samples or extrapolate beyond the observed lap.
 export function comparisonTime(rows, distance) {
   if (!Number.isFinite(distance)) return NaN;
   for (let i = 1; i < rows.length; i++) {
@@ -14,7 +13,7 @@ export function comparisonTime(rows, distance) {
   }
   return NaN;
 }
-// Estimate the reference clock speed and correct small drift without decoding a new seek each frame.
+
 export function comparisonPlaybackStep(previous, target, actual, now, playing, baseRate, source) {
   const error = target - actual,
     dt = previous ? (now - previous.now) / 1000 : 0;
