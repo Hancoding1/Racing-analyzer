@@ -1,3 +1,5 @@
+// 여러 랩과 채널을 한 그래프에 겹쳐 그리고 재생 위치를 표시한다.
+
 import { interpolateChannel } from "./boundary-samples.js";
 import { paintPlotGrid } from "./plot-grid.js";
 import { sampleRange } from "./laps.js";

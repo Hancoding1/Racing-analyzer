@@ -1,3 +1,5 @@
+// LD 파일 없이 화면을 살펴볼 수 있도록 데모 주행 데이터를 만든다.
+
 export function createDemoData() {
   const duration = 205,
     boundaries = [12, 74, 134, 197];

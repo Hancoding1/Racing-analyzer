@@ -1,3 +1,5 @@
+// LD 파일 해시별로 연결된 영상 수를 담는다. 영상 동기화 목록에서 생성된다.
+
 export const VIDEO_CATALOG = {
   "c728df55c235657c8fc9720405bf143182a4f0421d0966060d37d4697dd00e84": 3,
   "d1591d7fc81777d42413a9a3fbbd4c17e21b682df18d15a59f110ca565482cdc": 4,

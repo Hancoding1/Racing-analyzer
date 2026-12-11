@@ -1,3 +1,5 @@
+// 현재 재생 시점에 맞는 채널 값을 찾고 그래프 커서를 움직인다.
+
 import { interpolateChannel } from "./boundary-samples.js";
 import { paintCursor } from "./overlay-chart.js";
 export function sampleAt(trace, relative) {

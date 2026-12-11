@@ -1,3 +1,5 @@
+// 주행 데이터를 랩으로 나누고 랩 번호, 시간 범위, 해당 샘플 범위를 구한다.
+
 import { recordedLapBoundaries } from "./recorded-laps.js";
 const normalize = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 export function sessionDuration(channels) {

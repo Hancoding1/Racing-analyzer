@@ -1,3 +1,5 @@
+// 선택한 채널의 시간별 값을 기본 그래프로 그린다.
+
 import { SETTINGS } from "../config.js";
 import { formatNumber as fmt } from "../format.js";
 import { sampleRange } from "./laps.js";

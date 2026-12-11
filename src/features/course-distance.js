@@ -1,3 +1,5 @@
+// GPS 위치를 코스 기준 거리에 맞춰 서로 다른 랩을 같은 위치에서 비교하게 한다.
+
 // Fixed course coordinate, independent of the distance driven on each lap.
 export function courseProjector(profile) {
   const lat0 = profile.centerline.lat[0],

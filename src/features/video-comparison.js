@@ -1,3 +1,5 @@
+// 비교 랩의 코스 위치에 맞는 영상 시점을 찾고 두 영상의 재생을 맞춘다.
+
 import { createVideoOverlay } from "./video-overlay.js";
 
 // Never bridge missing GPS samples or extrapolate beyond the observed lap.

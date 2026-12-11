@@ -1,3 +1,5 @@
+// 기준 영상과 비교 영상의 음량 및 음소거 설정을 관리한다.
+
 export function createVideoAudio() {
   const by = (id) => document.getElementById(id),
     dialog = by("videoAudioDialog");

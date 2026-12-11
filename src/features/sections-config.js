@@ -1,3 +1,5 @@
+// 코스별 섹션 순서와 경계선 좌표를 정의하고 경계선 길이를 늘린다.
+
 export const SECTION_PROFILE = {
   name: "사용자 지정 16섹션",
   maxDistanceM: 50,

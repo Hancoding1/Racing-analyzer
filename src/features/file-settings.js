@@ -1,3 +1,5 @@
+// 파일별 분석 설정을 저장하고, LD 내용의 해시로 같은 파일인지 확인한다.
+
 export async function fileSettingStore(action, key, value) {
   const db = await new Promise((ok, no) => {
     const r = indexedDB.open("ld-file-analysis", 1);

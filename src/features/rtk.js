@@ -1,3 +1,5 @@
+// 별도 RTK CSV를 읽고 LD 시간에 맞춰 위치와 센서 채널을 연결한다.
+
 const RTK_FIELDS = [
   ["speed", "속도", "km/h", 0.0036],
   ["accX", "가속도 X", "m/s²", 1],

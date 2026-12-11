@@ -1,3 +1,5 @@
+// 영상 위에 타이어 색상, GG 궤적, 주행 위치와 센서 표시를 올린다.
+
 import { tyreColor } from "./tyre-view.js";
 import { TRACK_PROFILES } from "./track-profiles.js";
 export const VIDEO_WIDGETS = {

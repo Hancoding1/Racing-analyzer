@@ -1,3 +1,5 @@
+// GPS 궤적이 섹션 경계선을 지나는 시점을 찾아 구간의 시작과 끝을 구한다.
+
 import { speedWeightedCrossing } from "./speed-interpolation.js";
 import { SECTION_PROFILE } from "./sections-config.js";
 export function distanceToSegment(p, a, b) {

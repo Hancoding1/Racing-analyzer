@@ -1,3 +1,5 @@
+// 서로 다른 채널을 X축과 Y축으로 선택해 산점도나 선 그래프로 그린다.
+
 import { interpolateChannel } from "./boundary-samples.js";
 import { paintPlotGrid } from "./plot-grid.js";
 // XY pairs use the lower-rate channel's actual sample times and nearest samples

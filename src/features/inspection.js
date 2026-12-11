@@ -1,3 +1,5 @@
+// 그래프에서 클릭한 위치에 가까운 데이터 점을 찾아 값을 확인하게 한다.
+
 import { interpolateChannel } from "./boundary-samples.js";
 import { xyPlotPairs } from "./xy-chart.js";
 import { sampleRange } from "./laps.js";

@@ -1,3 +1,5 @@
+// 채널 데이터나 선택 구간을 CSV 파일로 내보낸다.
+
 export async function buildChannelCSV(channel) {
   const quote = (s) => '"' + String(s).replace(/"/g, '""') + '"';
   const safe = (s) => (/^[=+\-@\t\r]/.test(s) ? "'" + s : s);

@@ -1,3 +1,5 @@
+// LD의 랩타임 관련 채널을 확인해서 기록된 랩 경계를 찾는다.
+
 export function recordedLapBoundaries(channels, duration) {
   const find = (name) =>
     channels.find((c) => c.name.toLowerCase() === name && !c.error && c.hz > 0);

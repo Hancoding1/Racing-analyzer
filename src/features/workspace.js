@@ -1,3 +1,5 @@
+// 그래프 패널을 드래그해 배치하고 선택 상태와 크기 변경을 처리한다.
+
 // Drag the grip to an insertion point. No overlapping/free-position windows.
 export function attachWorkspace(container, onSelect, onResize, onInsert) {
   let z = 1;

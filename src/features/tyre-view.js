@@ -1,3 +1,5 @@
+// 네 타이어의 센서 온도를 색상으로 표시하고 센서 선택과 좌우 반전을 처리한다.
+
 import { renderRunConditionsSummary } from "./run-summary.js";
 export function tyreChannels(channels, wheel) {
   return channels
