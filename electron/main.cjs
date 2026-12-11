@@ -7,7 +7,11 @@ const devMode = !app.isPackaged && process.argv.includes("--dev");
 const profileArg = process.argv.find((a) => a.startsWith("--test-profile="));
 if (profileArg && !app.isPackaged) app.setPath("userData", path.resolve(profileArg.slice(15)));
 let window;
-require("./analysis-files.cjs").installAnalysisIPC(ipcMain, () => window);
+const folderSync = require("./folder-sync.cjs").installFolderSync(
+  { ipcMain, dialog, app },
+  () => window,
+);
+require("./analysis-files.cjs").installAnalysisIPC(ipcMain, () => window, folderSync.record);
 const closePlots = require("./plot-windows.cjs").installPlotWindows(
   { ipcMain, BrowserWindow },
   () => window,

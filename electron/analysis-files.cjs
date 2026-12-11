@@ -3,7 +3,8 @@
 const fs = require("node:fs/promises"),
   path = require("node:path"),
   crypto = require("node:crypto");
-function installAnalysisIPC(ipcMain, getWindow) {
+const { resolveDrivePath } = require("./drive-path.cjs");
+function installAnalysisIPC(ipcMain, getWindow, savedSync = async () => null) {
   const files = new Map(),
     queues = new Map();
   function check(event) {
@@ -19,6 +20,7 @@ function installAnalysisIPC(ipcMain, getWindow) {
       path.extname(filename).toLowerCase() !== ".ld"
     )
       throw Error("Invalid LD path");
+    filename = await resolveDrivePath(filename);
     const data = await fs.readFile(filename),
       hash = crypto.createHash("sha256").update(data).digest("hex"),
       token = crypto.randomUUID(),
@@ -48,6 +50,7 @@ function installAnalysisIPC(ipcMain, getWindow) {
       !/^[a-f0-9]{64}$/.test(expectedHash || "")
     )
       throw Error("Invalid LD reference");
+    filename = await resolveDrivePath(filename);
     const stat = await fs.stat(filename);
     if (stat.size > 512 * 1024 * 1024) throw Error("한 파일은 512 MB까지 열 수 있습니다.");
     const data = await fs.readFile(filename);
@@ -60,21 +63,24 @@ function installAnalysisIPC(ipcMain, getWindow) {
       filename,
       sidecar: filename.replace(/\.ld$/i, ".analysis.json"),
     });
-    return { data, token };
+    return { data, token, path: filename };
   });
   ipcMain.handle("analysis-rtk", async (event, token) => {
     check(event);
     const file = files.get(token);
     if (!file) throw Error("Invalid LD reference");
-    const verifiedRTK = require("../src/video-sync.json")[file.hash]?.rtkSync;
+    const verifiedRTK = (
+      (await savedSync(file.hash, file.filename)) || require("../src/video-sync.json")[file.hash]
+    )?.rtkSync;
     if (verifiedRTK?.path) {
       try {
-        const stat = await fs.stat(verifiedRTK.path);
+        const rtkPath = await resolveDrivePath(verifiedRTK.path);
+        const stat = await fs.stat(rtkPath);
         if (stat.isFile() && stat.size <= 128 * 1024 * 1024)
           return {
-            path: verifiedRTK.path,
-            name: path.basename(verifiedRTK.path),
-            text: await fs.readFile(verifiedRTK.path, "utf8"),
+            path: rtkPath,
+            name: path.basename(rtkPath),
+            text: await fs.readFile(rtkPath, "utf8"),
           };
       } catch (e) {
         if (e.code !== "ENOENT") throw e;
@@ -117,19 +123,27 @@ function installAnalysisIPC(ipcMain, getWindow) {
   ipcMain.handle("video-resolve", async (event, hash) => {
     check(event);
     if (!/^[a-f0-9]{64}$/.test(hash || "")) throw Error("Invalid LD hash");
-    const record = require("../src/video-sync.json")[hash];
+    const filename = [...files.values()].find((f) => f.hash === hash)?.filename;
+    const record = (await savedSync(hash, filename)) || require("../src/video-sync.json")[hash];
     if (!record) return null;
     const clips = [];
     for (const c of record.clips) {
       try {
-        await fs.access(c.path);
+        const clipPath = await resolveDrivePath(c.path);
         clips.push({
           ...c,
-          url: require("node:url").pathToFileURL(c.path).href,
+          path: clipPath,
+          url: require("node:url").pathToFileURL(clipPath).href,
         });
       } catch {}
     }
-    return { ...record, clips, missing: record.clips.length - clips.length };
+    let rtkSync = record.rtkSync;
+    if (rtkSync?.path) {
+      try {
+        rtkSync = { ...rtkSync, path: await resolveDrivePath(rtkSync.path) };
+      } catch {}
+    }
+    return { ...record, rtkSync, clips, missing: record.clips.length - clips.length };
   });
   ipcMain.handle("analysis-save", async (event, token, record) => {
     check(event);
