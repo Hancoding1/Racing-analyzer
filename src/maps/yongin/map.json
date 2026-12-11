@@ -9,10 +9,10 @@
   "orientation": "north-up",
   "pixelOrigin": "top-left outer edge; pixel centers are (column-0.5,row-0.5)",
   "boundsMeters": {
-    "west": 1.4160229408085035E+7,
-    "east": 1.4162010151978364E+7,
-    "south": 4.48016651469346E+6,
-    "north": 4.4810192652902668E+6
+    "west": 1.4160229408085035e7,
+    "east": 1.4162010151978364e7,
+    "south": 4.48016651469346e6,
+    "north": 4.4810192652902668e6
   },
   "boundsDegrees": {
     "west": 127.20350503921512,
@@ -20,18 +20,9 @@
     "south": 37.2940021818647,
     "north": 37.300096057190871
   },
-  "pixelSizeMeters": [
-    1.1943285669544292,
-    1.194328566955752
-  ],
-  "requestedLatitudeLimits": [
-    37.294,
-    37.3001
-  ],
-  "requestedLongitudeLimits": [
-    127.2035,
-    127.2195
-  ],
+  "pixelSizeMeters": [1.1943285669544292, 1.194328566955752],
+  "requestedLatitudeLimits": [37.294, 37.3001],
+  "requestedLongitudeLimits": [127.2035, 127.2195],
   "requestedZoom": 19,
   "source": "MATLAB readBasemapImage satellite (Esri)",
   "attribution": "Vantor",
