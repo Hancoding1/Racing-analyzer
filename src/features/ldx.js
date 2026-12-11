@@ -1,4 +1,4 @@
-// LDX 파일에 저장된 마커 그룹을 읽어 시간 경계 목록으로 바꾼다.
+// LDX 파일에 저장된 마커 그룹을 읽어 시간 경계 목록으로 수정
 
 export function readLDXGroups(xml, duration) {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
