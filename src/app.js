@@ -1,4 +1,4 @@
-// 파일 불러오기부터 랩 선택, 그래프, 영상까지 메인 화면의 동작을 연결한다.
+// 파일 불러오기부터 랩 선택, 그래프, 영상까지 메인 화면의 동작 연결
 
 import { VIDEO_CATALOG } from "./features/video-catalog.js";
 import { gpsPoints } from "./features/sections.js";
