@@ -1,3 +1,5 @@
+// 개발 실행, 테스트, 설치파일 빌드에 필요한 명령을 순서대로 실행한다.
+
 const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");

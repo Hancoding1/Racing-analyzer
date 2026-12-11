@@ -1,3 +1,5 @@
+// 소스와 내장 자료를 묶어 브라우저에서 열 수 있는 단일 HTML을 만든다.
+
 const fs = require("node:fs"),
   path = require("node:path");
 const root = path.resolve(__dirname, ".."),
@@ -5,6 +7,7 @@ const root = path.resolve(__dirname, ".."),
 const videoManifest = JSON.parse(fs.readFileSync(path.join(src, "video-sync.json"), "utf8"));
 fs.writeFileSync(
   path.join(src, "features/video-catalog.js"),
+  "// LD 파일 해시별로 연결된 영상 수를 담는다. 영상 동기화 목록에서 생성된다.\n\n" +
   "export const VIDEO_CATALOG = " +
     JSON.stringify(
       Object.fromEntries(
