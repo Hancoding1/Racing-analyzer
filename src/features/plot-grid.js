@@ -1,4 +1,4 @@
-// 그래프 배경의 격자선과 테두리를 그린다.
+
 
 export function paintPlotGrid(ctx, left, top, right, bottom, enabled = true) {
   ctx.save();
