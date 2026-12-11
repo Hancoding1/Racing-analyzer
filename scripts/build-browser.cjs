@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, ".."),
 const videoManifest = JSON.parse(fs.readFileSync(path.join(src, "video-sync.json"), "utf8"));
 fs.writeFileSync(
   path.join(src, "features/video-catalog.js"),
-  "// LD 파일 해시별로 연결된 영상 수를 담는다. 영상 동기화 목록에서 생성된다.\n\n" +
+  "// 영상 sink 저장\n\n" +
   "export const VIDEO_CATALOG = " +
     JSON.stringify(
       Object.fromEntries(
@@ -58,6 +58,7 @@ const modules = [
   "features/course-distance.js",
   "features/tyre-distribution.js",
   "features/file-settings.js",
+  "features/folder-sync-ui.js",
   "features/run-conditions.js",
   "features/rtk.js",
   "app.js",
