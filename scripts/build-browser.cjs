@@ -1,4 +1,4 @@
-// 소스와 내장 자료를 묶어 브라우저에서 열 수 있는 단일 HTML을 만든다.
+
 
 const fs = require("node:fs"),
   path = require("node:path");
