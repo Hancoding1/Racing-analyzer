@@ -1,7 +1,6 @@
 // LD 파일을 읽어 채널 이름, 단위, 기록 주파수와 샘플 값 추출
 
-// MoTeC LD binary layout reference: https://github.com/gotzl/ldparser
-// Distributed under GPL-3.0-or-later; see LICENSE.
+
 export function parseLD(buffer) {
   let v = new DataView(buffer);
   const bounds = (p, n) => {
