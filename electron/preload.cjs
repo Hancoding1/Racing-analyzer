@@ -1,4 +1,4 @@
-// 메인 화면에서 쓸 파일 접근 및 별도 창 기능을 제한된 통신 창구로 제공한다.
+// 메인 화면에서 쓸 파일 접근 및 별도 창 기능
 
 const { contextBridge, ipcRenderer, webUtils } = require("electron");
 contextBridge.exposeInMainWorld("ldAnalysisFiles", {
