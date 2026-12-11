@@ -1,4 +1,4 @@
-// 저장된 주행 조건과 차량 셋업을 비교하기 쉬운 요약으로 보여준다.
+
 
 export function renderRunConditionsSummary(host, session, label = "현재 타이어 표시 파일") {
   const c = session?.analysisSettings?.conditions || {},
