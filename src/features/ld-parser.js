@@ -1,4 +1,4 @@
-// LD 파일의 바이너리를 읽어 채널 이름, 단위, 기록 주파수와 샘플 값을 꺼낸다.
+// LD 파일을 읽어 채널 이름, 단위, 기록 주파수와 샘플 값 추출
 
 // MoTeC LD binary layout reference: https://github.com/gotzl/ldparser
 // Distributed under GPL-3.0-or-later; see LICENSE.
