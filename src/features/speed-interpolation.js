@@ -1,6 +1,5 @@
-// GPS 샘플 사이에서 경계선을 지난 시간을 Ground Speed 적분값으로 구한다.
+// GPS 샘플 사이에서 경계선을 지난 시간을 Ground Speed 기반으로 중간에 좌표로 검출
 
-// Piecewise-linear Ground Speed; integrate quadratically within each interval.
 export function speedWeightedCrossing(speed, start, end, fraction) {
   const factor = { "km/h": 1 / 3.6, kph: 1 / 3.6, "m/s": 1, mph: 0.44704 }[
     speed?.unit?.trim().toLowerCase()
