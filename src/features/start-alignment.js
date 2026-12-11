@@ -39,12 +39,8 @@ export function trackStartGeometry(profile) {
   const a = project(gateCoordinates[0]),
     b = project(gateCoordinates[1]);
   // Both supplied profiles have ordered gates in decreasing station direction.
-  const before = project(
-      stationCoordinate(profile, profile.centerline, station + 5),
-    ),
-    after = project(
-      stationCoordinate(profile, profile.centerline, station - 5),
-    );
+  const before = project(stationCoordinate(profile, profile.centerline, station + 5)),
+    after = project(stationCoordinate(profile, profile.centerline, station - 5));
   return {
     gateCoordinates,
     origin,
@@ -56,9 +52,7 @@ export function trackStartGeometry(profile) {
 }
 export function detectStartCrossings(channels, profile, duration) {
   const geometry = trackStartGeometry(profile),
-    speed = channels.find(
-      (c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0,
-    );
+    speed = channels.find((c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0);
   if (!geometry || !speed) return [];
   const points = gpsPoints(channels, 0, duration),
     out = [];
@@ -126,11 +120,7 @@ export function alignLapStarts(channels, laps, duration, mode = "auto") {
     for (const [key, profile] of Object.entries(TRACK_PROFILES)) {
       const kx = 111319.49 * Math.cos((37.297 * Math.PI) / 180),
         distances = [];
-      for (
-        let i = 0;
-        i < pts.length;
-        i += Math.max(1, Math.floor(pts.length / 150))
-      ) {
+      for (let i = 0; i < pts.length; i += Math.max(1, Math.floor(pts.length / 150))) {
         let best = Infinity;
         const p = pts[i];
         for (let j = 0; j < profile.centerline.lat.length; j += 3) {
@@ -181,15 +171,8 @@ export function alignLapStarts(channels, laps, duration, mode = "auto") {
   let previous = -Infinity;
   for (const boundary of boundaries) {
     const candidates = crossings
-      .filter(
-        (c) =>
-          Math.abs(c.time - boundary) <= 20 &&
-          c.time > previous &&
-          !used.has(c.time),
-      )
-      .sort(
-        (a, b) => Math.abs(a.time - boundary) - Math.abs(b.time - boundary),
-      );
+      .filter((c) => Math.abs(c.time - boundary) <= 20 && c.time > previous && !used.has(c.time))
+      .sort((a, b) => Math.abs(a.time - boundary) - Math.abs(b.time - boundary));
     if (candidates.length === 1) {
       mapping.set(boundary, candidates[0]);
       used.add(candidates[0].time);
@@ -244,8 +227,7 @@ export function alignLapStarts(channels, laps, duration, mode = "auto") {
     };
   });
   const count = aligned.filter(
-    (l) =>
-      !l.partialStart && !l.partialEnd && l.alignment?.status === "aligned",
+    (l) => !l.partialStart && !l.partialEnd && l.alignment?.status === "aligned",
   ).length;
   return {
     laps: aligned,

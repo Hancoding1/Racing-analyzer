@@ -31,26 +31,12 @@ export function sampleAt(trace, relative) {
   const time = Math.round((trace.start + relative) * hz) / hz;
   const yi = Math.round(time * y.hz),
     xi = x ? Math.round(time * x.hz) : null;
-  if (
-    yi < 0 ||
-    yi >= y.count ||
-    yi / y.hz < trace.start ||
-    yi / y.hz >= trace.end
-  )
-    return null;
-  if (
-    x &&
-    (xi < 0 ||
-      xi >= x.count ||
-      xi / x.hz < trace.start ||
-      xi / x.hz >= trace.end)
-  )
+  if (yi < 0 || yi >= y.count || yi / y.hz < trace.start || yi / y.hz >= trace.end) return null;
+  if (x && (xi < 0 || xi >= x.count || xi / x.hz < trace.start || xi / x.hz >= trace.end))
     return null;
   const yv = y.value(yi),
     xv = x ? x.value(xi) : relative;
-  return Number.isFinite(yv) && Number.isFinite(xv)
-    ? { x: xv, y: yv, time, yi, xi }
-    : null;
+  return Number.isFinite(yv) && Number.isFinite(xv) ? { x: xv, y: yv, time, yi, xi } : null;
 }
 export function paintPlayback(graph, relative) {
   const p = graph.plot,
@@ -62,17 +48,16 @@ export function paintPlayback(graph, relative) {
   if (!p.xy && inside) paintCursor(canvas, p, relative);
   let markers = 0;
   for (const t of graph.resolved) {
-    const output = graph.elements.legends.querySelector(
-        `[data-value="${t.id}"]`,
-      ),
+    const output = graph.elements.legends.querySelector(`[data-value="${t.id}"]`),
       v = inside ? sampleAt(t, relative) : null;
     if (output) {
-      output.textContent = v ? `${v.y.toFixed(2)} ${t.channel.unit||''}` : "—";
-      output.title = v ? `X ${v.x.toFixed(2)} ${t.xChannel?.unit||'s'} · LD ${v.time.toFixed(3)} s` : '';
+      output.textContent = v ? `${v.y.toFixed(2)} ${t.channel.unit || ""}` : "—";
+      output.title = v
+        ? `X ${v.x.toFixed(2)} ${t.xChannel?.unit || "s"} · LD ${v.time.toFixed(3)} s`
+        : "";
     }
     if (!v || !p.xy) continue;
-    const x =
-        p.left + ((v.x - p.xmin) / (p.xmax - p.xmin)) * (p.right - p.left),
+    const x = p.left + ((v.x - p.xmin) / (p.xmax - p.xmin)) * (p.right - p.left),
       y = p.bottom - ((v.y - p.ymin) / (p.ymax - p.ymin)) * (p.bottom - p.top);
     if (x < p.left || x > p.right || y < p.top || y > p.bottom) continue;
     ctx.fillStyle = t.color;

@@ -33,10 +33,7 @@ export function attachWorkspace(container, onSelect, onResize, onInsert) {
       marker.hidden = true;
       container.append(marker);
       const move = (e) => {
-        if (
-          !dragging &&
-          Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) < 5
-        )
+        if (!dragging && Math.hypot(e.clientX - event.clientX, e.clientY - event.clientY) < 5)
           return;
         dragging = true;
         panel.classList.add("is-dragging");
@@ -53,9 +50,7 @@ export function attachWorkspace(container, onSelect, onResize, onInsert) {
         }
         const row = e.clientY < bounds.top + bounds.height / 2 ? 0 : 1;
         const peers = [...container.querySelectorAll(".graph-window")]
-          .filter(
-            (p) => p !== panel && !p.hidden && Number(p.dataset.row) === row,
-          )
+          .filter((p) => p !== panel && !p.hidden && Number(p.dataset.row) === row)
           .sort((a, b) => a.offsetLeft - b.offsetLeft);
         const before = peers.find(
           (p) => e.clientX < p.getBoundingClientRect().left + p.offsetWidth / 2,

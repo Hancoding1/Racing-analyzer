@@ -23,14 +23,7 @@ export function parseRTKCSV(text) {
       .split(/\r?\n/),
     header = lines.shift().split(","),
     idx = Object.fromEntries(header.map((v, i) => [v.trim(), i]));
-  for (const name of [
-    "timestamp",
-    "hpLat",
-    "hpLon",
-    "carrSoln",
-    "gnssFixOk",
-    "hAcc",
-  ])
+  for (const name of ["timestamp", "hpLat", "hpLon", "carrSoln", "gnssFixOk", "hAcc"])
     if (idx[name] === undefined) throw Error("필수 RTK 열 없음: " + name);
   const fields = RTK_FIELDS.filter((f) => idx[f[0]] !== undefined);
   const samples = [];
@@ -78,26 +71,18 @@ export function rtkLookup(rows, t) {
     if (rows[m][0] <= t) a = m;
     else b = m;
   }
-  return Math.abs(rows[a][0] - t) <= Math.abs(rows[b][0] - t)
-    ? rows[a]
-    : rows[b];
+  return Math.abs(rows[a][0] - t) <= Math.abs(rows[b][0] - t) ? rows[a] : rows[b];
 }
 export function estimateRTKOffset(rows, gps) {
   const moving = gps.filter((p, i) => {
       const q = gps[Math.min(i + 20, gps.length - 1)];
       return (
-        q.t > p.t &&
-        Math.hypot((q.lat - p.lat) * 111319, (q.lon - p.lon) * 88500) /
-          (q.t - p.t) >
-          5
+        q.t > p.t && Math.hypot((q.lat - p.lat) * 111319, (q.lon - p.lon) * 88500) / (q.t - p.t) > 5
       );
     }),
-    sample = moving.filter(
-      (p, i) => i % Math.max(1, Math.floor(moving.length / 70)) === 0,
-    ),
+    sample = moving.filter((p, i) => i % Math.max(1, Math.floor(moving.length / 70)) === 0),
     kx = 111319.49 * Math.cos(((sample[0]?.lat || 37) * Math.PI) / 180),
-    dist = (p, r) =>
-      Math.hypot((p.lat - r[1]) * 111319.49, (p.lon - r[2]) * kx);
+    dist = (p, r) => Math.hypot((p.lat - r[1]) * 111319.49, (p.lon - r[2]) * kx);
   if (sample.length < 15) throw Error("LD GPS 데이터 부족");
   const candidates = new Set();
   for (const seed of [
@@ -107,23 +92,18 @@ export function estimateRTKOffset(rows, gps) {
   ])
     for (let i = 0; i < rows.length; i += 10) {
       const r = rows[i];
-      if (r[4] === 1 && r[5] < 20 && dist(seed, r) < 25)
-        candidates.add(Math.round(r[0] - seed.t));
+      if (r[4] === 1 && r[5] < 20 && dist(seed, r) < 25) candidates.add(Math.round(r[0] - seed.t));
     }
   const score = (offset) => {
     let ds = [];
     for (const p of sample) {
       const r = rtkLookup(rows, p.t + offset);
-      if (r && r[4] === 1 && r[5] < 20 && Math.abs(r[0] - p.t - offset) < 0.2)
-        ds.push(dist(p, r));
+      if (r && r[4] === 1 && r[5] < 20 && Math.abs(r[0] - p.t - offset) < 0.2) ds.push(dist(p, r));
     }
     ds.sort((a, b) => a - b);
     return {
       offset,
-      error:
-        ds.length >= sample.length * 0.3
-          ? ds[Math.floor(ds.length * 0.5)]
-          : Infinity,
+      error: ds.length >= sample.length * 0.3 ? ds[Math.floor(ds.length * 0.5)] : Infinity,
       coverage: ds.length / sample.length,
     };
   };
@@ -132,8 +112,7 @@ export function estimateRTKOffset(rows, gps) {
     const s = score(offset);
     if (s.error < best.error) best = s;
   }
-  if (!Number.isFinite(best.error))
-    throw Error("일치하는 RTK 시간 구간을 찾지 못했습니다.");
+  if (!Number.isFinite(best.error)) throw Error("일치하는 RTK 시간 구간을 찾지 못했습니다.");
   const coarse = best.offset;
   for (let d = -1; d <= 1; d += 0.05) {
     const s = score(coarse + d);
@@ -147,14 +126,10 @@ export function alignRTKClockSegments(data, segments) {
     const result = [];
     for (const row of rows) {
       const utc = data.base + row[0];
-      const segment = segments.find(
-        (s) => utc >= s.base + s.start && utc < s.base + s.end,
-      );
+      const segment = segments.find((s) => utc >= s.base + s.start && utc < s.base + s.end);
       if (segment) result.push([utc - segment.base, ...row.slice(1)]);
     }
-    return result
-      .sort((a, b) => a[0] - b[0])
-      .filter((r, i, a) => !i || r[0] > a[i - 1][0]);
+    return result.sort((a, b) => a[0] - b[0]).filter((r, i, a) => !i || r[0] > a[i - 1][0]);
   };
   return {
     ...data,
@@ -206,8 +181,7 @@ export function createRTKPanel(api) {
       pending = { data, session, file: file.name };
       offset.value = match.offset.toFixed(2);
       root.querySelector(".speed-unit").value =
-        session.data.channels.find((c) => c.name === "Ground Speed")?.unit ||
-        "";
+        session.data.channels.find((c) => c.name === "Ground Speed")?.unit || "";
       status.textContent = `${file.name} · GPS 위치차 중앙값 ${match.error.toFixed(2)} m · 대응 ${(match.coverage * 100).toFixed(0)}%. 시간차를 확인한 뒤 적용하세요. RTK fixed / hAcc ≤ 1 m만 사용.`;
       apply.disabled = match.error > 20;
     } catch (err) {
@@ -266,8 +240,7 @@ export function createRTKPanel(api) {
 // Graph channels use a 10 Hz time grid; interpolate only adjacent valid fixes.
 export function attachRTKChannels(session) {
   const channels = session.data.channels;
-  for (let i = channels.length - 1; i >= 0; i--)
-    if (channels[i].rtkDerived) channels.splice(i, 1);
+  for (let i = channels.length - 1; i >= 0; i--) if (channels[i].rtkDerived) channels.splice(i, 1);
   delete channels.rtkPoints;
   const points = session.analysisSettings?.rtk?.points;
   if (!points?.length) return;
@@ -326,8 +299,7 @@ export function attachRTKChannels(session) {
         w = q[col];
       if (Math.abs(t - p[0]) < 1e-7) return Number.isFinite(v) ? v : NaN;
       if (Math.abs(t - q[0]) < 1e-7) return Number.isFinite(w) ? w : NaN;
-      if (!Number.isFinite(v) || !Number.isFinite(w) || q[0] - p[0] > 0.25)
-        return NaN;
+      if (!Number.isFinite(v) || !Number.isFinite(w) || q[0] - p[0] > 0.25) return NaN;
       if (["numSV", "carrSoln", "gnssFixOk"].includes(key)) return v;
       const fraction = (t - p[0]) / (q[0] - p[0]);
       if (["heading", "headVeh"].includes(key))

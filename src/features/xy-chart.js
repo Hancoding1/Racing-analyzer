@@ -6,11 +6,7 @@ export function* xyPairs(x, y, start, end) {
   if (!x?.hz || !y?.hz) return;
   const slow = x.hz <= y.hz ? x : y;
   const stop = Math.min(end, x.count / x.hz, y.count / y.hz);
-  for (
-    let i = Math.ceil(start * slow.hz - 1e-7);
-    i < Math.ceil(stop * slow.hz - 1e-7);
-    i++
-  ) {
+  for (let i = Math.ceil(start * slow.hz - 1e-7); i < Math.ceil(stop * slow.hz - 1e-7); i++) {
     const time = i / slow.hz;
     const xi = Math.round(time * x.hz),
       yi = Math.round(time * y.hz);
@@ -27,8 +23,7 @@ export function* xyPairs(x, y, start, end) {
       continue;
     const xv = x.value(xi),
       yv = y.value(yi);
-    if (Number.isFinite(xv) && Number.isFinite(yv))
-      yield { x: xv, y: yv, time, xi, yi };
+    if (Number.isFinite(xv) && Number.isFinite(yv)) yield { x: xv, y: yv, time, xi, yi };
   }
 }
 export function drawXY(
@@ -49,9 +44,7 @@ export function drawXY(
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
   ctx.font = "11px Segoe UI";
-  const active = traces.filter(
-    (t) => !t.hidden && !t.error && t.xChannel?.hz && t.channel?.hz,
-  );
+  const active = traces.filter((t) => !t.hidden && !t.error && t.xChannel?.hz && t.channel?.hz);
   const maximum = active.reduce((v, t) => Math.max(v, t.end - t.start), 0),
     end = to === null ? maximum : Math.min(to, maximum);
   let xmin = Infinity,
@@ -91,14 +84,10 @@ export function drawXY(
     ymax++;
   }
   const sameUnit = active.every(
-    (t) =>
-      t.xChannel.unit === t.channel.unit &&
-      t.channel.unit === active[0].channel.unit,
+    (t) => t.xChannel.unit === t.channel.unit && t.channel.unit === active[0].channel.unit,
   );
   if (equal && sameUnit) {
-    const limit =
-      Math.max(Math.abs(xmin), Math.abs(xmax), Math.abs(ymin), Math.abs(ymax)) *
-      1.05;
+    const limit = Math.max(Math.abs(xmin), Math.abs(xmax), Math.abs(ymin), Math.abs(ymax)) * 1.05;
     xmin = ymin = -limit;
     xmax = ymax = limit;
     const size = Math.min(right - left, bottom - top);
@@ -184,11 +173,7 @@ export function drawXY(
   ctx.globalAlpha = 1;
   ctx.fillStyle = "#c4d2e5";
   ctx.textAlign = "left";
-  ctx.fillText(
-    `Y: ${active[0].channel.name} [${active[0].channel.unit || "—"}]`,
-    8,
-    14,
-  );
+  ctx.fillText(`Y: ${active[0].channel.name} [${active[0].channel.unit || "—"}]`, 8, 14);
   ctx.textAlign = "center";
   ctx.fillText(
     `X: ${active[0].xChannel.name} [${active[0].xChannel.unit || "—"}]`,
@@ -238,20 +223,13 @@ export function clampXYView(view, bounds) {
     const min = axis + "min",
       max = axis + "max";
     const extent = bounds[max] - bounds[min];
-    if (
-      !Number.isFinite(view[min]) ||
-      !Number.isFinite(view[max]) ||
-      view[max] <= view[min]
-    ) {
+    if (!Number.isFinite(view[min]) || !Number.isFinite(view[max]) || view[max] <= view[min]) {
       result[min] = bounds[min];
       result[max] = bounds[max];
       continue;
     }
     const width = Math.min(extent, view[max] - view[min]);
-    result[min] = Math.max(
-      bounds[min],
-      Math.min(bounds[max] - width, view[min]),
-    );
+    result[min] = Math.max(bounds[min], Math.min(bounds[max] - width, view[min]));
     result[max] = result[min] + width;
   }
   return result;

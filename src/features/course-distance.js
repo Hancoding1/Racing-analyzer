@@ -23,10 +23,7 @@ export function courseProjector(profile) {
         dy = b.y - a.y,
         den = dx * dx + dy * dy;
       if (!den) continue;
-      const f = Math.max(
-          0,
-          Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / den),
-        ),
+      const f = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / den)),
         d = (x - a.x - f * dx) ** 2 + (y - a.y - f * dy) ** 2;
       const candidate = a.s + f * ((i + 1 === points.length ? L : b.s) - a.s);
       const distance = (((start - candidate) % L) + L) % L;
@@ -60,23 +57,18 @@ export function courseDistanceModel(profile, result, lap, channels) {
       continuous ? previous.d : null,
       continuous ? 10 + 100 * dt : Infinity,
     );
-    if (q.offset <= 30 && Number.isFinite(q.distance))
-      previous = { t: p.t, d: q.distance };
+    if (q.offset <= 30 && Number.isFinite(q.distance)) previous = { t: p.t, d: q.distance };
     let d = q.distance;
-    if (lap.alignment?.startCrossing && p.t - lap.start < 1 && d > L - 30)
-      d -= L;
+    if (lap.alignment?.startCrossing && p.t - lap.start < 1 && d > L - 30) d -= L;
     if (lap.alignment?.endCrossing && lap.end - p.t < 1 && d < 30) d += L;
     return { t: p.t, d: q.offset <= 30 ? d : NaN };
   });
   // Aligned finish/start intersections are exactly the JSON origin.
   for (const p of rows) {
-    if (lap.alignment?.startCrossing && Math.abs(p.t - lap.start) < 1e-8)
-      p.d = 0;
+    if (lap.alignment?.startCrossing && Math.abs(p.t - lap.start) < 1e-8) p.d = 0;
     if (lap.alignment?.endCrossing && Math.abs(p.t - lap.end) < 1e-8) p.d = L;
   }
-  const speed = channels.find(
-    (c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0,
-  );
+  const speed = channels.find((c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0);
   const unit = { "km/h": 1 / 3.6, kph: 1 / 3.6, "m/s": 1, mph: 0.44704 }[
     speed?.unit?.toLowerCase()
   ];
@@ -86,22 +78,15 @@ export function courseDistanceModel(profile, result, lap, channels) {
       const q = t * speed.hz,
         i = Math.floor(q),
         f = q - i;
-      return (
-        (speed.value(i) * (1 - f) + (f > 1e-9 ? speed.value(i + 1) * f : 0)) *
-        unit
-      );
+      return (speed.value(i) * (1 - f) + (f > 1e-9 ? speed.value(i + 1) * f : 0)) * unit;
     };
     let sum = 0,
       t = a,
       v = sample(a);
     while (t < b - 1e-10) {
-      const next = Math.min(
-          b,
-          (Math.floor(t * speed.hz + 1e-8) + 1) / speed.hz,
-        ),
+      const next = Math.min(b, (Math.floor(t * speed.hz + 1e-8) + 1) / speed.hz),
         w = sample(next);
-      if (!Number.isFinite(v) || !Number.isFinite(w) || v < 0 || w < 0)
-        return NaN;
+      if (!Number.isFinite(v) || !Number.isFinite(w) || v < 0 || w < 0) return NaN;
       sum += ((v + w) / 2) * (next - t);
       t = next;
       v = w;

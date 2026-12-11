@@ -25,8 +25,7 @@ const bundledBounds = {
   top: 0.5 - YONGIN_MAP.boundsMeters.north / circumference,
   bottom: 0.5 - YONGIN_MAP.boundsMeters.south / circumference,
 };
-const imageryBase =
-  "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer";
+const imageryBase = "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer";
 export function configureSatellite(key, redraw, message) {
   satellite.epoch++;
   satellite.key = key;
@@ -60,10 +59,7 @@ export function configureSatellite(key, redraw, message) {
 }
 function mercator(lon, lat) {
   const sin = Math.sin((Math.max(-85, Math.min(85, lat)) * Math.PI) / 180);
-  return [
-    (lon + 180) / 360,
-    0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI),
-  ];
+  return [(lon + 180) / 360, 0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)];
 }
 function imageryTile(z, x, y) {
   const id = `${z}/${y}/${x}`;
@@ -89,20 +85,13 @@ function imageryTile(z, x, y) {
         satellite.redraw();
       }
     };
-    img.src =
-      imageryBase +
-      "/tile/" +
-      id +
-      "?token=" +
-      encodeURIComponent(satellite.key);
-    if (satellite.tiles.size > 180)
-      satellite.tiles.delete(satellite.tiles.keys().next().value);
+    img.src = imageryBase + "/tile/" + id + "?token=" + encodeURIComponent(satellite.key);
+    if (satellite.tiles.size > 180) satellite.tiles.delete(satellite.tiles.keys().next().value);
   }
   return satellite.tiles.get(id);
 }
 export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
-  if (!Array.isArray(tracks))
-    tracks = tracks ? [{ ...tracks, color: "#6ff1c0" }] : [];
+  if (!Array.isArray(tracks)) tracks = tracks ? [{ ...tracks, color: "#6ff1c0" }] : [];
   const w = canvas.clientWidth,
     h = canvas.clientHeight,
     dpr = window.devicePixelRatio || 1;
@@ -115,9 +104,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
   ctx.fillRect(0, 0, w, h);
   ctx.font = "10px Segoe UI";
   ctx.fillStyle = "#b6c8dd";
-  bundledCanvases.set(canvas, () =>
-    drawTrackMap(canvas, tracks, selected, options),
-  );
+  bundledCanvases.set(canvas, () => drawTrackMap(canvas, tracks, selected, options));
   const points = tracks.flatMap((t) => t.points || []);
   let xmin = Infinity,
     xmax = -Infinity,
@@ -166,10 +153,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
     center = canvas.mapCenter || [(xmin + xmax) / 2, (ymin + ymax) / 2];
   const xy = (lon, lat) => {
     const p = mercator(lon, lat);
-    return [
-      w / 2 + (p[0] - center[0]) * scale,
-      mapMidY + (p[1] - center[1]) * scale,
-    ];
+    return [w / 2 + (p[0] - center[0]) * scale, mapMidY + (p[1] - center[1]) * scale];
   };
   const localVisible =
     options.background !== false &&
@@ -181,10 +165,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
       ? "route"
       : localVisible
         ? "yongin"
-        : options.background !== false &&
-            !options.localOnly &&
-            satellite.key &&
-            !satellite.failed
+        : options.background !== false && !options.localOnly && satellite.key && !satellite.failed
           ? "online"
           : "loading";
   if (localVisible) {
@@ -197,16 +178,8 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
       (b.bottom - b.top) * scale,
     );
   }
-  if (
-    options.background !== false &&
-    !options.localOnly &&
-    satellite.key &&
-    !satellite.failed
-  ) {
-    const z = Math.max(
-        0,
-        Math.min(19, Math.ceil(Math.log2((scale * dpr) / 256))),
-      ),
+  if (options.background !== false && !options.localOnly && satellite.key && !satellite.failed) {
+    const z = Math.max(0, Math.min(19, Math.ceil(Math.log2((scale * dpr) / 256)))),
       n = 2 ** z,
       size = scale / n;
     const x0 = Math.max(0, Math.floor((center[0] - w / 2 / scale) * n)),
@@ -231,8 +204,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
       sections = (track.sections || []).filter((section) =>
         options.selectedIds
           ? options.selectedIds.includes(section.id)
-          : section.id >= selected &&
-            section.id <= (options.sectionEnd ?? selected),
+          : section.id >= selected && section.id <= (options.sectionEnd ?? selected),
       );
     const channel = track.session?.data.channels.find(
       (c) =>
@@ -243,8 +215,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
             ? /Brake Pres Front|Brake Pedal Pos/i.test(c.name)
             : false),
     );
-    const value = (p) =>
-      channel?.value(Math.min(channel.count - 1, Math.round(p.t * channel.hz)));
+    const value = (p) => channel?.value(Math.min(channel.count - 1, Math.round(p.t * channel.hz)));
     let min = Infinity,
       max = -Infinity;
     if (channel)
@@ -261,10 +232,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
       if (b.t - a.t > 0.5) continue;
       const active =
         selected < 0 ||
-        sections.some(
-          (section) =>
-            section.matched && a.t >= section.start && b.t <= section.end,
-        );
+        sections.some((section) => section.matched && a.t >= section.start && b.t <= section.end);
       ctx.strokeStyle = active
         ? channel && Number.isFinite(value(b))
           ? `hsl(${220 - (220 * (value(b) - min)) / (max - min || 1)} 90% 60%)`
@@ -309,10 +277,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
         if (pts[m].t < track.time) a = m;
         else b = m;
       }
-      const p =
-        Math.abs(pts[a].t - track.time) < Math.abs(pts[b].t - track.time)
-          ? pts[a]
-          : pts[b];
+      const p = Math.abs(pts[a].t - track.time) < Math.abs(pts[b].t - track.time) ? pts[a] : pts[b];
       if (Math.abs(p.t - track.time) < 0.15) {
         ctx.beginPath();
         ctx.arc(...xy(p.lon, p.lat), 4, 0, Math.PI * 2);
@@ -397,10 +362,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
   ctx.fillRect(0, h - 18, w, 18);
   ctx.fillStyle = "#e9f0fa";
   ctx.fillText(
-    options.background !== false &&
-      !options.localOnly &&
-      satellite.key &&
-      !satellite.failed
+    options.background !== false && !options.localOnly && satellite.key && !satellite.failed
       ? "Powered by Esri · ⓘ 출처"
       : options.background === false
         ? "N ↑ · GPS 경로 / 섹션"
@@ -409,10 +371,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
     h - 5,
   );
   canvas.title =
-    options.background !== false &&
-    !options.localOnly &&
-    satellite.key &&
-    !satellite.failed
+    options.background !== false && !options.localOnly && satellite.key && !satellite.failed
       ? "Powered by Esri — " + satellite.credit
       : options.background === false
         ? "GPS 경로 · 경로 클릭으로 시간 이동"
@@ -421,12 +380,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
           " | 저장 지도 1305×598 · 휠 확대 / 더블클릭 전체";
   canvas.onclick = (e) => {
     if (performance.now() - (canvas.mapDragEndedAt || -Infinity) < 250) return;
-    if (
-      e.offsetY > h - 18 &&
-      options.background !== false &&
-      satellite.key &&
-      !satellite.failed
-    ) {
+    if (e.offsetY > h - 18 && options.background !== false && satellite.key && !satellite.failed) {
       satellite.message("지도 출처: " + satellite.credit);
       return;
     }
@@ -437,15 +391,11 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
         const sections = (track.sections || []).filter((section) =>
           options.selectedIds
             ? options.selectedIds.includes(section.id)
-            : section.id >= selected &&
-              section.id <= (options.sectionEnd ?? selected),
+            : section.id >= selected && section.id <= (options.sectionEnd ?? selected),
         );
         if (
           selected >= 0 &&
-          !sections.some(
-            (section) =>
-              section.matched && p.t >= section.start && p.t <= section.end,
-          )
+          !sections.some((section) => section.matched && p.t >= section.start && p.t <= section.end)
         )
           continue;
         const q = xy(p.lon, p.lat),
@@ -478,10 +428,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
       dy = e.clientY - pan.y;
     if (!pan.moved && Math.hypot(dx, dy) < 4) return;
     pan.moved = true;
-    canvas.mapCenter = [
-      pan.center[0] - dx / pan.scale,
-      pan.center[1] - dy / pan.scale,
-    ];
+    canvas.mapCenter = [pan.center[0] - dx / pan.scale, pan.center[1] - dy / pan.scale];
     drawTrackMap(canvas, tracks, selected, options);
   };
   const endPan = (e) => {
@@ -490,8 +437,7 @@ export function drawTrackMap(canvas, tracks, selected = -1, options = {}) {
     if (pan.moved) canvas.mapDragEndedAt = performance.now();
     canvas.mapPan = null;
     canvas.style.cursor = "grab";
-    if (canvas.hasPointerCapture(e.pointerId))
-      canvas.releasePointerCapture(e.pointerId);
+    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
   };
   canvas.onpointerup = endPan;
   canvas.onpointercancel = endPan;

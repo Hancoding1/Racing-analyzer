@@ -16,11 +16,6 @@ export function paintPlotGrid(ctx, left, top, right, bottom, enabled = true) {
     ctx.stroke();
   }
   ctx.strokeStyle = "#8496ad";
-  ctx.strokeRect(
-    left,
-    top,
-    Math.max(0, right - left),
-    Math.max(0, bottom - top),
-  );
+  ctx.strokeRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
   ctx.restore();
 }

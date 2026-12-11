@@ -16,28 +16,19 @@ export function nearestTime(traces, plot, px, py) {
     );
     const indices = [
       trace.start * channel.hz + plot.from * channel.hz,
-      ...Array.from(
-        { length: range.to - range.from },
-        (_, j) => range.from + j,
-      ),
+      ...Array.from({ length: range.to - range.from }, (_, j) => range.from + j),
       Math.min(trace.end, trace.start + plot.end) * channel.hz,
     ];
     for (const i of indices) {
       const time = i / channel.hz,
-        value = Number.isInteger(i)
-          ? channel.value(i)
-          : interpolateChannel(channel, time);
+        value = Number.isInteger(i) ? channel.value(i) : interpolateChannel(channel, time);
       if (!Number.isFinite(value)) continue;
       const x =
           plot.left +
-          ((time - trace.start - plot.from) / (plot.end - plot.from)) *
-            (plot.right - plot.left),
+          ((time - trace.start - plot.from) / (plot.end - plot.from)) * (plot.right - plot.left),
         y =
-          plot.bottom -
-          ((value - scale.min) / (scale.max - scale.min)) *
-            (plot.bottom - plot.top);
-      if (x < plot.left || x > plot.right || y < plot.top || y > plot.bottom)
-        continue;
+          plot.bottom - ((value - scale.min) / (scale.max - scale.min)) * (plot.bottom - plot.top);
+      if (x < plot.left || x > plot.right || y < plot.top || y > plot.bottom) continue;
       const d = (x - px) ** 2 + (y - py) ** 2;
       if (d < distance) {
         distance = d;
@@ -70,21 +61,13 @@ export function nearestXY(traces, plot, px, py) {
       trace.start + plot.from,
       Math.min(trace.end, trace.start + plot.end),
     )) {
-      if (
-        point.x < plot.xmin ||
-        point.x > plot.xmax ||
-        point.y < plot.ymin ||
-        point.y > plot.ymax
-      )
+      if (point.x < plot.xmin || point.x > plot.xmax || point.y < plot.ymin || point.y > plot.ymax)
         continue;
       const x =
-          plot.left +
-          ((point.x - plot.xmin) / (plot.xmax - plot.xmin)) *
-            (plot.right - plot.left),
+          plot.left + ((point.x - plot.xmin) / (plot.xmax - plot.xmin)) * (plot.right - plot.left),
         y =
           plot.bottom -
-          ((point.y - plot.ymin) / (plot.ymax - plot.ymin)) *
-            (plot.bottom - plot.top),
+          ((point.y - plot.ymin) / (plot.ymax - plot.ymin)) * (plot.bottom - plot.top),
         d = (x - px) ** 2 + (y - py) ** 2;
       if (d < distance) {
         distance = d;

@@ -11,19 +11,13 @@ export const VIDEO_WIDGETS = {
   steering: "스티어링 휠",
 };
 export function videoGGTrail(channels, time, start, sample, seconds = 2) {
-  const duration = Number.isFinite(seconds)
-    ? Math.max(0, Math.min(30, seconds))
-    : 2;
+  const duration = Number.isFinite(seconds) ? Math.max(0, Math.min(30, seconds)) : 2;
   const x = channels.find((c) => /^G Force Lat$/i.test(c.name));
   const y = channels.find((c) => /^G Force Long$/i.test(c.name));
   if (!x || !y || !/^g$/i.test(x.unit) || !/^g$/i.test(y.unit)) return [];
   const hz = Math.min(x.hz, y.hz, 100),
     result = [];
-  for (
-    let i = Math.ceil(Math.max(start, time - duration) * hz);
-    i <= Math.floor(time * hz);
-    i++
-  ) {
+  for (let i = Math.ceil(Math.max(start, time - duration) * hz); i <= Math.floor(time * hz); i++) {
     const t = i / hz,
       a = sample(x, t)?.value,
       b = sample(y, t)?.value;
@@ -41,16 +35,26 @@ export function videoMapPoint(frame, sample) {
   if (!frame?.valid) return null;
   const rtk = frame.channels.rtkPoints;
   if (rtk?.length) {
-    let a=0,b=rtk.length-1;
-    while(b-a>1) {const m=(a+b)>>1; rtk[m].t<=frame.time ? a=m : b=m;}
-    const q=Math.abs(rtk[a].t-frame.time)<Math.abs(rtk[b].t-frame.time)?rtk[a]:rtk[b];
-    if(Math.abs(q.t-frame.time)<.3 && Number.isFinite(q.lon) && Number.isFinite(q.lat))
-      return {x:q.lon,y:q.lat,source:'RTK'};
+    let a = 0,
+      b = rtk.length - 1;
+    while (b - a > 1) {
+      const m = (a + b) >> 1;
+      rtk[m].t <= frame.time ? (a = m) : (b = m);
+    }
+    const q = Math.abs(rtk[a].t - frame.time) < Math.abs(rtk[b].t - frame.time) ? rtk[a] : rtk[b];
+    if (Math.abs(q.t - frame.time) < 0.3 && Number.isFinite(q.lon) && Number.isFinite(q.lat))
+      return { x: q.lon, y: q.lat, source: "RTK" };
   }
-  const value = name => sample(frame.channels.find(c=>!c.error && name.test(c.name)),frame.time)?.value;
-  const lat=value(/^GPS Latitude$/i),lon=value(/^GPS Longitude$/i);
-  return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)>1&&Math.abs(lon)>1
-    ? {x:lon,y:lat,source:'GPS'} : null;
+  const value = (name) =>
+    sample(
+      frame.channels.find((c) => !c.error && name.test(c.name)),
+      frame.time,
+    )?.value;
+  const lat = value(/^GPS Latitude$/i),
+    lon = value(/^GPS Longitude$/i);
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) > 1 && Math.abs(lon) > 1
+    ? { x: lon, y: lat, source: "GPS" }
+    : null;
 }
 export function createVideoOverlay(api) {
   const root = api.host,
@@ -77,15 +81,12 @@ export function createVideoOverlay(api) {
     const saved = JSON.parse(localStorage.getItem(api.storageKey || "ld-video-overlay-v1"));
     if (saved) {
       config = { ...config, ...saved };
-      if (!saved.scales)
-        config.enabled = [...new Set([...config.enabled, "steering"])];
+      if (!saved.scales) config.enabled = [...new Set([...config.enabled, "steering"])];
     }
   } catch {}
   if (!config.rpmGaugeV1) {
     config.enabled = [...new Set([...config.enabled, "rpm"])];
-    const oldKey = ["channel:Engine RPM", "channel:RPM"].find(
-      (k) => config.positions[k],
-    );
+    const oldKey = ["channel:Engine RPM", "channel:RPM"].find((k) => config.positions[k]);
     if (oldKey) config.positions.rpm = [...config.positions[oldKey]];
     config.rpmGaugeV1 = true;
   }
@@ -103,12 +104,7 @@ export function createVideoOverlay(api) {
   function place(node, key) {
     const p = config.positions[key] ||
       defaults[key] || [
-        2 +
-          30 *
-            ([...nodes.keys()]
-              .filter((k) => k.startsWith("channel:"))
-              .indexOf(key) %
-              3),
+        2 + 30 * ([...nodes.keys()].filter((k) => k.startsWith("channel:")).indexOf(key) % 3),
         43,
       ];
     node.style.transformOrigin = "top left";
@@ -152,18 +148,12 @@ export function createVideoOverlay(api) {
         const x = clamp(
             ev.clientX - r.left - dx,
             0,
-            Math.max(
-              0,
-              r.width - node.offsetWidth * (config.scales?.[key] || 1),
-            ),
+            Math.max(0, r.width - node.offsetWidth * (config.scales?.[key] || 1)),
           ),
           y = clamp(
             ev.clientY - r.top - dy,
             0,
-            Math.max(
-              0,
-              r.height - node.offsetHeight * (config.scales?.[key] || 1),
-            ),
+            Math.max(0, r.height - node.offsetHeight * (config.scales?.[key] || 1)),
           );
         node.style.left = x + "px";
         node.style.top = y + "px";
@@ -187,17 +177,22 @@ export function createVideoOverlay(api) {
     place(node, key);
     return value;
   }
-  const current = (c) =>
-    frame?.valid ? api.sample(c, frame.time)?.value : NaN;
-  const find = (pattern) =>
-    frame.channels.find((c) => !c.error && pattern.test(c.name));
+  const current = (c) => (frame?.valid ? api.sample(c, frame.time)?.value : NaN);
+  const find = (pattern) => frame.channels.find((c) => !c.error && pattern.test(c.name));
   const temperatureRange = () => {
     const range = api.temperatureRange?.();
-    return range && Number.isFinite(range.low) && Number.isFinite(range.high) && range.high > range.low
-      ? range : {low:20, high:120};
+    return range &&
+      Number.isFinite(range.low) &&
+      Number.isFinite(range.high) &&
+      range.high > range.low
+      ? range
+      : { low: 20, high: 120 };
   };
-  const color = (v) => { const {low,high} = temperatureRange(); return tyreColor(v,low,high); };
-  document.addEventListener("change", e => {
+  const color = (v) => {
+    const { low, high } = temperatureRange();
+    return tyreColor(v, low, high);
+  };
+  document.addEventListener("change", (e) => {
     if (["tyreLow", "tyreHigh"].includes(e.target.id) && frame) render(frame);
   });
   function canvas(body, w = 168, h = 140) {
@@ -221,24 +216,18 @@ export function createVideoOverlay(api) {
       body.innerHTML =
         '<strong></strong><div class="video-meter"><div class="video-fill"></div></div><small></small>';
     body.querySelector("strong").textContent = Number.isFinite(value)
-      ? value.toFixed(kind === "throttle" || kind === "rpm" ? 0 : 1) +
-        " " +
-        unit
+      ? value.toFixed(kind === "throttle" || kind === "rpm" ? 0 : 1) + " " + unit
       : "—";
     const fill = body.querySelector(".video-fill");
-    const percent = Number.isFinite(value)
-      ? 100 * clamp((value - min) / (max - min), 0, 1)
-      : 0;
+    const percent = Number.isFinite(value) ? 100 * clamp((value - min) / (max - min), 0, 1) : 0;
     fill.style.width = kind === "throttle" ? "100%" : percent + "%";
     fill.style.height = kind === "throttle" ? percent + "%" : "100%";
     fill.style.background = kind === "throttle" ? "#42e6a4" : "#f4b65f";
-    body.querySelector("small").textContent =
-      `${min}–${max} ${unit} · 표시 범위`;
+    body.querySelector("small").textContent = `${min}–${max} ${unit} · 표시 범위`;
   }
   function drawMap(body) {
     const g = canvas(body),
-      profile =
-        TRACK_PROFILES[frame.course === "short" ? "short" : "long"].centerline;
+      profile = TRACK_PROFILES[frame.course === "short" ? "short" : "long"].centerline;
     if (!mapCache || mapCache.profile !== profile) {
       const points = [];
       for (
@@ -271,24 +260,47 @@ export function createVideoOverlay(api) {
     });
     g.closePath();
     g.stroke();
-    const frames = [frame, ...(frame.mapPeers || [])].sort((a,b)=>{
-      const delta=Number.isFinite(a.courseDistance)&&Number.isFinite(b.courseDistance)?a.courseDistance-b.courseDistance:0;
-      return Math.abs(delta)>1e-6?delta:(a.markerRole||'A').localeCompare(b.markerRole||'A');
+    const frames = [frame, ...(frame.mapPeers || [])].sort((a, b) => {
+      const delta =
+        Number.isFinite(a.courseDistance) && Number.isFinite(b.courseDistance)
+          ? a.courseDistance - b.courseDistance
+          : 0;
+      return Math.abs(delta) > 1e-6
+        ? delta
+        : (a.markerRole || "A").localeCompare(b.markerRole || "A");
     });
-    const markers = frames.map(f=>({...f, point:videoMapPoint(f,api.sample)}));
-    body.dataset.mapMarkers = JSON.stringify(markers.map(f=>({role:f.markerRole||'A',color:f.color,point:f.point,time:f.time,distance:f.courseDistance})));
+    const markers = frames.map((f) => ({ ...f, point: videoMapPoint(f, api.sample) }));
+    body.dataset.mapMarkers = JSON.stringify(
+      markers.map((f) => ({
+        role: f.markerRole || "A",
+        color: f.color,
+        point: f.point,
+        time: f.time,
+        distance: f.courseDistance,
+      })),
+    );
     for (const marker of markers) {
       if (!marker.point) continue;
-      const [a,b]=xy(marker.point);
-      if(a<0||a>168||b<0||b>140) continue;
-      g.beginPath();g.arc(a,b,5,0,Math.PI*2);
-      g.fillStyle=marker.color||'#ff7043';g.fill();
-      g.strokeStyle='#141b24';g.lineWidth=1;g.stroke();
+      const [a, b] = xy(marker.point);
+      if (a < 0 || a > 168 || b < 0 || b > 140) continue;
+      g.beginPath();
+      g.arc(a, b, 5, 0, Math.PI * 2);
+      g.fillStyle = marker.color || "#ff7043";
+      g.fill();
+      g.strokeStyle = "#141b24";
+      g.lineWidth = 1;
+      g.stroke();
     }
-    g.font='10px sans-serif';
-    for (const [i, marker] of [...markers].sort((a,b)=>(a.markerRole||'A').localeCompare(b.markerRole||'A')).entries()) {
-      g.fillStyle=marker.color||'#e1edf5';
-      g.fillText(`${marker.markerRole==='B'?'● B 비교':'● A 현재'} · ${marker.point?.source||'위치 없음'}`,5,124+i*12);
+    g.font = "10px sans-serif";
+    for (const [i, marker] of [...markers]
+      .sort((a, b) => (a.markerRole || "A").localeCompare(b.markerRole || "A"))
+      .entries()) {
+      g.fillStyle = marker.color || "#e1edf5";
+      g.fillText(
+        `${marker.markerRole === "B" ? "● B 비교" : "● A 현재"} · ${marker.point?.source || "위치 없음"}`,
+        5,
+        124 + i * 12,
+      );
     }
   }
 
@@ -302,27 +314,22 @@ export function createVideoOverlay(api) {
           body.innerHTML =
             '<div class="video-tyres">' +
             ["FL", "FR", "RL", "RR"]
-              .map(
-                (w) => `<div><span>${w}</span><i data-wheel="${w}"></i></div>`,
-              )
+              .map((w) => `<div><span>${w}</span><i data-wheel="${w}"></i></div>`)
               .join("") +
             "</div><small>20 → 130 °C · 파랑 → 빨강</small>";
         for (const wheel of ["FL", "FR", "RL", "RR"]) {
           const cs = next.channels.filter(
               (c) =>
-                new RegExp("^" + wheel + "\\s+Temp\\s*\\d+$", "i").test(
-                  c.name.trim(),
-                ) && /^(C|°C|degC)$/i.test(c.unit),
+                new RegExp("^" + wheel + "\\s+Temp\\s*\\d+$", "i").test(c.name.trim()) &&
+                /^(C|°C|degC)$/i.test(c.unit),
             ),
             values = cs.map(current).filter(Number.isFinite),
-            v = values.length
-              ? values.reduce((a, b) => a + b, 0) / values.length
-              : NaN;
-          body.querySelector(`[data-wheel="${wheel}"]`).style.background =
-            color(v);
+            v = values.length ? values.reduce((a, b) => a + b, 0) / values.length : NaN;
+          body.querySelector(`[data-wheel="${wheel}"]`).style.background = color(v);
         }
         const range = temperatureRange();
-        body.querySelector("small").textContent = `${range.low} → ${range.high} °C · 타이어 온도창과 동일`;
+        body.querySelector("small").textContent =
+          `${range.low} → ${range.high} °C · 타이어 온도창과 동일`;
         body.title =
           "각 타이어 숫자형 온도 채널의 현재 유효 샘플 평균. 회색은 데이터 없음. Inside 채널 제외.";
       } else if (key === "gg") {
@@ -376,13 +383,7 @@ export function createVideoOverlay(api) {
         if (q && Number.isFinite(q.x) && Number.isFinite(q.y)) {
           g.fillStyle = "#fff";
           g.beginPath();
-          g.arc(
-            84 + (q.x / range) * 55,
-            70 - (q.y / range) * 55,
-            4,
-            0,
-            Math.PI * 2,
-          );
+          g.arc(84 + (q.x / range) * 55, 70 - (q.y / range) * 55, 4, 0, Math.PI * 2);
           g.fill();
         }
       } else if (key === "steering") {
@@ -394,46 +395,27 @@ export function createVideoOverlay(api) {
         body.querySelector("svg").style.transform =
           "rotate(" + (Number.isFinite(v) ? v : 0) + "deg)";
         body.querySelector("svg").style.opacity = Number.isFinite(v) ? 1 : 0.35;
-        body.querySelector("small").textContent = Number.isFinite(v)
-          ? v.toFixed(1) + "°"
-          : "—";
+        body.querySelector("small").textContent = Number.isFinite(v) ? v.toFixed(1) + "°" : "—";
       } else if (key === "engine") {
-        const c = find(
-          /^(Engine Temp|Coolant Temp|Engine Coolant Temp|Water Temp)$/i,
-        );
+        const c = find(/^(Engine Temp|Coolant Temp|Engine Coolant Temp|Water Temp)$/i);
         const value = c && /^(C|°C|degC)$/i.test(c.unit) ? current(c) : NaN;
-        body.textContent = Number.isFinite(value)
-          ? value.toFixed(1) + " °C"
-          : "—";
+        body.textContent = Number.isFinite(value) ? value.toFixed(1) + " °C" : "—";
       } else if (key === "rpm") {
         const c = find(/^(Engine RPM|RPM)$/i);
         gauge(
           body,
           c && /^rpm$/i.test(c.unit) ? current(c) : NaN,
           0,
-          Number.isFinite(config.rpmMax) && config.rpmMax > 0
-            ? config.rpmMax
-            : 8000,
+          Number.isFinite(config.rpmMax) && config.rpmMax > 0 ? config.rpmMax : 8000,
           "rpm",
           "rpm",
         );
       } else if (key === "throttle") {
         const c = find(/^(Throttle Pos|Throttle Position|Accel Pedal Pos)$/i);
-        gauge(
-          body,
-          c && /%/.test(c.unit) ? current(c) : NaN,
-          0,
-          100,
-          "%",
-          "throttle",
-        );
+        gauge(body, c && /%/.test(c.unit) ? current(c) : NaN, 0, 100, "%", "throttle");
       } else if (key === "gear") {
         const v = current(find(/^(Gear|Gear Position)$/i));
-        body.textContent = Number.isFinite(v)
-          ? v === 0
-            ? "N"
-            : Math.round(v).toString()
-          : "—";
+        body.textContent = Number.isFinite(v) ? (v === 0 ? "N" : Math.round(v).toString()) : "—";
         body.classList.add("video-gear");
       } else if (key === "map") drawMap(body);
     }
@@ -484,8 +466,7 @@ export function createVideoOverlay(api) {
       o.textContent = title;
       sizeSelect.append(o);
     }
-    sizeSelect.value =
-      e.target.closest(".video-widget")?.dataset.widget || "all";
+    sizeSelect.value = e.target.closest(".video-widget")?.dataset.widget || "all";
     slider.type = "range";
     slider.min = 50;
     slider.max = 200;
@@ -501,11 +482,7 @@ export function createVideoOverlay(api) {
       config.scales ||= {};
       const keys =
         sizeSelect.value === "all"
-          ? [
-              ...Object.keys(VIDEO_WIDGETS),
-              ...api.chosen().map((n) => "channel:" + n),
-              "all",
-            ]
+          ? [...Object.keys(VIDEO_WIDGETS), ...api.chosen().map((n) => "channel:" + n), "all"]
           : [sizeSelect.value];
       for (const key of keys) config.scales[key] = Number(slider.value) / 100;
       output.textContent = slider.value + "%";
@@ -580,17 +557,13 @@ export function createVideoOverlay(api) {
         )
       )
         continue;
-      option(
-        c.name + " · " + c.hz + " Hz",
-        api.chosen().includes(c.name),
-        (yes) => {
-          const a = yes
-            ? [...new Set([...api.chosen(), c.name])]
-            : api.chosen().filter((n) => n !== c.name);
-          config.channels = a;
-          api.onChosen(a);
-        },
-      );
+      option(c.name + " · " + c.hz + " Hz", api.chosen().includes(c.name), (yes) => {
+        const a = yes
+          ? [...new Set([...api.chosen(), c.name])]
+          : api.chosen().filter((n) => n !== c.name);
+        config.channels = a;
+        api.onChosen(a);
+      });
     }
     const reset = document.createElement("button");
     reset.textContent = "위치 초기화";
@@ -601,12 +574,8 @@ export function createVideoOverlay(api) {
     };
     menu.append(reset);
     document.body.append(menu);
-    menu.style.left =
-      Math.max(0, Math.min(e.clientX, innerWidth - menu.offsetWidth - 8)) +
-      "px";
-    menu.style.top =
-      Math.max(0, Math.min(e.clientY, innerHeight - menu.offsetHeight - 8)) +
-      "px";
+    menu.style.left = Math.max(0, Math.min(e.clientX, innerWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = Math.max(0, Math.min(e.clientY, innerHeight - menu.offsetHeight - 8)) + "px";
   });
   document.addEventListener("pointerdown", (e) => {
     if (menu && !menu.contains(e.target)) closeMenu();
@@ -621,7 +590,14 @@ export function createVideoOverlay(api) {
     render,
     openMenu: () => {
       const rect = stage.getBoundingClientRect();
-      stage.dispatchEvent(new MouseEvent("contextmenu", {bubbles:true, cancelable:true, clientX:rect.right-280, clientY:rect.top+12}));
+      stage.dispatchEvent(
+        new MouseEvent("contextmenu", {
+          bubbles: true,
+          cancelable: true,
+          clientX: rect.right - 280,
+          clientY: rect.top + 12,
+        }),
+      );
     },
     snapshot: () => structuredClone(config),
     restore: (value) => {

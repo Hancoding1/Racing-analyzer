@@ -37,8 +37,16 @@ export function createRunConditions(api) {
   const env = dialog.querySelector(".conditions-environment"),
     units = dialog.querySelector(".conditions-units");
   field(env, "대기온도 (°C)", "ambient");
-  field(env, "타이어 종류", "tyreType", "text", [["", "미기록"], ["slick", "슬릭 타이어"], ["wet", "웻 타이어"]]);
-  field(env, "타이어 사용 상태", "tyreUsage", "text", [["", "미기록"], ["new", "새 타이어"], ["used", "사용하던 타이어"]]);
+  field(env, "타이어 종류", "tyreType", "text", [
+    ["", "미기록"],
+    ["slick", "슬릭 타이어"],
+    ["wet", "웻 타이어"],
+  ]);
+  field(env, "타이어 사용 상태", "tyreUsage", "text", [
+    ["", "미기록"],
+    ["new", "새 타이어"],
+    ["used", "사용하던 타이어"],
+  ]);
   field(env, "노면 상태", "surface", "text", [
     ["", "미기록"],
     ["dry", "건조"],
@@ -74,8 +82,16 @@ export function createRunConditions(api) {
       ["spring", "스프링 셋업"],
     ]) {
       const td = document.createElement("td");
-      const input = field(td, wheel + " " + label, wheel + "_" + key, key === "spring" ? "text" : "number");
-      if (key === "spring") { input.placeholder = "예: Eibach 90"; input.maxLength = 200; }
+      const input = field(
+        td,
+        wheel + " " + label,
+        wheel + "_" + key,
+        key === "spring" ? "text" : "number",
+      );
+      if (key === "spring") {
+        input.placeholder = "예: Eibach 90";
+        input.maxLength = 200;
+      }
       if (key === "cold" || key === "hot") input.min = "0";
       row.append(td);
     }
@@ -98,8 +114,7 @@ export function createRunConditions(api) {
           invalid = true;
           continue;
         }
-        conditions[input.dataset.field] =
-          input.value === "" ? null : Number(input.value);
+        conditions[input.dataset.field] = input.value === "" ? null : Number(input.value);
       } else conditions[input.dataset.field] = input.value;
     }
     if (invalid) {
@@ -142,7 +157,11 @@ export function createRunConditions(api) {
     override.checked = !!target.analysisSettings?.chassisOverride;
     const date = target.name.match(/^(\d{8})/)?.[1];
     override.disabled = !date;
-    dialog.querySelector(".conditions-mode").textContent = !date ? "날짜를 확인할 수 없어 파일별로 저장합니다." : override.checked ? "이 파일의 셋업만 변경합니다. 같은 날짜의 기본값이 바뀌어도 유지됩니다." : "날짜 기본값을 사용합니다. 여기서 수정하면 같은 날짜의 기본값 사용 파일에도 적용됩니다. 별도 설정을 해제하면 날짜 기본값으로 돌아갑니다.";
+    dialog.querySelector(".conditions-mode").textContent = !date
+      ? "날짜를 확인할 수 없어 파일별로 저장합니다."
+      : override.checked
+        ? "이 파일의 셋업만 변경합니다. 같은 날짜의 기본값이 바뀌어도 유지됩니다."
+        : "날짜 기본값을 사용합니다. 여기서 수정하면 같은 날짜의 기본값 사용 파일에도 적용됩니다. 별도 설정을 해제하면 날짜 기본값으로 돌아갑니다.";
   }
   dialog.querySelector("#fileChassisOverride").onchange = (event) => {
     if (!target) return;

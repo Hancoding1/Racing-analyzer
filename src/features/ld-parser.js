@@ -9,8 +9,7 @@ export function parseLD(buffer) {
       );
   };
   bounds(0, 176);
-  if (v.getUint32(0, true) !== 0x40)
-    throw new Error("지원하는 MoTeC LD 파일의 헤더가 아닙니다.");
+  if (v.getUint32(0, true) !== 0x40) throw new Error("지원하는 MoTeC LD 파일의 헤더가 아닙니다.");
   const u32 = (p) => {
     bounds(p, 4);
     return v.getUint32(p, true);
@@ -21,9 +20,7 @@ export function parseLD(buffer) {
     bounds(p, n);
     const a = new Uint8Array(buffer, p, n);
     const end = a.indexOf(0);
-    return new TextDecoder("windows-1252")
-      .decode(end < 0 ? a : a.subarray(0, end))
-      .trim();
+    return new TextDecoder("windows-1252").decode(end < 0 ? a : a.subarray(0, end)).trim();
   };
   const meta = {
     date: str(94, 16),
@@ -36,10 +33,8 @@ export function parseLD(buffer) {
     seen = new Set();
   let p = u32(8);
   while (p) {
-    if (seen.has(p))
-      throw new Error("채널 목록이 순환합니다. 손상된 파일일 수 있습니다.");
-    if (channels.length >= 20000)
-      throw new Error("채널 수가 안전 한도(20,000개)를 초과합니다.");
+    if (seen.has(p)) throw new Error("채널 목록이 순환합니다. 손상된 파일일 수 있습니다.");
+    if (channels.length >= 20000) throw new Error("채널 수가 안전 한도(20,000개)를 초과합니다.");
     seen.add(p);
     bounds(p, 84);
     const c = {
@@ -83,11 +78,9 @@ export function parseLD(buffer) {
     c.raw = (i) => {
       if (!v) return NaN;
       if (c.error) throw new Error(c.error);
-      if (!Number.isInteger(i) || i < 0 || i >= c.count)
-        throw new Error("샘플 범위 오류");
+      if (!Number.isInteger(i) || i < 0 || i >= c.count) throw new Error("샘플 범위 오류");
       const pos = c.ptr + i * c.width;
-      if (integer)
-        return c.width === 2 ? v.getInt16(pos, true) : v.getInt32(pos, true);
+      if (integer) return c.width === 2 ? v.getInt16(pos, true) : v.getInt32(pos, true);
       if (double) return v.getFloat64(pos, true);
       if (c.width === 4) return v.getFloat32(pos, true);
       const h = v.getUint16(pos, true),

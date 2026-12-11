@@ -7,18 +7,10 @@ export function tyreChannels(channels, wheel) {
         c.hz > 0 &&
         new RegExp("^" + wheel + "\\s+Temp\\s*\\d+$", "i").test(c.name.trim()),
     )
-    .sort(
-      (a, b) =>
-        Number(a.name.match(/\d+$/)[0]) - Number(b.name.match(/\d+$/)[0]),
-    );
+    .sort((a, b) => Number(a.name.match(/\d+$/)[0]) - Number(b.name.match(/\d+$/)[0]));
 }
 export function tyreSample(channel, time) {
-  if (
-    !channel ||
-    !Number.isFinite(time) ||
-    time < 0 ||
-    time >= channel.count / channel.hz
-  )
+  if (!channel || !Number.isFinite(time) || time < 0 || time >= channel.count / channel.hz)
     return null;
   const index = Math.floor(time * channel.hz + 1e-9),
     value = channel.value(index);
@@ -61,7 +53,12 @@ export function createTyreView(api) {
     graph.textContent = wheel + " 전체 센서 그래프";
     graph.className = "tyre-all-sensors";
     graph.dataset.tyreGraph = wheel;
-    graph.onclick = (event) => api.graph?.(wheel, api.entries().find(e => e.key === entryKey), {detached: event?.detached === true});
+    graph.onclick = (event) =>
+      api.graph?.(
+        wheel,
+        api.entries().find((e) => e.key === entryKey),
+        { detached: event?.detached === true },
+      );
     card.append(title, strip, note, graph);
     host.querySelector(".tyre-wheels").append(card);
     title.querySelector("input").dataset.tyreMirror = wheel;
@@ -104,15 +101,12 @@ export function createTyreView(api) {
   function refresh(force = false) {
     if (host.hidden && !force) return;
     const entries = api.entries();
-    if (!entries.some((e) => e.key === entryKey))
-      entryKey = entries[0]?.key || "";
+    if (!entries.some((e) => e.key === entryKey)) entryKey = entries[0]?.key || "";
     const entry = entries.find((e) => e.key === entryKey),
       channels = entry?.session.data.channels || [];
-    renderRunConditionsSummary(by("tyreRunSummary"),entry?.session||api.current?.());
+    renderRunConditionsSummary(by("tyreRunSummary"), entry?.session || api.current?.());
     const next =
-      entries.map((e) => e.key + api.label(e)).join("|") +
-      entryKey +
-      JSON.stringify(reversed);
+      entries.map((e) => e.key + api.label(e)).join("|") + entryKey + JSON.stringify(reversed);
     if (next !== signature) {
       signature = next;
       by("tyreLap").replaceChildren();
@@ -166,12 +160,7 @@ export function createTyreView(api) {
           celsius = /^(c|°c|degc|celsius)$/i.test(unit),
           fahrenheit = /^(f|°f|degf)$/i.test(unit);
         const temp =
-          sample &&
-          (celsius
-            ? sample.value
-            : fahrenheit
-              ? ((sample.value - 32) * 5) / 9
-              : null);
+          sample && (celsius ? sample.value : fahrenheit ? ((sample.value - 32) * 5) / 9 : null);
         cell.style.background = tyreColor(temp ?? NaN, low, high);
         value.textContent = sample
           ? `${(temp ?? sample.value).toFixed(1)}${temp === null ? "?" : "°"}`

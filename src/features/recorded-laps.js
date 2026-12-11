@@ -4,13 +4,7 @@ export function recordedLapBoundaries(channels, duration) {
   const completed = find("lap time"),
     running = find("running lap time"),
     number = find("lap number");
-  if (
-    !completed ||
-    !running ||
-    !number ||
-    completed.unit !== "s" ||
-    running.unit !== "s"
-  )
+  if (!completed || !running || !number || completed.unit !== "s" || running.unit !== "s")
     return null;
   const completions = [];
   let previous = completed.value(0);
@@ -22,14 +16,9 @@ export function recordedLapBoundaries(channels, duration) {
       if (j < running.count) {
         const elapsed = running.value(j),
           end = j / running.hz - elapsed;
-        const countIndex = Math.min(
-          number.count - 1,
-          Math.ceil((event + 1) * number.hz),
-        );
+        const countIndex = Math.min(number.count - 1, Math.ceil((event + 1) * number.hz));
         const count = number.value(countIndex),
-          before = number.value(
-            Math.max(0, Math.floor((event - 1) * number.hz)),
-          );
+          before = number.value(Math.max(0, Math.floor((event - 1) * number.hz)));
         if (
           elapsed >= 0 &&
           elapsed < 2 &&
@@ -39,8 +28,7 @@ export function recordedLapBoundaries(channels, duration) {
         ) {
           const start = end - value,
             probe = Math.ceil((start + 1) * running.hz),
-            probeValue =
-              probe >= 0 && probe < running.count ? running.value(probe) : NaN;
+            probeValue = probe >= 0 && probe < running.count ? running.value(probe) : NaN;
           if (
             start >= 0 &&
             Number.isFinite(probeValue) &&

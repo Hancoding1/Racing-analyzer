@@ -32,9 +32,7 @@ export function createDemoData() {
       make(1, "Throttle Pos", "%", 20, (t) =>
         Math.max(0, Math.min(100, 65 + 55 * Math.sin(phase(t)))),
       ),
-      make(2, "Brake Pos", "%", 100, (t) =>
-        Math.max(0, 90 * (-Math.sin(phase(t)) - 0.35)),
-      ),
+      make(2, "Brake Pos", "%", 100, (t) => Math.max(0, 90 * (-Math.sin(phase(t)) - 0.35))),
       make(3, "Engine RPM", "rpm", 25, (t) => 5500 + 1700 * Math.sin(phase(t))),
       make(4, "Steering Angle", "deg", 50, (t) => 40 * Math.sin(phase(t) + 1)),
       make(5, "Lap Number", "", 10, lap),

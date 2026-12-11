@@ -19,9 +19,7 @@ export function drawOverlay(
   canvas.height = Math.round(height * dpr);
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
-  const active = traces.filter(
-    (t) => !t.hidden && !t.error && t.end > t.start && t.channel.hz > 0,
-  );
+  const active = traces.filter((t) => !t.hidden && !t.error && t.end > t.start && t.channel.hz > 0);
   const units = [...new Set(active.map((t) => t.channel.unit || "단위 없음"))];
   const left = 62 * Math.max(1, units.length),
     right = Math.max(left + 10, width - 18),
@@ -36,16 +34,10 @@ export function drawOverlay(
     ctx.fillText("파일과 랩을 선택하세요.", left + 10, top + 20);
     return { left, right, from, end, empty: true };
   }
-  const groups = new Map(
-      units.map((u) => [u, { min: Infinity, max: -Infinity }]),
-    ),
+  const groups = new Map(units.map((u) => [u, { min: Infinity, max: -Infinity }])),
     lines = [];
   for (const t of active) {
-    const r = sampleRange(
-        t.channel,
-        t.start + from,
-        Math.min(t.end, t.start + end),
-      ),
+    const r = sampleRange(t.channel, t.start + from, Math.min(t.end, t.start + end)),
       points = [],
       step = Math.max(1, Math.ceil(r.count / Math.max(1, right - left)));
     for (let i = r.from; i < r.to; i += step) {
@@ -130,9 +122,7 @@ export function drawOverlay(
         connected = false;
         continue;
       }
-      const x =
-          left +
-          ((i / t.channel.hz - t.start - from) / (end - from)) * (right - left),
+      const x = left + ((i / t.channel.hz - t.start - from) / (end - from)) * (right - left),
         y = bottom - ((value - g.min) / (g.max - g.min)) * (bottom - top);
       if (connected) ctx.lineTo(x, y);
       else ctx.moveTo(x, y);
@@ -171,9 +161,7 @@ export function paintCursor(canvas, plot, relative) {
   ctx.lineWidth = 1;
   ctx.beginPath();
   const x =
-    plot.left +
-    ((relative - plot.from) / (plot.end - plot.from)) *
-      (plot.right - plot.left);
+    plot.left + ((relative - plot.from) / (plot.end - plot.from)) * (plot.right - plot.left);
   ctx.moveTo(x, plot.top);
   ctx.lineTo(x, plot.bottom);
   ctx.stroke();

@@ -1,36 +1,22 @@
 // Distance and delta are derived estimates; source channels are never modified.
 export function distanceModel(channels, start, end) {
-  const speed = channels.find(
-    (c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0,
-  );
+  const speed = channels.find((c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0);
   const factor = { "km/h": 1 / 3.6, kph: 1 / 3.6, "m/s": 1, mph: 0.44704 }[
     speed?.unit?.toLowerCase()
   ];
-  if (
-    !speed ||
-    !factor ||
-    !(end > start) ||
-    start < 0 ||
-    end > (speed.count - 1) / speed.hz
-  )
+  if (!speed || !factor || !(end > start) || start < 0 || end > (speed.count - 1) / speed.hz)
     return null;
   const times = [start],
     distances = [0];
   const sample = (t) => {
     const i = Math.floor(t * speed.hz),
       f = t * speed.hz - i;
-    return (
-      (speed.value(i) * (1 - f) + (f ? speed.value(i + 1) * f : 0)) * factor
-    );
+    return (speed.value(i) * (1 - f) + (f ? speed.value(i + 1) * f : 0)) * factor;
   };
   let previous = sample(start),
     total = 0;
   if (!Number.isFinite(previous) || previous < 0) return null;
-  for (
-    let i = Math.floor(start * speed.hz) + 1;
-    i <= Math.ceil(end * speed.hz);
-    i++
-  ) {
+  for (let i = Math.floor(start * speed.hz) + 1; i <= Math.ceil(end * speed.hz); i++) {
     const t = Math.min(end, i / speed.hz),
       v = sample(t);
     if (!Number.isFinite(v) || v < 0) return null;
@@ -48,9 +34,7 @@ export function distanceModel(channels, start, end) {
       if (xs[m] <= q) a = m;
       else b = m;
     }
-    return xs[b] === xs[a]
-      ? ys[a]
-      : ys[a] + ((ys[b] - ys[a]) * (q - xs[a])) / (xs[b] - xs[a]);
+    return xs[b] === xs[a] ? ys[a] : ys[a] + ((ys[b] - ys[a]) * (q - xs[a])) / (xs[b] - xs[a]);
   };
   return {
     start,
@@ -62,12 +46,9 @@ export function distanceModel(channels, start, end) {
 }
 export function sectionMetrics(channels, section, threshold = null) {
   if (!section?.matched) return null;
-  const speed = channels.find(
-    (c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0,
-  );
+  const speed = channels.find((c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0);
   const brake = channels.find(
-    (c) =>
-      /Brake Pres Front|Brake Pedal Pos/i.test(c.name) && !c.error && c.hz > 0,
+    (c) => /Brake Pres Front|Brake Pedal Pos/i.test(c.name) && !c.error && c.hz > 0,
   );
   let minimum = Infinity,
     exit = NaN,

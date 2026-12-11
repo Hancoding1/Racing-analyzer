@@ -1,21 +1,9 @@
 import { renderRunConditionsSummary } from "./run-summary.js";
 import { tyreChannels, tyreSample } from "./tyre-view.js";
 export function validBandRange(low, high) {
-  return (
-    Number.isFinite(low) &&
-    Number.isFinite(high) &&
-    low >= 0 &&
-    high <= 100 &&
-    low < high
-  );
+  return Number.isFinite(low) && Number.isFinite(high) && low >= 0 && high <= 100 && low < high;
 }
-export function bandQuantiles(
-  values,
-  low = 25,
-  high = 75,
-  lightLow = 0,
-  lightHigh = 100,
-) {
+export function bandQuantiles(values, low = 25, high = 75, lightLow = 0, lightHigh = 100) {
   if (!validBandRange(low, high) || !validBandRange(lightLow, lightHigh))
     throw new RangeError("백분위는 0~100 사이에서 하한 < 상한이어야 합니다.");
   const a = values.filter(Number.isFinite).sort((a, b) => a - b);
@@ -88,12 +76,8 @@ export function createTyreDistribution(api) {
     lightBandLow = 0,
     lightBandHigh = 100;
   function restoreBand(s) {
-    lightBandLow = validBandRange(s?.lightBandLow, s?.lightBandHigh)
-      ? s.lightBandLow
-      : 0;
-    lightBandHigh = validBandRange(s?.lightBandLow, s?.lightBandHigh)
-      ? s.lightBandHigh
-      : 100;
+    lightBandLow = validBandRange(s?.lightBandLow, s?.lightBandHigh) ? s.lightBandLow : 0;
+    lightBandHigh = validBandRange(s?.lightBandLow, s?.lightBandHigh) ? s.lightBandHigh : 100;
     lightLowInput.value = lightBandLow;
     lightHighInput.value = lightBandHigh;
     lightLowInput.setCustomValidity("");
@@ -161,10 +145,7 @@ export function createTyreDistribution(api) {
     );
   select.onchange = () => {
     file = select.value;
-    restoreBand(
-      api.sessions().find((s) => String(s.id) === file)?.analysisSettings
-        ?.distribution,
-    );
+    restoreBand(api.sessions().find((s) => String(s.id) === file)?.analysisSettings?.distribution);
     listStamp = "";
     refresh();
   };
@@ -175,8 +156,7 @@ export function createTyreDistribution(api) {
   root.querySelector(".all").onclick = async () => {
     const session = api.sessions().find((s) => String(s.id) === file);
     if (session && api.ensure && !(await api.ensure(session))) return;
-    for (const e of available().filter((e) => String(e.session.id) === file))
-      selected.add(e.key);
+    for (const e of available().filter((e) => String(e.session.id) === file)) selected.add(e.key);
     if (session) api.used?.(session);
     stamp = listStamp = "";
     refresh();
@@ -210,10 +190,7 @@ export function createTyreDistribution(api) {
     }
     const all = available(),
       shown = all.filter((e) => String(e.session.id) === file),
-      lk = JSON.stringify([
-        shown.map((e) => [e.key, e.lap.number, e.lap.duration]),
-        [...selected],
-      ]);
+      lk = JSON.stringify([shown.map((e) => [e.key, e.lap.number, e.lap.duration]), [...selected]]);
     if (lk !== listStamp) {
       listStamp = lk;
       lapList.replaceChildren();
@@ -238,16 +215,21 @@ export function createTyreDistribution(api) {
         };
         label.append(
           check,
-          document.createTextNode(
-            `랩 ${e.lap.number ?? e.lapId} · ${e.lap.duration.toFixed(3)} s`,
-          ),
+          document.createTextNode(`랩 ${e.lap.number ?? e.lapId} · ${e.lap.duration.toFixed(3)} s`),
         );
         lapList.append(label);
       }
     }
-    const comparisonSession = sessions.find(s => String(s.id) === file);
-    const comparisonLaps = shown.filter(e => selected.has(e.key)).map(e => e.lap.number ?? e.lapId);
-    const setupKey = JSON.stringify([file, comparisonLaps, comparisonSession?.analysisSettings?.conditions, comparisonSession?.analysisSettings?.chassisOverride]);
+    const comparisonSession = sessions.find((s) => String(s.id) === file);
+    const comparisonLaps = shown
+      .filter((e) => selected.has(e.key))
+      .map((e) => e.lap.number ?? e.lapId);
+    const setupKey = JSON.stringify([
+      file,
+      comparisonLaps,
+      comparisonSession?.analysisSettings?.conditions,
+      comparisonSession?.analysisSettings?.chassisOverride,
+    ]);
     if (comparison.dataset.signature !== setupKey) {
       comparison.dataset.signature = setupKey;
       comparison.replaceChildren();
@@ -256,7 +238,9 @@ export function createTyreDistribution(api) {
       renderRunConditionsSummary(summary, comparisonSession, "선택한 비교 파일");
       if (comparisonSession) {
         const laps = document.createElement("p");
-        laps.textContent = comparisonLaps.length ? "이 파일의 분포 선택 랩: " + comparisonLaps.join(", ") : "이 파일에서 분포용 랩을 선택하세요.";
+        laps.textContent = comparisonLaps.length
+          ? "이 파일의 분포 선택 랩: " + comparisonLaps.join(", ")
+          : "이 파일에서 분포용 랩을 선택하세요.";
         summary.append(laps);
       }
       comparison.append(summary);
@@ -303,10 +287,7 @@ export function createTyreDistribution(api) {
     plots.replaceChildren();
     cursors = [];
     note.textContent = `분포 전용 ${entries.length}랩 선택 · 왼쪽 랩 체크와 독립 · 위에서 섹션 선택 · 실선: 중앙값 / 진한 띠: ${bandLow}~${bandHigh}% / 옅은 띠: ${lightBandLow}~${lightBandHigh}% · 색상 곡선: 왼쪽 선택 랩(분포 통계와 별개) · 랩 간 분포(2랩 이상). 원본 온도 샘플 사이 선형 보간이며 측정 해상도는 증가하지 않습니다.`;
-    if (
-      axis.value === "distance" &&
-      new Set(entries.map((e) => api.course(e))).size > 1
-    ) {
+    if (axis.value === "distance" && new Set(entries.map((e) => api.course(e))).size > 1) {
       note.textContent = "거리 비교는 같은 코스의 랩만 선택하세요.";
       return;
     }
@@ -328,8 +309,7 @@ export function createTyreDistribution(api) {
           ),
         ),
       ].sort((a, b) => a - b);
-      if (!numbers.includes(chosen[wheel]))
-        chosen[wheel] = numbers.includes(8) ? 8 : numbers[0];
+      if (!numbers.includes(chosen[wheel])) chosen[wheel] = numbers.includes(8) ? 8 : numbers[0];
       for (const n of numbers) {
         const o = document.createElement("option");
         o.value = n;
@@ -349,8 +329,7 @@ export function createTyreDistribution(api) {
           c = tyreChannels(e.session.data.channels, wheel).find(
             (c) => Number(c.name.match(/\d+$/)[0]) === chosen[wheel],
           );
-        if (scope.error || !c || !/^(c|°c|degc|celsius)$/i.test(c.unit.trim()))
-          return [];
+        if (scope.error || !c || !/^(c|°c|degc|celsius)$/i.test(c.unit.trim())) return [];
         const d = axis.value === "distance" ? api.distance(e, c) : null;
         if (axis.value === "distance" && !d) return [];
         const times = [scope.start];
@@ -376,14 +355,11 @@ export function createTyreDistribution(api) {
       const overlaySeries = overlays.map((e) => ({
         e,
         points:
-          axis.value !== "distance" ||
-          entries.every((r) => api.course(r) === api.course(e))
+          axis.value !== "distance" || entries.every((r) => api.course(r) === api.course(e))
             ? makeSeries(e)
             : [],
       }));
-      const valid = series
-        .flat()
-        .filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
+      const valid = series.flat().filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
       if (!valid.length) {
         const msg = document.createElement("p");
         msg.textContent = "유효 데이터 없음 · 랩/섹션/센서를 확인하세요.";
@@ -392,16 +368,10 @@ export function createTyreDistribution(api) {
         continue;
       }
       const supported = series
-        .map((s) =>
-          s.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y)),
-        )
+        .map((s) => s.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y)))
         .filter((s) => s.length > 1);
-      const xmin = Math.max(
-          ...supported.map((s) => Math.min(...s.map((p) => p.x))),
-        ),
-        xmax = Math.min(
-          ...supported.map((s) => Math.max(...s.map((p) => p.x))),
-        );
+      const xmin = Math.max(...supported.map((s) => Math.min(...s.map((p) => p.x)))),
+        xmax = Math.min(...supported.map((s) => Math.max(...s.map((p) => p.x))));
       if (!(xmax > xmin)) {
         const msg = document.createElement("p");
         msg.textContent = "선택 랩 사이에 공통 비교 범위가 없습니다.";
@@ -428,11 +398,7 @@ export function createTyreDistribution(api) {
       }));
       const scaleValues = valid
         .map((p) => p.y)
-        .concat(
-          overlaySamples
-            .flatMap((s) => s.values.map((p) => p.y))
-            .filter(Number.isFinite),
-        );
+        .concat(overlaySamples.flatMap((s) => s.values.map((p) => p.y)).filter(Number.isFinite));
       const lo = Math.floor(Math.min(...scaleValues) / 5) * 5,
         hi = Math.max(lo + 5, Math.ceil(Math.max(...scaleValues) / 5) * 5);
       const ns = "http://www.w3.org/2000/svg",
@@ -465,9 +431,7 @@ export function createTyreDistribution(api) {
             "font-size": 10,
             "text-anchor": "middle",
           },
-          (xmin + (i * (xmax - xmin)) / 4).toFixed(
-            axis.value === "time" ? 2 : 1,
-          ),
+          (xmin + (i * (xmax - xmin)) / 4).toFixed(axis.value === "time" ? 2 : 1),
         );
       }
       for (let i = 1; i < bins.length; i++) {
@@ -576,9 +540,7 @@ export function createTyreDistribution(api) {
         item.textContent =
           "━ " +
           api.label(s.e) +
-          (s.values.some((p) => Number.isFinite(p.y))
-            ? ""
-            : " · 유효 데이터 없음");
+          (s.values.some((p) => Number.isFinite(p.y)) ? "" : " · 유효 데이터 없음");
         legend.append(item);
       }
       panel.append(legend);
@@ -593,9 +555,7 @@ export function createTyreDistribution(api) {
     ]);
   }
   function selectedEntries() {
-    return available().filter(
-      (e) => selected.has(e.key) && e.session.resident !== false,
-    );
+    return available().filter((e) => selected.has(e.key) && e.session.resident !== false);
   }
   function syncCursor() {
     const entries = selectedEntries(),
@@ -609,8 +569,7 @@ export function createTyreDistribution(api) {
         !scope.error &&
         t <= scope.end &&
         api.time() >= 0 &&
-        (axis.value === "time" ||
-          entries.every((e) => api.course(e) === api.course(entry)))
+        (axis.value === "time" || entries.every((e) => api.course(e) === api.course(entry)))
       ) {
         if (axis.value === "time") x = api.time();
         else {
@@ -659,11 +618,7 @@ export function createTyreDistribution(api) {
       if (!s.selected && s.ranges)
         for (const e of available()) {
           const r = s.ranges[e.session.name];
-          if (
-            r &&
-            (e.lap.number ?? e.lapId) >= r.first &&
-            (e.lap.number ?? e.lapId) <= r.last
-          )
+          if (r && (e.lap.number ?? e.lapId) >= r.first && (e.lap.number ?? e.lapId) <= r.last)
             selected.add(e.key);
         }
       listStamp = "";

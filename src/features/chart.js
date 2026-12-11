@@ -1,14 +1,7 @@
 import { SETTINGS } from "../config.js";
 import { formatNumber as fmt } from "../format.js";
 import { sampleRange } from "./laps.js";
-export function drawChart(
-  canvas,
-  c,
-  start,
-  end,
-  origin = 0,
-  color = SETTINGS.chartColor,
-) {
+export function drawChart(canvas, c, start, end, origin = 0, color = SETTINGS.chartColor) {
   const w = canvas.clientWidth,
     h = SETTINGS.chartHeight,
     dpr = window.devicePixelRatio || 1;
@@ -30,10 +23,7 @@ export function drawChart(
     high = -Infinity;
   if (c.error || !c.hz || !r.count) {
     ctx.fillText(
-      c.error ||
-        (!c.hz
-          ? "Hz 정보 없음 — 시간축 표시 불가"
-          : "선택 구간에 샘플이 없습니다."),
+      c.error || (!c.hz ? "Hz 정보 없음 — 시간축 표시 불가" : "선택 구간에 샘플이 없습니다."),
       left,
       70,
     );
@@ -100,11 +90,7 @@ export function drawChart(
     const xx = left + (width * k) / 4;
     ctx.fillStyle = "#99acc4";
     ctx.textAlign = k === 0 ? "left" : k === 4 ? "right" : "center";
-    ctx.fillText(
-      fmt(start - origin + ((end - start) * k) / 4) + " s",
-      xx,
-      h - 9,
-    );
+    ctx.fillText(fmt(start - origin + ((end - start) * k) / 4) + " s", xx, h - 9);
   }
   ctx.strokeStyle = color;
   ctx.lineWidth = 1.7;

@@ -18,17 +18,10 @@ export function speedWeightedCrossing(speed, start, end, fraction) {
     const q = t * speed.hz,
       i = Math.floor(q),
       f = q - i;
-    return (
-      (speed.value(i) * (1 - f) + (f > 1e-10 ? speed.value(i + 1) * f : 0)) *
-      factor
-    );
+    return (speed.value(i) * (1 - f) + (f > 1e-10 ? speed.value(i + 1) * f : 0)) * factor;
   };
   const knots = [start];
-  for (
-    let i = Math.floor(start * speed.hz) + 1;
-    i / speed.hz < end - 1e-10;
-    i++
-  )
+  for (let i = Math.floor(start * speed.hz) + 1; i / speed.hz < end - 1e-10; i++)
     knots.push(i / speed.hz);
   knots.push(end);
   const velocities = knots.map(sample),
@@ -36,8 +29,7 @@ export function speedWeightedCrossing(speed, start, end, fraction) {
   if (velocities.some((v) => !Number.isFinite(v) || v < 0)) return null;
   let total = 0;
   for (let i = 1; i < knots.length; i++) {
-    const area =
-      ((velocities[i - 1] + velocities[i]) / 2) * (knots[i] - knots[i - 1]);
+    const area = ((velocities[i - 1] + velocities[i]) / 2) * (knots[i] - knots[i - 1]);
     areas.push(area);
     total += area;
   }

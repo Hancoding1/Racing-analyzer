@@ -3,9 +3,7 @@ export async function buildChannelCSV(channel) {
   const safe = (s) => (/^[=+\-@\t\r]/.test(s) ? "'" + s : s);
   const chunks = [
     "\ufeffsample,time_s," +
-      quote(
-        safe(channel.name + (channel.unit ? " [" + channel.unit + "]" : "")),
-      ) +
+      quote(safe(channel.name + (channel.unit ? " [" + channel.unit + "]" : ""))) +
       ",raw_value\r\n",
   ];
   for (let start = 0; start < channel.count; start += 50000) {
@@ -22,10 +20,7 @@ export function downloadCSV(blob, fileName, channelName) {
     link = document.createElement("a");
   link.href = url;
   link.download =
-    fileName.replace(/\.ld$/i, "") +
-    "_" +
-    channelName.replace(/[<>:"/\\|?*]/g, "_") +
-    ".csv";
+    fileName.replace(/\.ld$/i, "") + "_" + channelName.replace(/[<>:"/\\|?*]/g, "_") + ".csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
@@ -34,9 +29,7 @@ export async function buildRangeCSV(channel, origin = 0) {
   const name = channel.name + (channel.unit ? " [" + channel.unit + "]" : "");
   const safe = /^[=+\-@\t\r]/.test(name) ? "'" + name : name;
   const header = '"' + safe.replace(/"/g, '""') + '"';
-  const chunks = [
-    "\ufeffsample,session_time_s,scope_time_s," + header + ",raw_value\r\n",
-  ];
+  const chunks = ["\ufeffsample,session_time_s,scope_time_s," + header + ",raw_value\r\n"];
   for (let start = 0; start < channel.count; start += 50000) {
     let lines = "";
     for (let i = start; i < Math.min(start + 50000, channel.count); i++) {

@@ -110,11 +110,15 @@ SECTION_PROFILE.gates = SECTION_PROFILE.gates.map((gate, index) =>
   extendGate(gate, index === 6 ? 5 : 4),
 );
 
-export const LONG_SECTION_IDS = Array.from({length:16},(_,i)=>i);
-export const SHORT_SECTION_IDS = [0,1,2,3,4,16,13,14,15];
+export const LONG_SECTION_IDS = Array.from({ length: 16 }, (_, i) => i);
+export const SHORT_SECTION_IDS = [0, 1, 2, 3, 4, 16, 13, 14, 15];
 export function courseSectionProfile(course) {
-  if(course!=="short")return {...SECTION_PROFILE,ids:LONG_SECTION_IDS};
-  return {...SECTION_PROFILE,name:"숏 1~5 → 5끝~14시작 → 14~16",ids:SHORT_SECTION_IDS,
-    names:SHORT_SECTION_IDS.map(id=>id===16?"5끝~14시작":SECTION_PROFILE.names[id]),
-    gates:[0,1,2,3,4,5,13,14,15,16].map(i=>SECTION_PROFILE.gates[i])};
+  if (course !== "short") return { ...SECTION_PROFILE, ids: LONG_SECTION_IDS };
+  return {
+    ...SECTION_PROFILE,
+    name: "숏 1~5 → 5끝~14시작 → 14~16",
+    ids: SHORT_SECTION_IDS,
+    names: SHORT_SECTION_IDS.map((id) => (id === 16 ? "5끝~14시작" : SECTION_PROFILE.names[id])),
+    gates: [0, 1, 2, 3, 4, 5, 13, 14, 15, 16].map((i) => SECTION_PROFILE.gates[i]),
+  };
 }

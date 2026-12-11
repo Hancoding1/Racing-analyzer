@@ -4,25 +4,17 @@ export function distanceToSegment(p, a, b) {
   const dx = b[0] - a[0],
     dy = b[1] - a[1],
     den = dx * dx + dy * dy;
-  const u = den
-    ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / den))
-    : 0;
+  const u = den ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / den)) : 0;
   return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy);
 }
 export function gpsPoints(channels, start, end) {
-  if (channels.rtkPoints) return channels.rtkPoints.filter(p=>p.t>=start&&p.t<end);
+  if (channels.rtkPoints) return channels.rtkPoints.filter((p) => p.t >= start && p.t < end);
   const normalize = (n) => n.toLowerCase().replace(/[^a-z]/g, "");
   const lat = channels.find(
-    (c) =>
-      ["gpslatitude", "latitude"].includes(normalize(c.name)) &&
-      !c.error &&
-      c.hz > 0,
+    (c) => ["gpslatitude", "latitude"].includes(normalize(c.name)) && !c.error && c.hz > 0,
   );
   const lon = channels.find(
-    (c) =>
-      ["gpslongitude", "longitude"].includes(normalize(c.name)) &&
-      !c.error &&
-      c.hz > 0,
+    (c) => ["gpslongitude", "longitude"].includes(normalize(c.name)) && !c.error && c.hz > 0,
   );
   if (!lat || !lon) return [];
   const hz = Math.min(lat.hz, lon.hz),
@@ -161,21 +153,11 @@ export function gateCrossings(points, gate, speed) {
   return found;
 }
 export function analyzeSections(channels, lap, profile = SECTION_PROFILE) {
-  const points = gpsPoints(
-    channels,
-    Math.max(0, lap.start - 0.3),
-    lap.end + 0.3,
-  );
-  const speed = channels.find(
-    (c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0,
-  );
+  const points = gpsPoints(channels, Math.max(0, lap.start - 0.3), lap.end + 0.3);
+  const speed = channels.find((c) => /^Ground Speed$/i.test(c.name) && !c.error && c.hz > 0);
   const crossings = profile.gates
     .slice(1, -1)
-    .map((g) =>
-      gateCrossings(points, g, speed).filter(
-        (c) => c.t > lap.start && c.t < lap.end,
-      ),
-    );
+    .map((g) => gateCrossings(points, g, speed).filter((c) => c.t > lap.start && c.t < lap.end));
   const boundaries = [{ t: lap.start, matched: true, distanceM: 0 }];
   let previous = lap.start;
   for (const candidates of crossings) {
@@ -228,9 +210,7 @@ export function analyzeSections(channels, lap, profile = SECTION_PROFILE) {
       startDistanceM: boundaries[i].distanceM,
       endDistanceM: boundaries[i + 1].distanceM,
       matched:
-        boundaries[i].matched &&
-        boundaries[i + 1].matched &&
-        boundaries[i + 1].t > boundaries[i].t,
+        boundaries[i].matched && boundaries[i + 1].matched && boundaries[i + 1].t > boundaries[i].t,
     })),
     note: "실제 경계선 교차와 Ground Speed 적분 비율로 통과 시각을 보간합니다. 교차가 없거나 속도 데이터가 없으면 미검출입니다.",
   };
@@ -239,9 +219,7 @@ export function analyzeSections(channels, lap, profile = SECTION_PROFILE) {
 // Insert geometric line intersections at their speed-weighted timestamps.
 // Prefer synthetic boundaries over an original point at the same timestamp.
 export function insertBoundaryPoints(points, boundaries, start, end) {
-  const byTime = new Map(
-    points.filter((p) => p.t >= start && p.t <= end).map((p) => [p.t, p]),
-  );
+  const byTime = new Map(points.filter((p) => p.t >= start && p.t <= end).map((p) => [p.t, p]));
   for (const p of boundaries)
     if (
       Number.isFinite(p?.t) &&

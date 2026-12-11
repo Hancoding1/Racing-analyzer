@@ -2,8 +2,7 @@ import { createVideoAudio } from "./video-audio.js";
 import { createVideoComparison } from "./video-comparison.js";
 import { createVideoOverlay } from "./video-overlay.js";
 export function recordedVideoSample(channel, time) {
-  if (!channel || !(channel.hz > 0) || !Number.isFinite(time) || time < 0)
-    return null;
+  if (!channel || !(channel.hz > 0) || !Number.isFinite(time) || time < 0) return null;
   const index = Math.floor(time * channel.hz + 1e-9);
   if (index < 0 || index >= channel.count) return null;
   return { index, time: index / channel.hz, value: channel.value(index) };
@@ -43,11 +42,10 @@ export function createVideoStudio(api) {
     chosenInitialized = true;
   }
   const audio = createVideoAudio();
-  const comparison = createVideoComparison({...api, resync: () => sync()}, recordedVideoSample);
+  const comparison = createVideoComparison({ ...api, resync: () => sync() }, recordedVideoSample);
   async function loadAutoVideo() {
     const hash = entry()?.session.analysisHash;
-    if (!hash || manual || !window.ldAnalysisFiles?.video || hash === autoHash)
-      return;
+    if (!hash || manual || !window.ldAnalysisFiles?.video || hash === autoHash) return;
     autoHash = hash;
     autoRecord = null;
     autoClip = null;
@@ -74,9 +72,7 @@ export function createVideoStudio(api) {
   }
   function selectAutoClip(ldTime) {
     if (manual || !autoRecord) return true;
-    const clip = autoRecord.clips.find(
-      (c) => ldTime >= c.ldStart && ldTime < c.ldEnd,
-    );
+    const clip = autoRecord.clips.find((c) => ldTime >= c.ldStart && ldTime < c.ldEnd);
     if (!clip) {
       switching = true;
       video.pause();
@@ -99,9 +95,7 @@ export function createVideoStudio(api) {
       switching = false;
       by("videoName").textContent =
         clip.path.split(/[\\/]/).at(-1) +
-        (clip.chapterCount
-          ? ` · 연속 영상 ${clip.chapter}/${clip.chapterCount}`
-          : "");
+        (clip.chapterCount ? ` · 연속 영상 ${clip.chapter}/${clip.chapterCount}` : "");
       message(
         clip.source === "gopro-imu" || clip.source === "gopro-pattern"
           ? `GoPro ↔ LD 횡·종가속 패턴 동기화 · ${clip.recordingGroup} 묶음 · ${clip.chapter}/${clip.chapterCount}`
@@ -135,12 +129,10 @@ export function createVideoStudio(api) {
         o.textContent = api.label(e);
         select.append(o);
       }
-      if (!entries.some((e) => e.key === entryKey))
-        entryKey = entries[0]?.key || "";
+      if (!entries.some((e) => e.key === entryKey)) entryKey = entries[0]?.key || "";
       select.value = entryKey;
     }
-    const channels =
-      entry()?.session.data.channels.filter((c) => !c.error && c.hz > 0) || [];
+    const channels = entry()?.session.data.channels.filter((c) => !c.error && c.hz > 0) || [];
     const list = by("videoChannels");
     const sig = entryKey + ":" + channels.length;
     if (list.dataset.signature !== sig) {
@@ -168,10 +160,7 @@ export function createVideoStudio(api) {
             : chosen.filter((n) => n !== c.name);
           renderHud();
         };
-        label.append(
-          check,
-          document.createTextNode(c.name + " [" + (c.unit || "—") + "]"),
-        );
+        label.append(check, document.createTextNode(c.name + " [" + (c.unit || "—") + "]"));
         list.append(label);
       }
     }
@@ -181,9 +170,9 @@ export function createVideoStudio(api) {
   }
   let lastHudPaint = -Infinity;
   function renderHud() {
-    const now=performance.now();
-    if(api.playing() && now-lastHudPaint<33) return;
-    lastHudPaint=now;
+    const now = performance.now();
+    if (api.playing() && now - lastHudPaint < 33) return;
+    lastHudPaint = now;
     const e = entry(),
       s = scope(),
       time =
@@ -193,8 +182,9 @@ export function createVideoStudio(api) {
     comparison.sync(e, (s?.start || 0) + api.time());
     if (e) by("videoLap").style.color = api.color(e);
     overlay.render({
-      color: e ? api.color(e) : "#ff7043", markerRole: "A",
-      courseDistance: e ? api.distance(e,time) : NaN,
+      color: e ? api.color(e) : "#ff7043",
+      markerRole: "A",
+      courseDistance: e ? api.distance(e, time) : NaN,
       mapPeers: comparison.mapFrame() ? [comparison.mapFrame()] : [],
       channels: e?.session.data.channels || [],
       course: e?.session.course || e?.session.startAlignment?.profile || "long",
@@ -233,8 +223,7 @@ export function createVideoStudio(api) {
     }
     if (api.playing()) {
       video.playbackRate = api.rate();
-      if (video.paused)
-        video.play().catch(() => message("영상 재생 버튼을 눌러 재생하세요."));
+      if (video.paused) video.play().catch(() => message("영상 재생 버튼을 눌러 재생하세요."));
     } else video.pause();
     renderHud();
   }
@@ -257,9 +246,7 @@ export function createVideoStudio(api) {
     e.target.value = "";
   };
   video.onerror = () =>
-    message(
-      "이 영상 형식/코덱을 재생할 수 없습니다. MP4(H.264) 또는 WebM 파일을 사용하세요.",
-    );
+    message("이 영상 형식/코덱을 재생할 수 없습니다. MP4(H.264) 또는 WebM 파일을 사용하세요.");
   video.onloadedmetadata = () => {
     sync();
     renderHud();
@@ -268,8 +255,7 @@ export function createVideoStudio(api) {
   function tickHud() {
     hudFrame = 0;
     renderHud();
-    if (!video.paused && !video.ended)
-      hudFrame = requestAnimationFrame(tickHud);
+    if (!video.paused && !video.ended) hudFrame = requestAnimationFrame(tickHud);
   }
   video.onplay = () => {
     if (!hudFrame) hudFrame = requestAnimationFrame(tickHud);
@@ -291,8 +277,7 @@ export function createVideoStudio(api) {
     if (!driving) return;
     const s = scope(),
       time = video.currentTime + offset;
-    if (s && !s.error && time >= s.start && time < s.end)
-      api.seek(time - s.start);
+    if (s && !s.error && time >= s.start && time < s.end) api.seek(time - s.start);
   };
   video.onseeked = () => {
     if (!manual && autoRecord) {
@@ -303,8 +288,7 @@ export function createVideoStudio(api) {
     if (performance.now() < seekingUntil || api.playing()) return;
     const s = scope(),
       time = video.currentTime + offset;
-    if (s && !s.error && time >= s.start && time < s.end)
-      api.seek(time - s.start);
+    if (s && !s.error && time >= s.start && time < s.end) api.seek(time - s.start);
   };
   by("videoLap").onchange = () => {
     manual = false;
@@ -339,21 +323,48 @@ export function createVideoStudio(api) {
   });
   function detachedFrame() {
     const pane = (videoId, hudId, clockId, selectId) => {
-      const v=by(videoId), host=by(hudId), clone=host.cloneNode(true);
-      const originals=[...host.querySelectorAll("canvas")];
-      clone.querySelectorAll("canvas").forEach((c,i)=>{
-        const img=document.createElement("img"); img.src=originals[i].toDataURL();
-        img.style.cssText=c.style.cssText; img.width=c.width;img.height=c.height;c.replaceWith(img);
+      const v = by(videoId),
+        host = by(hudId),
+        clone = host.cloneNode(true);
+      const originals = [...host.querySelectorAll("canvas")];
+      clone.querySelectorAll("canvas").forEach((c, i) => {
+        const img = document.createElement("img");
+        img.src = originals[i].toDataURL();
+        img.style.cssText = c.style.cssText;
+        img.width = c.width;
+        img.height = c.height;
+        c.replaceWith(img);
       });
-      return {src:v.getAttribute("src")||"",time:v.currentTime,rate:v.playbackRate,
-        playing:!v.paused,visible:v.style.visibility!=="hidden",hudVisible:host.style.visibility!=="hidden",
-        hud:clone.innerHTML,width:host.clientWidth,height:host.clientHeight,
-        clock:by(clockId).textContent,color:by(selectId).style.color};
+      return {
+        src: v.getAttribute("src") || "",
+        time: v.currentTime,
+        rate: v.playbackRate,
+        playing: !v.paused,
+        visible: v.style.visibility !== "hidden",
+        hudVisible: host.style.visibility !== "hidden",
+        hud: clone.innerHTML,
+        width: host.clientWidth,
+        height: host.clientHeight,
+        clock: by(clockId).textContent,
+        color: by(selectId).style.color,
+      };
     };
-    const options=[...by("videoLap").options].map(o=>({value:o.value,label:o.textContent}));
-    return {options,current:entryKey,compare:by("videoCompareLap").value,sync:by("videoCompareSync").value,
-      audio:audio.snapshot(),panes:[pane("telemetryVideo","videoHud","videoClock","videoLap"),pane("compareTelemetryVideo","compareVideoHud","compareVideoClock","videoCompareLap")],
-      message:by("compareVideoMessage").textContent};
+    const options = [...by("videoLap").options].map((o) => ({
+      value: o.value,
+      label: o.textContent,
+    }));
+    return {
+      options,
+      current: entryKey,
+      compare: by("videoCompareLap").value,
+      sync: by("videoCompareSync").value,
+      audio: audio.snapshot(),
+      panes: [
+        pane("telemetryVideo", "videoHud", "videoClock", "videoLap"),
+        pane("compareTelemetryVideo", "compareVideoHud", "compareVideoClock", "videoCompareLap"),
+      ],
+      message: by("compareVideoMessage").textContent,
+    };
   }
   return {
     detachedFrame,
@@ -368,7 +379,14 @@ export function createVideoStudio(api) {
       video.pause();
       driving = false;
     },
-    snapshot: () => ({ entryKey, chosen, offset, overlay: overlay.snapshot(), comparison: comparison.snapshot(), audio: audio.snapshot() }),
+    snapshot: () => ({
+      entryKey,
+      chosen,
+      offset,
+      overlay: overlay.snapshot(),
+      comparison: comparison.snapshot(),
+      audio: audio.snapshot(),
+    }),
     restore: (s) => {
       if (!s) return;
       overlay.restore(s.overlay);

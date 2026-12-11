@@ -6,23 +6,12 @@ export function sessionDuration(channels) {
     0,
   );
 }
-export function makeLaps(
-  boundaries,
-  duration,
-  source = "수동",
-  firstNumber = null,
-) {
-  if (boundaries.length > 10000)
-    throw Error("랩 경계는 최대 10,000개까지 지원합니다.");
-  if (!Number.isFinite(duration) || duration <= 0)
-    throw Error("시간 정보가 있는 채널이 없습니다.");
-  if (
-    boundaries.some((t) => !Number.isFinite(t) || t < 0 || t > duration + 1e-7)
-  )
+export function makeLaps(boundaries, duration, source = "수동", firstNumber = null) {
+  if (boundaries.length > 10000) throw Error("랩 경계는 최대 10,000개까지 지원합니다.");
+  if (!Number.isFinite(duration) || duration <= 0) throw Error("시간 정보가 있는 채널이 없습니다.");
+  if (boundaries.some((t) => !Number.isFinite(t) || t < 0 || t > duration + 1e-7))
     throw Error("랩 경계는 세션 시간 범위 안이어야 합니다.");
-  const marks = [...new Set(boundaries.map((t) => Math.min(t, duration)))].sort(
-    (a, b) => a - b,
-  );
+  const marks = [...new Set(boundaries.map((t) => Math.min(t, duration)))].sort((a, b) => a - b);
   const points = [...new Set([0, ...marks, duration])].sort((a, b) => a - b);
   const markSet = new Set(marks);
   return points.slice(0, -1).map((start, i) => ({
@@ -41,16 +30,11 @@ export function parseManualBoundaries(text, duration) {
     .trim()
     .split(/[\s,;]+/)
     .filter(Boolean);
-  if (!tokens.length)
-    throw Error("경계 시간을 초 단위로 입력하세요. 예: 0, 92.4, 184.8");
+  if (!tokens.length) throw Error("경계 시간을 초 단위로 입력하세요. 예: 0, 92.4, 184.8");
   const marks = tokens.map(Number);
   if (
     marks.some(
-      (t, i) =>
-        !Number.isFinite(t) ||
-        t < 0 ||
-        t > duration ||
-        (i > 0 && t <= marks[i - 1]),
+      (t, i) => !Number.isFinite(t) || t < 0 || t > duration || (i > 0 && t <= marks[i - 1]),
     )
   )
     throw Error("경계는 세션 범위 내의 초를 오름차순으로 입력하세요.");
@@ -62,41 +46,25 @@ export async function detectLaps(channels, shouldCancel = () => false) {
   const recorded = recordedLapBoundaries(channels, duration);
   if (recorded) return recorded;
   const names = {
-    number: [
-      "lap",
-      "lapnumber",
-      "lapcount",
-      "currentlap",
-      "currentlapnumber",
-      "completedlaps",
-    ],
+    number: ["lap", "lapnumber", "lapcount", "currentlap", "currentlapnumber", "completedlaps"],
     timer: ["laptime", "currentlaptime", "lapelapsedtime"],
   };
-  const candidates = channels.filter(
-    (c) => !c.error && c.hz > 0 && c.count > 1,
-  );
+  const candidates = channels.filter((c) => !c.error && c.hz > 0 && c.count > 1);
   for (const kind of ["number", "timer"])
-    for (const c of candidates.filter((c) =>
-      names[kind].includes(normalize(c.name)),
-    )) {
+    for (const c of candidates.filter((c) => names[kind].includes(normalize(c.name)))) {
       const unit = normalize(c.unit);
       if (
         kind === "timer" &&
-        !["s", "sec", "seconds", "ms", "millisecond", "milliseconds"].includes(
-          unit,
-        )
+        !["s", "sec", "seconds", "ms", "millisecond", "milliseconds"].includes(unit)
       )
         continue;
       const factor =
-        kind === "timer" && ["ms", "millisecond", "milliseconds"].includes(unit)
-          ? 0.001
-          : 1;
+        kind === "timer" && ["ms", "millisecond", "milliseconds"].includes(unit) ? 0.001 : 1;
       let previous = c.value(0) * factor,
         first = previous,
         valid = Number.isFinite(previous),
         marks = [];
-      if (kind === "number" && (!Number.isInteger(first) || first < 0))
-        valid = false;
+      if (kind === "number" && (!Number.isInteger(first) || first < 0)) valid = false;
       for (let start = 1; valid && start < c.count; start += 100000) {
         if (shouldCancel()) return null;
         for (let i = start; i < Math.min(start + 100000, c.count); i++) {
@@ -106,19 +74,12 @@ export async function detectLaps(channels, shouldCancel = () => false) {
             break;
           }
           if (kind === "number") {
-            if (
-              !Number.isInteger(value) ||
-              value < previous ||
-              value > previous + 1
-            ) {
+            if (!Number.isInteger(value) || value < previous || value > previous + 1) {
               valid = false;
               break;
             }
             if (value !== previous) {
-              const check = Math.min(
-                c.count - 1,
-                i + Math.max(1, Math.round(c.hz * 0.2)),
-              );
+              const check = Math.min(c.count - 1, i + Math.max(1, Math.round(c.hz * 0.2)));
               if (c.value(check) !== value) {
                 valid = false;
                 break;
@@ -130,10 +91,7 @@ export async function detectLaps(channels, shouldCancel = () => false) {
               valid = false;
               break;
             }
-            const check = Math.min(
-                c.count - 1,
-                i + Math.max(1, Math.round(c.hz * 0.5)),
-              ),
+            const check = Math.min(c.count - 1, i + Math.max(1, Math.round(c.hz * 0.5))),
               next = c.value(check) * factor;
             if (!Number.isFinite(next) || next < value || next > value + 1.5) {
               valid = false;
@@ -150,14 +108,9 @@ export async function detectLaps(channels, shouldCancel = () => false) {
         await new Promise((r) => setTimeout(r, 0));
       }
       if (valid && marks.length) {
-        const source =
-          kind === "number" ? `${c.name} 변화` : `${c.name} 초기화 · 추정`;
+        const source = kind === "number" ? `${c.name} 변화` : `${c.name} 초기화 · 추정`;
         const firstNumber =
-          kind === "number"
-            ? normalize(c.name) === "completedlaps"
-              ? first + 1
-              : first
-            : null;
+          kind === "number" ? (normalize(c.name) === "completedlaps" ? first + 1 : first) : null;
         return {
           laps: makeLaps(marks, duration, source, firstNumber),
           duration,
@@ -178,14 +131,8 @@ export async function detectLaps(channels, shouldCancel = () => false) {
 }
 export function sampleRange(channel, start, end) {
   if (!channel.hz || end <= start) return { from: 0, to: 0, count: 0 };
-  const from = Math.min(
-    channel.count,
-    Math.max(0, Math.ceil(start * channel.hz - 1e-7)),
-  );
-  const to = Math.min(
-    channel.count,
-    Math.max(from, Math.ceil(end * channel.hz - 1e-7)),
-  );
+  const from = Math.min(channel.count, Math.max(0, Math.ceil(start * channel.hz - 1e-7)));
+  const to = Math.min(channel.count, Math.max(from, Math.ceil(end * channel.hz - 1e-7)));
   return { from, to, count: to - from };
 }
 export function sliceChannel(channel, start, end) {
