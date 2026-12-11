@@ -1,4 +1,4 @@
-// 설치판에서 LD와 분석 설정을 읽고 저장한다. 파일 해시와 요청한 창도 확인한다.
+// 설치판에서 LD와 분석 설정을 읽고 저장, 파일 해시와 요청한 창도 확인
 
 const fs = require("node:fs/promises"),
   path = require("node:path"),
