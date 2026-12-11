@@ -1,3 +1,5 @@
+// 파일 크기 제한과 그래프 표시 등 공통 기본값을 모아 둔다.
+
 export const SETTINGS = {
   maxFileSizeMB: 512,
   tablePageSize: 100,

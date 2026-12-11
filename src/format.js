@@ -1,3 +1,5 @@
+// 화면에 표시할 숫자와 랩타임의 자릿수를 맞춘다.
+
 export function formatNumber(value) {
   return Number.isFinite(value)
     ? Number(value.toPrecision(9)).toLocaleString("en-US", {
