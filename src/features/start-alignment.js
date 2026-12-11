@@ -1,4 +1,4 @@
-// 코스 기준 출발선 통과 시점을 찾아 각 랩의 시작을 맞춘다.
+// 코스 기준 출발선 통과 시점
 
 import { extendGate } from "./sections-config.js";
 import { TRACK_PROFILES } from "./track-profiles.js";
