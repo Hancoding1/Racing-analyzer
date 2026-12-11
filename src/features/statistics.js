@@ -1,4 +1,4 @@
-// 유효한 채널 값으로 최솟값, 최댓값, 평균 등 기본 통계를 계산한다.
+
 
 export async function calculateStatistics(channel, shouldCancel = () => false) {
   let min = Infinity,
