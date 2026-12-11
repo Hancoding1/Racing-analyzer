@@ -1,4 +1,4 @@
-// 분리한 창이 메인 창에 명령을 보내고 화면 데이터를 받도록 연결한다.
+// 창 분리해도 분리한창에서 데이터 만져도 명령 전달되게
 
 const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("plotView", {
