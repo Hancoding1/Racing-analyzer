@@ -1,3 +1,5 @@
+// 테스트: 사용자가 정한 진한 띠와 옅은 띠의 백분위 계산 및 저장을 확인한다.
+
 const test = require("node:test"),
   assert = require("node:assert/strict");
 test("custom percentile bounds use interpolated ranks at each position", async () => {

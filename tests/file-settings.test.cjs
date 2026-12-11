@@ -1,3 +1,5 @@
+// 테스트: 파일별 설정 저장과 재불러오기, 다른 파일의 설정 보호를 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict"),
   fs = require("node:fs/promises"),

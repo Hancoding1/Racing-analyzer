@@ -1,3 +1,5 @@
+// 테스트: 영상 센서 표시가 기록 주기를 따르는지, 저장된 패턴 매칭에 두 축의 근거가 있는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("video HUD holds recorded samples at each channel Hz without interpolation", async () => {

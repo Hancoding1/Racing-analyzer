@@ -1,3 +1,5 @@
+// 테스트: 타이어 센서 이름과 번호를 올바르게 골라 기록된 온도를 표시하는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("tyre channels exclude Inside, Insde and TPMS; numerical ordering and held samples", async () => {

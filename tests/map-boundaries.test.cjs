@@ -1,3 +1,5 @@
+// 테스트: 지도 강조선이 보간된 섹션 경계에 맞고 숏코스 경계 번호가 유지되는지 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("map emphasis clips to inserted boundaries and short gate IDs remain stable", async () => {

@@ -1,3 +1,5 @@
+// 테스트: RTK 채널의 보간과 복원 과정에서 LD 채널이나 결측 구간이 손상되지 않는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("RTK graph channels interpolate short gaps, retain LD channels, and restore without duplicates", async () => {

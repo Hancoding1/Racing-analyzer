@@ -1,3 +1,5 @@
+// 테스트: LD 채널의 해석, 손상된 파일 처리와 기본 통계 계산을 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

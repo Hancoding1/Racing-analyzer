@@ -1,3 +1,5 @@
+// 테스트: 그래프 클릭 시 실제 표시된 점을 올바르게 찾는지 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("time data tip selects one actual point using each channel's plotted scale", async () => {

@@ -1,3 +1,5 @@
+// 테스트: 코스 기준 거리 투영과 속도 기반 위치 보간을 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("course projection uses fixed JSON station in both courses", async () => {

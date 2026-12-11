@@ -1,3 +1,5 @@
+// 테스트: 랩 번호와 미완주 구간을 유지하고 서로 다른 기록 주기의 샘플을 올바르게 자르는지 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const channel = (name, hz, seconds, fn, unit = "") => ({

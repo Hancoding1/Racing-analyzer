@@ -1,3 +1,5 @@
+// 테스트: 각 랩의 시작 시간과 채널 기록 주기를 반영해 재생 값을 구하는지 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const c = (hz) => ({ hz, count: hz * 10, value: (i) => i / hz });

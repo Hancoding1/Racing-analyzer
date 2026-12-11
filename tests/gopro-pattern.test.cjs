@@ -1,3 +1,5 @@
+// 테스트: 저장된 GoPro 연결 정보에 두 가속도 축의 근거와 이어지는 영상 정보가 있는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("2025 chapter chains have two-axis evidence and preserve logger time jumps", () => {

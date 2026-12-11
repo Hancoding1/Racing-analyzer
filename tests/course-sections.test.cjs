@@ -1,3 +1,5 @@
+// 테스트: 숏코스 섹션 순서와 경계 보간값을 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("short route uses 1-5, 5end to14start,14-16 with speed-weighted crossings", async () => {

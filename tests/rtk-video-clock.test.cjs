@@ -1,3 +1,5 @@
+// 테스트: LD 시간의 불연속 구간과 RTK 시간 연결, 저장된 DJI 매칭 근거를 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("RTK follows discontinuous LD UTC segments without filling the skipped interval", async () => {

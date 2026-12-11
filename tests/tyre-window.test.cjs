@@ -1,3 +1,5 @@
+// 테스트: 타이어 별도 창의 데이터 전달과 독립적인 닫기 동작을 확인한다.
+
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const { installPlotWindows } = require("../electron/plot-windows.cjs");

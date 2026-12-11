@@ -1,3 +1,5 @@
+// 테스트: 가까운 다른 코스로 위치가 튀거나 끊긴 데이터를 잘못 이어 붙이지 않는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("parallel track projection follows prior station instead of nearest opposite leg", async () => {

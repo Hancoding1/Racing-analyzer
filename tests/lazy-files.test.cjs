@@ -1,3 +1,5 @@
+// 테스트: 메모리에서 내린 LD를 다시 읽을 때 파일 변경과 누락을 확인하는지 검사한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict"),
   fs = require("node:fs/promises"),

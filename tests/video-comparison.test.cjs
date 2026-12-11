@@ -1,3 +1,5 @@
+// 테스트: 코스 위치에 따른 영상 시점과 재생 속도 조절, 랩별 지도 위치를 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("course comparison interpolates only valid neighbouring positions", async () => {

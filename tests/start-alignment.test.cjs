@@ -1,3 +1,5 @@
+// 테스트: 출발선 통과 방향과 유효 범위, 속도 기반 통과 시간 계산을 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("Ground Speed weighting integrates acceleration, splits speed knots and rejects missing speed", async () => {

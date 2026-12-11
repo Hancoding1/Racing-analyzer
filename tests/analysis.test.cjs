@@ -1,3 +1,5 @@
+// 테스트: 속도 적분으로 구한 거리와 선택 구간 분석값을 확인한다.
+
 const test = require("node:test"),
   assert = require("node:assert/strict");
 test("distance integration supports partial boundaries, inverse distance and rejects unknown units / invalid speed", async () => {

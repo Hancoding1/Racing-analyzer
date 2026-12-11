@@ -1,3 +1,5 @@
+// 테스트: RTK CSV의 실제 시각, 좌표 정밀도, 품질 정보와 결측 처리를 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("RTK CSV keeps actual timestamps, high precision, fixed quality and gaps", async () => {

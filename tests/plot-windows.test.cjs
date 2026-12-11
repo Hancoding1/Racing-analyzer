@@ -1,3 +1,5 @@
+// 테스트: 분리한 그래프 창의 통신 대상 제한과 Esc 동작을 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 const { installPlotWindows } = require("../electron/plot-windows.cjs");

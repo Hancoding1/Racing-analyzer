@@ -1,3 +1,5 @@
+// 테스트: 축소와 확대 범위가 데이터의 전체 범위를 벗어나지 않는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("XY zoom cannot shrink data beyond full extent and keeps off-centre zoom inside bounds", async () => {

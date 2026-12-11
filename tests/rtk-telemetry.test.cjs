@@ -1,3 +1,5 @@
+// 테스트: RTK CSV의 단위 변환, 빈 값 처리와 저장 후 복원을 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("RTK CSV telemetry converts units, preserves empty cells and gaps and roundtrips saved values", async () => {

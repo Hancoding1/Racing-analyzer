@@ -1,3 +1,5 @@
+// 테스트: 저장된 목록을 복원하는 중 파일을 추가해도 기존 목록과 설정이 남는지 확인한다.
+
 const test = require("node:test"),
   assert = require("node:assert/strict"),
   fs = require("fs"),

@@ -1,3 +1,5 @@
+// 테스트: 영상 별도 창의 조작 검증, 데이터 전달과 닫기 동작을 확인한다.
+
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const { installPlotWindows } = require("../electron/plot-windows.cjs");

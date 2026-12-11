@@ -1,3 +1,5 @@
+// 테스트: 같은 위치의 랩별 온도로 분포 띠를 계산하고 빈 구간을 건너뛰는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("temperature bands use per-position lap quantiles and reject sample gaps", async () => {

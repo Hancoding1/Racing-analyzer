@@ -1,3 +1,5 @@
+// 테스트: 서로 다른 기록 주기의 XY 데이터와 랩·섹션 범위 처리를 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const c = (hz, fn, count = hz * 2) => ({ hz, count, value: (i) => fn(i / hz) });

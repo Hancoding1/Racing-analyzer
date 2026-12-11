@@ -1,3 +1,5 @@
+// 테스트: 섹션 검출 순서와 GPS 유효 범위, 랩 시간 표시를 확인한다.
+
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 test("lap display rounds milliseconds with minute rollover", async () => {

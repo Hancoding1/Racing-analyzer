@@ -1,3 +1,5 @@
+// 테스트: GG 궤적이 시간 범위와 랩 경계를 지키고 결측을 이어 붙이지 않는지 확인한다.
+
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 test("GG trail is limited to two seconds, respects lap boundaries and leaves invalid samples as gaps", async () => {
