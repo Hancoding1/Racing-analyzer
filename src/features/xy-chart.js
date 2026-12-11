@@ -1,9 +1,8 @@
-// 서로 다른 채널을 X축과 Y축으로 선택해 산점도나 선 그래프로 그린다.
+// 서로 다른 채널을 X축과 Y축으로 선택가능하게
 
 import { interpolateChannel } from "./boundary-samples.js";
 import { paintPlotGrid } from "./plot-grid.js";
-// XY pairs use the lower-rate channel's actual sample times and nearest samples
-// from the other channel. No interpolation; both samples must be inside the scope.
+
 export function* xyPairs(x, y, start, end) {
   if (!x?.hz || !y?.hz) return;
   const slow = x.hz <= y.hz ? x : y;
