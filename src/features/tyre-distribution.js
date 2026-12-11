@@ -1,4 +1,4 @@
-// 선택한 랩의 타이어 온도를 같은 축에 맞춰 중앙값과 백분위 띠로 비교한다.
+// 선택한 랩 타이어 온도를 같은 축에 맞춰 중앙값과 백분위 띠로 비교
 
 import { renderRunConditionsSummary } from "./run-summary.js";
 import { tyreChannels, tyreSample } from "./tyre-view.js";
