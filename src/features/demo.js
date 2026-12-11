@@ -1,4 +1,4 @@
-// LD 파일 없이 화면을 살펴볼 수 있도록 데모 주행 데이터를 만든다.
+// demo
 
 export function createDemoData() {
   const duration = 205,
